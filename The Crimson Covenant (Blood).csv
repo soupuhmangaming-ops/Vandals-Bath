@@ -1,0 +1,91 @@
+Card ID,Name,Faction,Type,Cost,ATK,HP,MOV,Rarity,Keywords,Rules Text,Flavor Text,Deck Section,Deck Name
+BLD-001,Serrath the Hollowed Duke,Blood,Unit — War Chief,,,15.0,,Legendary,Ritual,"Passive — When an allied Unit dies, gain 1 Blood. Active — Spend 3 Blood: Return a Unit (cost ≤3) from your graveyard to your Deployment Zone.","""Once a noble who bled his line to buy a kingdom of silence. In undeath, he rules by debt—every oath paid back in veins.""",Main Deck,The Crimson Covenant
+BLD-029,Crimson Ritualist,Blood,Unit,3.0,2.0,4.0,2.0,Common,,On Deploy: Sacrifice another allied Unit to gain 1 Blood and draw a card.,“Trade breath for wisdom.”,Main Deck,The Crimson Covenant
+BLD-029,Crimson Ritualist,Blood,Unit,3.0,2.0,4.0,2.0,Common,,On Deploy: Sacrifice another allied Unit to gain 1 Blood and draw a card.,“Trade breath for wisdom.”,Main Deck,The Crimson Covenant
+BLD-029,Crimson Ritualist,Blood,Unit,3.0,2.0,4.0,2.0,Common,,On Deploy: Sacrifice another allied Unit to gain 1 Blood and draw a card.,“Trade breath for wisdom.”,Main Deck,The Crimson Covenant
+BLD-030,Sanguine Blade,Blood,Relic,2.0,0.0,0.0,,Common,,"Equipped Unit gets +2 ATK. When that Unit dies, gain 1 Blood.",“Every cut remembers.”,Main Deck,The Crimson Covenant
+BLD-030,Sanguine Blade,Blood,Relic,2.0,0.0,0.0,,Common,,"Equipped Unit gets +2 ATK. When that Unit dies, gain 1 Blood.",“Every cut remembers.”,Main Deck,The Crimson Covenant
+BLD-030,Sanguine Blade,Blood,Relic,2.0,0.0,0.0,,Common,,"Equipped Unit gets +2 ATK. When that Unit dies, gain 1 Blood.",“Every cut remembers.”,Main Deck,The Crimson Covenant
+BLD-031,Bloodborne Thrall,Blood,Unit,1.0,1.0,2.0,1.0,Common,Advance,"If you sacrifice this Unit, gain 1 Blood.",“Tell me where to fall.”,Main Deck,The Crimson Covenant
+BLD-031,Bloodborne Thrall,Blood,Unit,1.0,1.0,2.0,1.0,Common,Advance,"If you sacrifice this Unit, gain 1 Blood.",“Tell me where to fall.”,Main Deck,The Crimson Covenant
+BLD-031,Bloodborne Thrall,Blood,Unit,1.0,1.0,2.0,1.0,Common,Advance,"If you sacrifice this Unit, gain 1 Blood.",“Tell me where to fall.”,Main Deck,The Crimson Covenant
+BLD-032,Hemorrhage Sigil,Blood,Spell,2.0,0.0,0.0,,Common,Drain,Deal 2 damage to an enemy Unit. Gain 1 Blood for each damage dealt.,“Magic drawn from the pulse.”,Main Deck,The Crimson Covenant
+BLD-032,Hemorrhage Sigil,Blood,Spell,2.0,0.0,0.0,,Common,Drain,Deal 2 damage to an enemy Unit. Gain 1 Blood for each damage dealt.,“Magic drawn from the pulse.”,Main Deck,The Crimson Covenant
+BLD-032,Hemorrhage Sigil,Blood,Spell,2.0,0.0,0.0,,Common,Drain,Deal 2 damage to an enemy Unit. Gain 1 Blood for each damage dealt.,“Magic drawn from the pulse.”,Main Deck,The Crimson Covenant
+BLD-033,Vampiric Acolyte,Blood,Unit,2.0,2.0,2.0,1.0,Common,,"Whenever this deals damage to an enemy Unit, gain 1 Blood.",“Harm is harvest.”,Main Deck,The Crimson Covenant
+BLD-033,Vampiric Acolyte,Blood,Unit,2.0,2.0,2.0,1.0,Common,,"Whenever this deals damage to an enemy Unit, gain 1 Blood.",“Harm is harvest.”,Main Deck,The Crimson Covenant
+BLD-033,Vampiric Acolyte,Blood,Unit,2.0,2.0,2.0,1.0,Common,,"Whenever this deals damage to an enemy Unit, gain 1 Blood.",“Harm is harvest.”,Main Deck,The Crimson Covenant
+BLD-034,The Red Covenant,Blood,Relic,3.0,0.0,0.0,,Common,Ritual,Once per turn: Pay 1 HP to add 1 Blood.,“Faith must cost.”,Main Deck,The Crimson Covenant
+BLD-034,The Red Covenant,Blood,Relic,3.0,0.0,0.0,,Common,Ritual,Once per turn: Pay 1 HP to add 1 Blood.,“Faith must cost.”,Main Deck,The Crimson Covenant
+BLD-034,The Red Covenant,Blood,Relic,3.0,0.0,0.0,,Common,Ritual,Once per turn: Pay 1 HP to add 1 Blood.,“Faith must cost.”,Main Deck,The Crimson Covenant
+BLD-035,Ritual Pit,Blood,Spell,3.0,0.0,0.0,,Common,Field,Allied Units get +1 ATK this turn if you have 5+ Blood.,“Stones drink what we cannot keep.”,Main Deck,The Crimson Covenant
+BLD-035,Ritual Pit,Blood,Spell,3.0,0.0,0.0,,Common,Field,Allied Units get +1 ATK this turn if you have 5+ Blood.,“Stones drink what we cannot keep.”,Main Deck,The Crimson Covenant
+BLD-035,Ritual Pit,Blood,Spell,3.0,0.0,0.0,,Common,Field,Allied Units get +1 ATK this turn if you have 5+ Blood.,“Stones drink what we cannot keep.”,Main Deck,The Crimson Covenant
+BLD-036,Bloodsong Invocation,Blood,Spell,2.0,0.0,0.0,,Common,Ritual,Add 2 Blood. Draw a card.,“Sing until marrow answers.”,Main Deck,The Crimson Covenant
+BLD-036,Bloodsong Invocation,Blood,Spell,2.0,0.0,0.0,,Common,Ritual,Add 2 Blood. Draw a card.,“Sing until marrow answers.”,Main Deck,The Crimson Covenant
+BLD-036,Bloodsong Invocation,Blood,Spell,2.0,0.0,0.0,,Common,Ritual,Add 2 Blood. Draw a card.,“Sing until marrow answers.”,Main Deck,The Crimson Covenant
+BLD-037,Crimson Charger,Blood,Unit,3.0,3.0,4.0,2.0,Common,Rush,On attack: You lose 1 HP and gain 1 Blood.,“Spurs and sins.”,Main Deck,The Crimson Covenant
+BLD-037,Crimson Charger,Blood,Unit,3.0,3.0,4.0,2.0,Common,Rush,On attack: You lose 1 HP and gain 1 Blood.,“Spurs and sins.”,Main Deck,The Crimson Covenant
+BLD-037,Crimson Charger,Blood,Unit,3.0,3.0,4.0,2.0,Common,Rush,On attack: You lose 1 HP and gain 1 Blood.,“Spurs and sins.”,Main Deck,The Crimson Covenant
+BLD-038,Bloodroot Shambler,Blood,Unit,2.0,1.0,4.0,1.0,Common,,Death: Add 1 Blood.,"“The forest drinks, too.”",Main Deck,The Crimson Covenant
+BLD-038,Bloodroot Shambler,Blood,Unit,2.0,1.0,4.0,1.0,Common,,Death: Add 1 Blood.,"“The forest drinks, too.”",Main Deck,The Crimson Covenant
+BLD-038,Bloodroot Shambler,Blood,Unit,2.0,1.0,4.0,1.0,Common,,Death: Add 1 Blood.,"“The forest drinks, too.”",Main Deck,The Crimson Covenant
+BLD-039,Offering Bearer,Blood,Unit,1.0,1.0,2.0,1.0,Common,Advance,On Deploy: Add 1 Blood.,,Main Deck,The Crimson Covenant
+BLD-039,Offering Bearer,Blood,Unit,1.0,1.0,2.0,1.0,Common,Advance,On Deploy: Add 1 Blood.,,Main Deck,The Crimson Covenant
+BLD-039,Offering Bearer,Blood,Unit,1.0,1.0,2.0,1.0,Common,Advance,On Deploy: Add 1 Blood.,,Main Deck,The Crimson Covenant
+BLD-040,The Draining Rite,Blood,Spell,4.0,0.0,0.0,,Common,"Ritual, Drain",Destroy target allied Unit. Gain 3 Blood and draw a card.,,Main Deck,The Crimson Covenant
+BLD-040,The Draining Rite,Blood,Spell,4.0,0.0,0.0,,Common,"Ritual, Drain",Destroy target allied Unit. Gain 3 Blood and draw a card.,,Main Deck,The Crimson Covenant
+BLD-040,The Draining Rite,Blood,Spell,4.0,0.0,0.0,,Common,"Ritual, Drain",Destroy target allied Unit. Gain 3 Blood and draw a card.,,Main Deck,The Crimson Covenant
+BLD-041,Vessel of Thorns,Blood,Unit,2.0,1.0,3.0,1.0,Common,Taunt,"Whenever this takes damage, gain 1 Blood.",,Main Deck,The Crimson Covenant
+BLD-041,Vessel of Thorns,Blood,Unit,2.0,1.0,3.0,1.0,Common,Taunt,"Whenever this takes damage, gain 1 Blood.",,Main Deck,The Crimson Covenant
+BLD-041,Vessel of Thorns,Blood,Unit,2.0,1.0,3.0,1.0,Common,Taunt,"Whenever this takes damage, gain 1 Blood.",,Main Deck,The Crimson Covenant
+BLD-042,Woundmage Aspirant,Blood,Unit,2.0,2.0,2.0,1.0,Common,,Death: Deal 1 damage to all enemies.,,Main Deck,The Crimson Covenant
+BLD-042,Woundmage Aspirant,Blood,Unit,2.0,2.0,2.0,1.0,Common,,Death: Deal 1 damage to all enemies.,,Main Deck,The Crimson Covenant
+BLD-042,Woundmage Aspirant,Blood,Unit,2.0,2.0,2.0,1.0,Common,,Death: Deal 1 damage to all enemies.,,Main Deck,The Crimson Covenant
+BLD-043,Bleeding Edge,Blood,Relic,1.0,0.0,0.0,,Common,,Equipped Unit gets +1 ATK and -1 HP.,,Main Deck,The Crimson Covenant
+BLD-043,Bleeding Edge,Blood,Relic,1.0,0.0,0.0,,Common,,Equipped Unit gets +1 ATK and -1 HP.,,Main Deck,The Crimson Covenant
+BLD-043,Bleeding Edge,Blood,Relic,1.0,0.0,0.0,,Common,,Equipped Unit gets +1 ATK and -1 HP.,,Main Deck,The Crimson Covenant
+BLD-044,Serrated Altar,Blood,Relic,2.0,0.0,0.0,,Common,Ritual,Sacrifice a Unit: Gain 2 Blood.,,Main Deck,The Crimson Covenant
+BLD-044,Serrated Altar,Blood,Relic,2.0,0.0,0.0,,Common,Ritual,Sacrifice a Unit: Gain 2 Blood.,,Main Deck,The Crimson Covenant
+BLD-044,Serrated Altar,Blood,Relic,2.0,0.0,0.0,,Common,Ritual,Sacrifice a Unit: Gain 2 Blood.,,Main Deck,The Crimson Covenant
+BLD-045,Crimson Pilgrim,Blood,Unit,1.0,1.0,2.0,1.0,Common,Advance,Death: Gain 1 Blood.,,Main Deck,The Crimson Covenant
+BLD-045,Crimson Pilgrim,Blood,Unit,1.0,1.0,2.0,1.0,Common,Advance,Death: Gain 1 Blood.,,Main Deck,The Crimson Covenant
+BLD-045,Crimson Pilgrim,Blood,Unit,1.0,1.0,2.0,1.0,Common,Advance,Death: Gain 1 Blood.,,Main Deck,The Crimson Covenant
+BLD-046,Bastion of Crimson Faith,Blood,Spell,3.0,0.0,0.0,,Common,Field,Allied Units get +1 HP this turn if you have 5+ Blood.,,Main Deck,The Crimson Covenant
+BLD-046,Bastion of Crimson Faith,Blood,Spell,3.0,0.0,0.0,,Common,Field,Allied Units get +1 HP this turn if you have 5+ Blood.,,Main Deck,The Crimson Covenant
+BLD-046,Bastion of Crimson Faith,Blood,Spell,3.0,0.0,0.0,,Common,Field,Allied Units get +1 HP this turn if you have 5+ Blood.,,Main Deck,The Crimson Covenant
+BLD-047,Feral Bloodkin,Blood,Unit,3.0,3.0,4.0,2.0,Common,Rush,Spend 2 Blood: This gains Rush until end of turn.,,Main Deck,The Crimson Covenant
+BLD-047,Feral Bloodkin,Blood,Unit,3.0,3.0,4.0,2.0,Common,Rush,Spend 2 Blood: This gains Rush until end of turn.,,Main Deck,The Crimson Covenant
+BLD-047,Feral Bloodkin,Blood,Unit,3.0,3.0,4.0,2.0,Common,Rush,Spend 2 Blood: This gains Rush until end of turn.,,Main Deck,The Crimson Covenant
+BLD-048,Vessel Reclaimer,Blood,Unit,2.0,1.0,4.0,1.0,Common,,Death: Return a Relic from your graveyard to your hand.,,Main Deck,The Crimson Covenant
+BLD-048,Vessel Reclaimer,Blood,Unit,2.0,1.0,4.0,1.0,Common,,Death: Return a Relic from your graveyard to your hand.,,Main Deck,The Crimson Covenant
+FRG-BLD-001,Blood Fragment,Blood,Fragment,,,,,Resource,Feast,Gain +1 Blood Fragment.,“A drop begins the tide.”,Fragments,The Crimson Covenant
+FRG-BLD-002,Fragment of Vitality,Blood,Fragment,,,,,Resource,Feast,Gain +2 Fragments. Heal 1 HP.,“Life feeds its own hunger.”,Fragments,The Crimson Covenant
+FRG-BLD-003,Fragment of Covenant,Blood,Fragment,,,,,Resource,Feast,Gain +3 Fragments. Lose 2 HP.,“The oath is written in veins.”,Fragments,The Crimson Covenant
+FRG-BLD-004,Fragment of Crimson Debt,Blood,Fragment,,,,,Resource,Feast,Gain +4 Fragments. Sacrifice 1 ally.,“Every bargain bleeds.”,Fragments,The Crimson Covenant
+FRG-BLD-005,Fragment of Feast,Blood,Fragment,,,,,Resource,Feast,Gain +2 Fragments. Next attack restores 1 HP.,“The first bite is remembrance.”,Fragments,The Crimson Covenant
+FRG-BLD-006,Fragment of the Thirsting Moon,Blood,Fragment,,,,,Resource,Feast,Gain +3 Fragments. Discard 1 card.,“Desire eclipses reason.”,Fragments,The Crimson Covenant
+FRG-BLD-007,Fragment of the Pale Rite,Blood,Fragment,,,,,Resource,Feast,Gain +4 Fragments. Lose 3 HP.,“Ritual requires ruin.”,Fragments,The Crimson Covenant
+FRG-BLD-008,Fragment of Sanguine Echo,Blood,Fragment,,,,,Resource,Feast,Gain +1 Fragment. Next Unit gains +1 ATK and Harrow.,“Blood answers only to itself.”,Fragments,The Crimson Covenant
+FRG-BLD-009,Fragment of the Crimson Vein,Blood,Fragment,,,,,Resource,Feast,Gain +2 Fragments. Draw 1 card.,“Inspiration drawn from sacrifice.”,Fragments,The Crimson Covenant
+FRG-BLD-010,Fragment of Hunger’s Will,Blood,Fragment,,,,,Resource,Feast,Gain +3 Fragments. Your War Chief loses 2 HP.,“The master feasts first.”,Fragments,The Crimson Covenant
+FRG-BLD-011,Fragment of the Scarlet Pact,Blood,Fragment,,,,,Resource,Feast,Gain +4 Fragments. Discard your top card.,“Pacts bind tighter than flesh.”,Fragments,The Crimson Covenant
+FRG-BLD-012,Fragment of the Drained Heart,Blood,Fragment,,,,,Resource,Feast,Gain +3 Fragments. You cannot Renew next turn.,“All gifts demand their pulse.”,Fragments,The Crimson Covenant
+FRG-BLD-013,Fragment of Endless Hunger,Blood,Fragment,,,,,Resource,Feast,Gain +4 Fragments. Lose 2 HP for each enemy destroyed this turn.,“Appetite devours even victory.”,Fragments,The Crimson Covenant
+FRG-BLD-002,Fragment of Vitality,Blood,Fragment,,,,,Resource,Feast,Gain +2 Fragments. Heal 1 HP.,“Life feeds its own hunger.”,Fragments,The Crimson Covenant
+FRG-BLD-003,Fragment of Covenant,Blood,Fragment,,,,,Resource,Feast,Gain +3 Fragments. Lose 2 HP.,“The oath is written in veins.”,Fragments,The Crimson Covenant
+FRG-BLD-004,Fragment of Crimson Debt,Blood,Fragment,,,,,Resource,Feast,Gain +4 Fragments. Sacrifice 1 ally.,“Every bargain bleeds.”,Fragments,The Crimson Covenant
+FRG-BLD-005,Fragment of Feast,Blood,Fragment,,,,,Resource,Feast,Gain +2 Fragments. Next attack restores 1 HP.,“The first bite is remembrance.”,Fragments,The Crimson Covenant
+FRG-BLD-006,Fragment of the Thirsting Moon,Blood,Fragment,,,,,Resource,Feast,Gain +3 Fragments. Discard 1 card.,“Desire eclipses reason.”,Fragments,The Crimson Covenant
+FRG-BLD-007,Fragment of the Pale Rite,Blood,Fragment,,,,,Resource,Feast,Gain +4 Fragments. Lose 3 HP.,“Ritual requires ruin.”,Fragments,The Crimson Covenant
+FRG-BLD-008,Fragment of Sanguine Echo,Blood,Fragment,,,,,Resource,Feast,Gain +1 Fragment. Next Unit gains +1 ATK and Harrow.,“Blood answers only to itself.”,Fragments,The Crimson Covenant
+FRG-BLD-009,Fragment of the Crimson Vein,Blood,Fragment,,,,,Resource,Feast,Gain +2 Fragments. Draw 1 card.,“Inspiration drawn from sacrifice.”,Fragments,The Crimson Covenant
+FRG-BLD-010,Fragment of Hunger’s Will,Blood,Fragment,,,,,Resource,Feast,Gain +3 Fragments. Your War Chief loses 2 HP.,“The master feasts first.”,Fragments,The Crimson Covenant
+FRG-BLD-011,Fragment of the Scarlet Pact,Blood,Fragment,,,,,Resource,Feast,Gain +4 Fragments. Discard your top card.,“Pacts bind tighter than flesh.”,Fragments,The Crimson Covenant
+FRG-BLD-012,Fragment of the Drained Heart,Blood,Fragment,,,,,Resource,Feast,Gain +3 Fragments. You cannot Renew next turn.,“All gifts demand their pulse.”,Fragments,The Crimson Covenant
+FRG-BLD-013,Fragment of Endless Hunger,Blood,Fragment,,,,,Resource,Feast,Gain +4 Fragments. Lose 2 HP for each enemy destroyed this turn.,“Appetite devours even victory.”,Fragments,The Crimson Covenant
+FRG-BLD-002,Fragment of Vitality,Blood,Fragment,,,,,Resource,Feast,Gain +2 Fragments. Heal 1 HP.,“Life feeds its own hunger.”,Fragments,The Crimson Covenant
+FRG-BLD-003,Fragment of Covenant,Blood,Fragment,,,,,Resource,Feast,Gain +3 Fragments. Lose 2 HP.,“The oath is written in veins.”,Fragments,The Crimson Covenant
+FRG-BLD-004,Fragment of Crimson Debt,Blood,Fragment,,,,,Resource,Feast,Gain +4 Fragments. Sacrifice 1 ally.,“Every bargain bleeds.”,Fragments,The Crimson Covenant
+FRG-BLD-005,Fragment of Feast,Blood,Fragment,,,,,Resource,Feast,Gain +2 Fragments. Next attack restores 1 HP.,“The first bite is remembrance.”,Fragments,The Crimson Covenant
+FRG-BLD-006,Fragment of the Thirsting Moon,Blood,Fragment,,,,,Resource,Feast,Gain +3 Fragments. Discard 1 card.,“Desire eclipses reason.”,Fragments,The Crimson Covenant

@@ -1,0 +1,210 @@
+Card ID,Name,Faction,Type,Cost,ATK,HP,MOV,Rarity,Keywords,Rules Text,"""Flavor Text"""
+FLM-001,Cinderfoot Soldier,Flame,Unit,1,1,1,1,Common,,No flame too small to start a war.,
+FLM-002,Ashrunner Scout,Flame,Unit,1,1,1,2,Common,Advance,This Unit may move +1 space this turn.,
+FLM-003,Flame Recruit,Flame,Unit,1,2,1,1,Common,,,
+FLM-004,Pyre Guard,Flame,Unit,1,1,1,0,Common,Guard,This Unit can intercept attacks aimed at an ally behind it.,
+FLM-005,Singeing Sentry,Flame,Unit,1,1,1,1,Common,Rush,May attack the turn it enters the Field.,
+FLM-006,Molten Grunt,Flame,Unit,1,2,2,1,Common,,,
+FLM-007,Ashling Footman,Flame,Unit,1,1,2,1,Common,Advance,"When this Unit moves, it gains +1 ATK this turn.",
+FLM-008,Cinderwatch,Flame,Unit,1,1,1,0,Common,Guard,,
+FLM-009,Emberling,Flame,Unit,1,1,1,1,Common,Rush,,
+FLM-010,Flame Adept,Flame,Unit,1,2,2,1,Common,,,
+FLM-011,Ember Tactics,Flame,Spell,1,,,,Common,,Target Unit gains +1 MOV and +1 ATK this turn.,"""Speed is the breath of fire."""
+FLM-012,Ignite,Flame,Spell,1,,,,Common,Burn,Burn 1 Fragment to deal 1 damage to any target.,
+FLM-014,Smoldering Line,Flame,Spell,2,,,,Common,Flamefield,All Units in a chosen Line take 1 damage if on a Flamefield Tile.,
+FLM-019,Infernal Spear,Flame,Spell,1,,,,Common,Pierce,Deal 2 damage to a target Unit and 1 damage to the Unit behind it.,
+FLM-023,Cinderblast,Flame,Spell,1,,,,Common,Ignite,"Deal 1 damage to any target. If it was on a Flamefield Tile, deal 2 instead.",
+FLM-024,Flame Whip,Flame,Spell,2,,,,Common,Pull,Move an enemy Unit 1 space toward your front Line.,
+FLM-025,Cauterize,Flame,Spell,2,,,,Common,,"Heal 2 damage from a Unit. If it’s Flame, draw a card.",
+FLM-028,Ember Charge,Flame,Spell,2,,,,Common,Advance,Two target Units gain +1 MOV this turn.,
+FLM-030,Searing Brand,Flame,Spell,3,,,,Common,,Target Unit takes 2 damage and cannot move next turn.,
+FLM-013,Cinderfield,Flame,Relic,1,,,,Common,,"Whenever a Unit is destroyed, create a Flamefield Tile in its space.",
+FLM-015,Flame Dancer,Flame,Unit,2,2,2,1,Common,"Rush, Surf","When this Unit enters or leaves a Flamefield Tile, prevent damage from it this turn.",
+FLM-016,Torchbearer,Flame,Unit,2,2,2,1,Common,Advance,"When this Unit moves, Burn 1 Fragment to draw a card.",
+FLM-017,Ashspark Mage,Flame,Unit,2,2,1,1,Common,Burn,"When deployed, Burn 1 Fragment to deal 1 damage to any target.",
+FLM-018,Blazeguard Sentinel,Flame,Unit,3,3,3,2,Common,"Guard, Taunt",Units behind this gain +1 ATK.,
+FLM-020,Molten Shieldwall,Flame,Unit,3,2,4,2,Common,"Guard, Fortify",Takes –1 damage from all attacks.,
+FLM-021,Ash Pilgrim,Flame,Unit,2,1,3,1,Common,"Advance, Ward","When this moves, it gains Ward until end of turn.",
+FLM-022,Firestorm Acolyte,Flame,Unit,3,3,2,2,Common,Burn,"When this destroys a Unit, create a Burn Marker in that space.",
+FLM-026,Ashbreaker,Flame,Unit,3,4,2,2,Common,Charge,"If this Unit moved this turn, it gains +1 ATK.",
+FLM-027,Flare Monk,Flame,Unit,2,1,2,1,Common,Ward,Prevents the first 1 damage each turn.,
+FLM-029,Lava Slinger,Flame,Unit,3,3,2,2,Common,Arcstrike,Can attack Units 2–3 spaces away but not adjacent.,
+FLM-031,Blazewalker,Flame,Unit,3,3,3,2,Uncommon,Advance,"When this Unit moves, deal 1 damage to adjacent enemies.",
+FLM-032,Flare Captain,Flame,Unit,3,3,3,2,Uncommon,Vanguard,"When deployed, allies in this Line gain Ward for 1 turn.",
+FLM-033,Ember Lancer,Flame,Unit,3,3,2,2,Uncommon,"Arcstrike, Pierce",Can strike 2–3 spaces away. Deals 1 to enemies behind target.,
+FLM-034,Firestorm Surge,Flame,Spell,1,,,,Uncommon,Flamefield,Deal 1 damage to all Units in a Line. Create a Burn Marker in that Line.,
+FLM-035,Ash Warden,Flame,Unit,3,2,4,2,Uncommon,"Guard, Fortify",This Unit takes –1 damage from all sources.,
+FLM-036,Pyre Reclaimer,Flame,Unit,2,2,2,1,Uncommon,Reburn,You may Reburn this from your Graveyard to return a Flame Spell from your Graveyard to hand.,
+FLM-037,Ignition Chain,Flame,Spell,2,,,,Uncommon,Ignite,"Deal 1 damage to any target. If it dies, repeat this effect.",
+FLM-038,Molten Vanguard,Flame,Unit,3,3,3,2,Uncommon,"Guard, Taunt",Allies behind this gain +1 ATK.,
+FLM-039,Volcanic Step,Flame,Spell,1,,,,Uncommon,Advance,"Target Unit may move 2 spaces, ignoring terrain.",
+FLM-040,Flame Wisp,Flame,Unit,2,2,1,1,Uncommon,"Rush, Soar",May move over other Units.,
+FLM-041,Blight Pyromancer,Flame,Unit,4,4,3,2,Uncommon,"Cleave, Scorch",Deals ½ ATK to Units adjacent to its target.,
+FLM-042,Forge Discipline,Flame,Spell,1,,,,Uncommon,,"Draw 2 cards, then Burn 1 Fragment.",
+FLM-043,Ember Herald,Flame,Unit,3,2,3,2,Uncommon,Advance,"At end of turn, create a Burn Marker in this Unit’s Line.",
+FLM-044,Lava Breaker,Flame,Unit,4,4,4,2,Uncommon,Knockback,"When this attacks, push the target 1 space backward.",
+FLM-045,Rekindle,Flame,Spell,1,,,,Uncommon,Reburn,You may Reburn this to revive a 1-cost Unit from your Graveyard.,
+FLM-046,Blazeforge Relic,Flame,Relic,2,,,,Uncommon,,Your Flame Units gain +1 ATK while on Flamefield Tiles.,
+FLM-047,Phoenix Tactician,Flame,Unit,4,3,3,2,Uncommon,"Advance, Reburn","When this dies, Burn 1 Fragment to return it to your hand.",
+FLM-048,Scorched Path,Flame,Spell,3,,,,Uncommon,Flamefield,Create 2 Flamefield Tiles in adjacent spaces.,
+FLM-049,Infernal Fanatic,Flame,Unit,3,3,2,2,Uncommon,Charge,"If this Unit moved this turn, it gains +1 ATK and Rush.",
+FLM-050,Burning Will,Flame,Spell,1,,,,Uncommon,,Target Unit gains +2 ATK if you Burned a Fragment this turn.,
+FLM-051,Flame Reaver,Flame,Unit,5,5,4,3,Rare,"Cleave, Charge","When this destroys a Unit, create a Flamefield Tile in that space.","""Their blades carve molten scars into the world."""
+FLM-052,Infernal Reckoning,Flame,Spell,3,,,,Rare,,Destroy all non-Flame Units on Flamefield Tiles. Create a Burn Marker under each destroyed Unit.,"""When the world burns, there will be no sides—only survivors."""
+FLM-053,Pyric Monument,Flame,Relic,1,,,,Rare,,"Whenever you Burn a Fragment, deal 1 damage to all enemy Units in your front Line.",
+FLM-054,Ember Tyrant,Flame,Unit,6,6,5,3,Rare,"Pierce, Taunt","When this attacks, deal 1 damage to each enemy behind its target.","""He rules not with words, but with the ash of those who spoke against him."""
+FLM-055,Lava Conflux,Flame,Spell,5,,,,Rare,Flamefield,Create Flamefield Tiles in every empty space of the center Line.,"""The ground itself becomes faithless under flame."""
+FLM-056,"Kael, Warchild of the Pyre",Flame,Unit — War Chief,,,40,,Legendary,"Burn, Flamefield","Your Flamefield Tiles deal +1 damage each turn. When an enemy Unit is destroyed, create a Burn Marker in its space.","""He does not seek to conquer—only to ignite what refuses to move."""
+FLM-057,Seraphine the Emberborn,Flame,Unit — War Chief,,,40,,Legendary,"Rush, Advance","Your Units gain +1 MOV. Whenever a Unit Rushes, it gains +1 ATK this turn.","""She dances between flames, teaching even fire to follow her lead."""
+FLM-058,"Dravak, Herald of Cinders",Flame,Unit — War Chief,,,40,,Legendary,"Reburn, Burn","Whenever you Reburn a Fragment, heal 1 damage to your War Chief and deal 1 damage to an enemy Unit.","""From the ashes, he commands both end and beginning."""
+BLD-005,Feast of Binding,Blood,Spell,6,,,,Rare,Drain,All enemies lose 2 HP. Gain Blood equal to the total damage dealt.,"“One vow, many veins.”"
+BLD-006,The Thirst Unending,Blood,Relic,5,,,,Rare,Ward,"Start of your turn: If you have 10+ Blood, heal 2 HP to your War Chief.",“Desire is a wound that refuses to close.”
+BLD-007,Coagulant Behemoth,Blood,Unit,7,7,10,3,Rare,Taunt,On Deploy: Lose 3 HP and gain 3 Blood.,"“Slow as winter, heavy as guilt.”"
+BLD-008,The First Vessel,Blood,Relic,5,,,,Rare,Ritual,Spend 3 Blood: Summon a 2/2 Blood Thrall into your Deployment Zone.,“From this cup came legions.”
+BLD-009,Eclipsed Matron,Blood,Unit,5,3,7,3,Uncommon,,End of turn: You lose 1 HP and gain 1 Blood.,“I spend my days like coins.”
+BLD-010,Crimson Reaver,Blood,Unit,4,4,5,2,Uncommon,Rush,"When this attacks, you may spend 1 Blood: It deals +1 damage.",“Rage walks better on a leash.”
+BLD-011,Flesh Collector,Blood,Unit,3,3,3,2,Uncommon,,"Whenever an enemy Unit dies, gain 1 Blood.","“Nothing is wasted, least of all you.”"
+BLD-012,Cult of the Red Moon,Blood,Unit,4,3,5,2,Uncommon,,"End of your turn: If you have 3+ Blood, deal 1 damage to all enemy Units.",“We rise when the sky turns red.”
+BLD-013,Gravemind Caller,Blood,Unit,5,4,6,3,Uncommon,,Spend 4 Blood: Return a Unit with cost 3 or less from your graveyard to the field.,“The ground keeps our names.”
+BLD-014,Bloodmist Stalker,Blood,Unit,5,4,6,3,Uncommon,,"Whenever you spend Blood, this gets +1 ATK until end of turn.",“I follow the scent of tomorrow’s dead.”
+BLD-015,Veinpiercer Lancer,Blood,Unit,4,4,5,2,Uncommon,Pierce,"When this attacks, you may pay 1 Blood: It ignores Guard this attack.",“A straight line to the heart.”
+BLD-016,Scion of Coagula,Blood,Unit,7,6,9,3,Uncommon,,"Start of your turn: If you have 10+ Blood, double this Unit’s ATK until end of turn.",“Still waters harden to stone and sinew.”
+BLD-017,Warden of Veins,Blood,Unit,5,3,8,3,Uncommon,,Spend 3 Blood: Heal 2 HP to your War Chief.,"“Guard the source, guard the world.”"
+BLD-018,Crimson Howler,Blood,Unit,3,2,5,2,Uncommon,,"If you have 5+ Blood, this gets +1 ATK.",“The chorus begins at first blood.”
+BLD-019,Ritual Executioner,Blood,Unit,4,3,6,2,Uncommon,,"Whenever an allied Unit dies, gain 1 Blood.",“Mercy is the final ritual.”
+BLD-020,Crimson Ascendant,Blood,Unit,6,5,7,3,Uncommon,Soar,"If you have 10+ Blood, this has Soar.",“To rise is to be poured into the sky.”
+BLD-021,Bloodclot Guardian,Blood,Unit,4,3,7,2,Uncommon,Guard,"While you have 5+ Blood, this has Guard.",“Stand until the bleeding stops.”
+BLD-022,Heretic Surgeon,Blood,Unit,3,2,3,2,Uncommon,,Spend 1 Blood: Heal 1 to a friendly Unit.,“I stitch truth where lies once opened.”
+BLD-023,Bloodmist Shrine,Blood,Spell,4,,,,Uncommon,Field,"Whenever you gain Blood this turn, allied Units get +1 ATK until end of turn.",
+BLD-024,Serrated Chalice,Blood,Relic,3,,,,Uncommon,,"Whenever you gain Blood, deal 1 damage to your War Chief.",
+BLD-025,Red Sigil of Command,Blood,Relic,4,,,,Uncommon,,"While you have 5+ Blood, allied Units get +1 ATK.",
+BLD-026,Veins of Ashara,Blood,Spell,3,,,,Uncommon,Ritual,Gain 1 Blood for each allied Unit destroyed this turn.,
+BLD-027,Pact of Draining,Blood,Spell,3,,,,Uncommon,Drain,Target enemy loses 2 HP. You gain 2 HP.,
+BLD-028,Sanguis Pact,Blood,Spell,4,,,,Uncommon,Ritual,Pay 3 HP: Draw 2 cards and gain 2 Blood.,
+BLD-029,Crimson Ritualist,Blood,Unit,3,2,4,2,Common,,On Deploy: Sacrifice another allied Unit to gain 1 Blood and draw a card.,
+BLD-030,Sanguine Blade,Blood,Relic,2,,,,Common,,"Equipped Unit gets +2 ATK. When that Unit dies, gain 1 Blood.",“Every cut remembers.”
+BLD-031,Bloodborne Thrall,Blood,Unit,1,1,2,1,Common,Advance,"If you sacrifice this Unit, gain 1 Blood.",
+BLD-032,Hemorrhage Sigil,Blood,Spell,2,,,,Common,Drain,Deal 2 damage to an enemy Unit. Gain 1 Blood for each damage dealt.,“Magic drawn from the pulse.”
+BLD-033,Vampiric Acolyte,Blood,Unit,2,2,2,1,Common,,"Whenever this deals damage to an enemy Unit, gain 1 Blood.",
+BLD-034,The Red Covenant,Blood,Relic,3,,,,Common,Ritual,Once per turn: Pay 1 HP to add 1 Blood.,“Faith must cost.”
+BLD-035,Ritual Pit,Blood,Spell,3,,,,Common,Field,Allied Units get +1 ATK this turn if you have 5+ Blood.,“Stones drink what we cannot keep.”
+BLD-036,Bloodsong Invocation,Blood,Spell,2,,,,Common,Ritual,Add 2 Blood. Draw a card.,“Sing until marrow answers.”
+BLD-037,Crimson Charger,Blood,Unit,3,3,4,2,Common,Rush,On attack: You lose 1 HP and gain 1 Blood.,
+BLD-038,Bloodroot Shambler,Blood,Unit,2,1,4,1,Common,,Death: Add 1 Blood.,
+BLD-039,Offering Bearer,Blood,Unit,1,1,2,1,Common,Advance,On Deploy: Add 1 Blood.,
+BLD-040,The Draining Rite,Blood,Spell,4,,,,Common,"Ritual, Drain",Destroy target allied Unit. Gain 3 Blood and draw a card.,
+BLD-041,Vessel of Thorns,Blood,Unit,2,1,3,1,Common,Taunt,"Whenever this takes damage, gain 1 Blood.",
+BLD-042,Woundmage Aspirant,Blood,Unit,2,2,2,1,Common,,Death: Deal 1 damage to all enemies.,
+BLD-043,Bleeding Edge,Blood,Relic,1,,,,Common,,Equipped Unit gets +1 ATK and -1 HP.,
+BLD-044,Serrated Altar,Blood,Relic,2,,,,Common,Ritual,Sacrifice a Unit: Gain 2 Blood.,
+BLD-046,Bastion of Crimson Faith,Blood,Spell,3,,,,Common,Field,Allied Units get +1 HP this turn if you have 5+ Blood.,
+BLD-049,Crimson Servant,Blood,Unit,1,1,2,3,Common,,,“Bound to bleed for their master.”
+BLD-050,Hollow Thrall,Blood,Unit,1,2,3,2,Common,,,“Made to fall so others rise.”
+BLD-051,Vesselborn,Blood,Unit,1,1,3,1,Common,,,
+BLD-052,Bloodwretch,Blood,Unit,1,2,2,3,Common,,,
+BLD-052,Bloodbound Shard,Blood,Relic,2,,,,Common,,"Whenever you gain Blood, put a counter on this. Remove 3: Draw a card.",
+BLD-053,Drain the Weak,Blood,Spell,3,,,,Common,Drain,Destroy an enemy Unit with 3 or less HP. Gain 2 Blood.,
+BLD-053,Vein-Hollow,Blood,Unit,1,1,2,2,Common,,,
+BLD-054,Redbound Slave,Blood,Unit,1,1,3,3,Common,,,
+BLD-055,Ash-Drinker,Blood,Unit,1,2,3,1,Common,,,
+BLD-056,Dreg of the Vein,Blood,Unit,1,1,2,2,Common,,,
+BLD-056,Warden’s Chalice,Blood,Relic,2,,,,Common,,"Whenever you spend Blood, heal 1 to your War Chief.",
+BLD-057,Chamber Thrall,Blood,Unit,1,1,3,3,Common,,,
+BLD-058,Scabwalker,Blood,Unit,1,2,2,2,Common,,,
+ASH-001,"Eryndal, the Dustlord",Ash,Unit — War Chief,,,40,,Legendary,"Decay, Renew","Passive — Whenever any Unit dies, gain 1 Ash Fragment. Active — Spend 5 Ash: Return a Unit from either graveyard to its owner’s field.","""He does not mourn the fallen—he counts them. Every death is an offering to order."""
+ASH-002,Vaelira the Unforgotten,Ash,Unit — War Chief,,,40,,Legendary,Renew,"Passive — At end of your turn, restore 1 HP to all allied Units that died this turn. Active — Spend 4 Ash: Renew all Units with cost 2 or less.","""Every prayer she speaks comes from the mouth of the dead."""
+ASH-003,Mournwright Kael,Ash,Unit — War Chief,,,40,,Legendary,"Decay, Dustbound","Passive — Each time an allied Unit dies, your next deployed Unit costs 1 less. Active — Spend 6 Ash: Summon a 3/3 Wraith with Decay.","""He builds legions from the dust of the forgotten."""
+ASH-004,Obsidian Reliquary,Ash,Relic,4,0,0,,Rare,Ward,"Whenever a Unit dies, gain 1 Ash. Spend 3 Ash: Draw a card.",“The past never stays buried.”
+ASH-005,Call of the Barrow,Ash,Spell,5,0,0,,Rare,Gravecall,"If 5+ cards are in your graveyard, return up to 2 Units with cost 3 or less.","“They rise not to serve, but to finish what was left undone.”"
+ASH-006,Eclipse of the Soul,Ash,Spell,6,0,0,,Rare,Echo,"Deal 3 damage to all Units. If a Unit dies, Renew 1 random allied Unit.",“Darkness is memory made whole.”
+ASH-007,Crown of Dust,Ash,Relic,5,0,0,,Rare,Dustbound,"At end of your turn, if something died this turn, all allies gain +1 HP.",“From ruin comes reverence.”
+ASH-008,Rite of Reclamation,Ash,Spell,4,0,0,,Rare,Renew,Pay 3 HP: Return a Unit from your graveyard to the field with -1 ATK.,"“Ash to ash, again and again.”"
+ASH-009,Dustvein Reclaimer,Ash,Unit,4,3,5,2,Uncommon,Renew,"When this dies, you may pay 2 Ash to return it to hand.","“Nothing lost, only misplaced.”"
+ASH-010,Ashfield Marauder,Ash,Unit,3,3,4,2,Uncommon,Dustbound,"When this attacks, if something died this turn, it gains +1 ATK.",“Even dust can draw blood.”
+ASH-011,Cinder Whisperer,Ash,Unit,2,2,3,1,Uncommon,Decay,Death: Deal 1 damage to an enemy Unit.,“It speaks only in the language of endings.”
+ASH-012,Graveglass Oracle,Ash,Unit,5,4,6,3,Uncommon,Gravecall,"Start of your turn: If 5+ cards are in your graveyard, draw a card.",“She reads the future through the fractures.”
+ASH-013,Echoing Hollow,Ash,Relic,3,0,0,,Uncommon,Echo,"Whenever a spell is cast, you may copy it if something died this turn.",“The grave repeats what the living forget.”
+ASH-014,Mournshard Knight,Ash,Unit,4,4,5,2,Uncommon,Renew,"When this dies, you may pay 2 Ash: Return it to the field with -1/-1.",“He fights best after falling.”
+ASH-015,Dustspire Sentinel,Ash,Unit,3,2,5,2,Uncommon,Decay,Death: Inflict -1 ATK to all enemies until end of turn.,“The wind carries his curse.”
+ASH-016,Bonewright Adept,Ash,Unit,3,3,4,2,Uncommon,Dustbound,Gain +1 ATK if something died this turn.,“The bones hum approval.”
+ASH-017,Soulkindler,Ash,Unit,5,4,7,3,Uncommon,"Renew, Gravecall","When this enters, if 5+ cards are in your graveyard, Renew a random Unit.","“From quiet ashes, light again.”"
+ASH-018,Ashworn Cleric,Ash,Unit,2,2,3,1,Uncommon,Renew,Death: Heal 1 to your War Chief.,“Each loss is a lesson in grace.”
+ASH-019,Embercarver,Ash,Unit,3,3,4,2,Uncommon,Decay,Death: Deal 1 to an enemy and gain 1 Ash.,“Carved from what was left behind.”
+ASH-020,Wraithbinder,Ash,Unit,5,4,6,3,Uncommon,Renew,"At start of your turn, Renew 1 allied Unit with cost 2 or less.",“He binds ghosts like others bind wounds.”
+ASH-021,Sepulcher Guard,Ash,Unit,3,2,5,2,Uncommon,Decay,"When this dies, inflict -1 ATK to all enemies.",“Stillness defends the sacred.”
+ASH-022,Dustcall Harvester,Ash,Unit,2,2,3,1,Uncommon,Dustbound,"Whenever something dies, gain 1 Ash.",“Harvest from the hollow.”
+ASH-023,Graven Idol,Ash,Relic,4,0,0,,Uncommon,Gravecall,"At start of your turn, if 5+ cards in grave, draw 1 and lose 1 HP.",“Faith endures through rot.”
+ASH-024,Lament Weaver,Ash,Unit,3,2,3,2,Uncommon,Decay,Death: Deal 1 to all enemies.,“Her song ends only when silence answers.”
+ASH-025,Pale Archivist,Ash,Unit,2,1,4,1,Uncommon,Renew,"When this dies, return a Spell from your graveyard to your hand.",“Every word preserved in soot.”
+ASH-026,Faded Legionnaire,Ash,Unit,4,4,5,2,Uncommon,"Decay, Dustbound","When this attacks, inflict -1 ATK to target enemy until end of turn.","“Once flesh, now memory of war.”"
+ASH-027,Ashborne Zealot,Ash,Unit,3,3,4,2,Uncommon,Dustbound,"At end of your turn, if something died this turn, gain +1 HP.",“Faith burns even in cinders.”
+ASH-028,Cairnward Keeper,Ash,Unit,2,1,4,1,Uncommon,Renew,"When this dies, Renew a random Unit in your graveyard with cost 2 or less.",“He remembers for those who cannot.”
+ASH-029,Ashen Initiate,Ash,Unit,2,2,3,1,Common,Decay,Death: Inflict -1 ATK on an enemy.,“Each fall teaches the next.”
+ASH-030,Cinderfoot Scout,Ash,Unit,2,2,2,1,Common,Dustbound,"At end of your turn, if something died, draw 1 and discard 1.","“Tracks fade, but purpose stays.”"
+ASH-031,Gray Acolyte,Ash,Unit,3,3,3,2,Common,Renew,Death: Gain 1 Ash.,“Every whisper is a prayer to what remains.”
+ASH-032,Boneheap Guard,Ash,Unit,2,2,3,1,Common,Decay,"When this dies, deal 1 to attacker.",“He stands until his dust does.”
+ASH-033,Ashwisp Caller,Ash,Unit,2,1,3,1,Common,Renew,"When this dies, you may pay 1 Ash: Return it to hand.","“A flicker, not yet gone.”"
+ASH-034,Cinder Pilgrim,Ash,Unit,3,3,4,2,Common,Dustbound,"If something died this turn, this gains +1 ATK.",“He walks the long path home.”
+ASH-035,Dustling Adept,Ash,Unit,1,1,2,1,Common,Decay,Death: Deal 1 to an enemy.,“Ash’s first breath.”
+ASH-036,Ashgrasp Monk,Ash,Unit,2,2,2,1,Common,Renew,"When this dies, gain 1 HP.",“Peace through dissolution.”
+ASH-037,Tombfire Adept,Ash,Unit,3,3,4,2,Common,Dustbound,Gain +1 ATK if something died this turn.,“The light remembers the flame.”
+ASH-038,Waneveil Prophet,Ash,Unit,4,3,5,2,Common,Gravecall,"Start of turn: If 5+ cards in grave, gain +1 ATK.",“Even endings crave witnesses.”
+ASH-039,Ashen Wraithcall,Ash,Spell,2,0,0,,Common,Renew,Return a Unit with cost 2 or less from grave to hand.,“Their call never fades.”
+ASH-040,Sootshaper,Ash,Unit,3,3,4,2,Common,Decay,"When this dies, deal 1 to an enemy.","“Formed by loss, hardened by time.”"
+ASH-041,Bone Reliant,Ash,Relic,2,0,0,,Common,Renew,"Whenever a Unit dies, gain 1 HP.",“Restoration through ruin.”
+ASH-042,Pale Reminder,Ash,Unit,2,1,3,1,Common,Decay,Death: Inflict -1 ATK on enemy.,“Memory cuts deeper than steel.”
+ASH-043,Funeral Chant,Ash,Spell,3,0,0,,Common,Echo,"Heal 1 HP to all allies, twice if something died this turn.",“Songs for those who no longer sing.”
+ASH-044,Gravewatch Effigy,Ash,Unit,3,3,4,2,Common,Dustbound,"If something died this turn, this gains Guard.",“To stand where others fell.”
+ASH-045,Ashen Servitor,Ash,Unit,2,2,3,1,Common,Renew,"When this dies, pay 1 Ash: Return it to field.",“Service does not end with life.”
+ASH-046,Mourncaller,Ash,Unit,3,3,4,2,Common,Decay,"When this dies, all enemies lose 1 HP.",“Her cry wakes the sleeping earth.”
+ASH-047,Echoflare,Ash,Spell,2,0,0,,Common,Echo,Deal 1 damage twice to any target.,“Even silence echoes if you listen.”
+ASH-048,Dustwoven Relic,Ash,Relic,3,0,0,,Common,Dustbound,"At end of your turn, if something died, gain 1 Ash.",“Treasures turn to teachings.”
+ASH-049,Cinder Wraith,Ash,Unit,1,1,2,3,Common,,,
+ASH-050,Bone Specter,Ash,Unit,1,2,2,2,Common,,,
+ASH-051,Echo Husk,Ash,Unit,1,1,3,2,Common,,,
+ASH-052,Ash Sentinel,Ash,Unit,1,1,3,1,Common,,,
+ASH-053,Hollow Ember,Ash,Unit,1,2,2,3,Common,,,
+ASH-054,Gray Remnant,Ash,Unit,1,1,2,2,Common,,,
+ASH-055,Dustveil Shade,Ash,Unit,1,1,3,3,Common,,,
+ASH-056,Mourning Fragment,Ash,Unit,1,2,3,1,Common,,,
+ASH-057,Pale Lurker,Ash,Unit,1,1,2,2,Common,,,
+ASH-058,Whispered Form,Ash,Unit,1,2,3,3,Common,,,
+FRG-FLM-001,Flame Fragment,Flame,Fragment,,,,,Resource,Surge,Gain +1 Flame Fragment.,
+FRG-FLM-002,Fragment of the Ember Path,Flame,Fragment,,,,,Resource,Surge,Gain +2 Fragments. Next Unit gains +1 ATK.,
+FRG-FLM-003,Fragment of the Forgeheart,Flame,Fragment,,,,,Resource,Surge,Gain +2 Fragments. All allied Units gain +1 HP this turn.,
+FRG-FLM-004,Fragment of Fury,Flame,Fragment,,,,,Resource,Surge,Gain +3 Fragments. Lose 1 HP.,
+FRG-FLM-005,Fragment of the Inferno,Flame,Fragment,,,,,Resource,Surge,Gain +3 Fragments. Your Units take 1 damage.,
+FRG-FLM-006,Fragment of Wildfire,Flame,Fragment,,,,,Resource,Surge,Gain +4 Fragments. Lose 2 HP and discard 1 card.,
+FRG-FLM-007,Fragment of the Vanguard,Flame,Fragment,,,,,Resource,Surge,Gain +2 Fragments. Next deployed Unit gains Guard.,
+FRG-FLM-008,Fragment of Surging Heat,Flame,Fragment,,,,,Resource,Surge,Gain +1 Fragment. Next Unit gains Rush.,
+FRG-FLM-009,Fragment of Ember Reign,Flame,Fragment,,,,,Resource,Surge,Gain +4 Fragments. All allies lose 1 HP.,
+FRG-FLM-010,Fragment of Scorched Resolve,Flame,Fragment,,,,,Resource,Surge,Gain +3 Fragments. Cannot attack next turn.,
+FRG-FLM-011,Fragment of Unbound Flame,Flame,Fragment,,,,,Resource,Surge,Gain +4 Fragments. Destroy 1 allied Relic.,
+FRG-FLM-012,Fragment of the Blazing March,Flame,Fragment,,,,,Resource,Surge,Gain +2 Fragments. Advance one Unit +1 space.,
+FRG-FLM-013,Fragment of Cinderstorm,Flame,Fragment,,,,,Resource,Surge,Gain +4 Fragments. Take 1 damage for each Unit you control.,
+FRG-BLD-001,Blood Fragment,Blood,Fragment,,,,,Resource,Feast,Gain +1 Blood Fragment.,
+FRG-BLD-002,Fragment of Vitality,Blood,Fragment,,,,,Resource,Feast,Gain +2 Fragments. Heal 1 HP.,
+FRG-BLD-003,Fragment of Covenant,Blood,Fragment,,,,,Resource,Feast,Gain +3 Fragments. Lose 2 HP.,
+FRG-BLD-004,Fragment of Crimson Debt,Blood,Fragment,,,,,Resource,Feast,Gain +4 Fragments. Sacrifice 1 ally.,
+FRG-BLD-005,Fragment of Feast,Blood,Fragment,,,,,Resource,Feast,Gain +2 Fragments. Next attack restores 1 HP.,
+FRG-BLD-006,Fragment of the Thirsting Moon,Blood,Fragment,,,,,Resource,Feast,Gain +3 Fragments. Discard 1 card.,
+FRG-BLD-007,Fragment of the Pale Rite,Blood,Fragment,,,,,Resource,Feast,Gain +4 Fragments. Lose 3 HP.,
+FRG-BLD-008,Fragment of Sanguine Echo,Blood,Fragment,,,,,Resource,Feast,Gain +1 Fragment. Next Unit gains +1 ATK and Harrow.,
+FRG-BLD-009,Fragment of the Crimson Vein,Blood,Fragment,,,,,Resource,Feast,Gain +2 Fragments. Draw 1 card.,
+FRG-BLD-010,Fragment of Hunger’s Will,Blood,Fragment,,,,,Resource,Feast,Gain +3 Fragments. Your War Chief loses 2 HP.,
+FRG-BLD-011,Fragment of the Scarlet Pact,Blood,Fragment,,,,,Resource,Feast,Gain +4 Fragments. Discard your top card.,
+FRG-BLD-012,Fragment of the Drained Heart,Blood,Fragment,,,,,Resource,Feast,Gain +3 Fragments. You cannot Renew next turn.,
+FRG-BLD-013,Fragment of Endless Hunger,Blood,Fragment,,,,,Resource,Feast,Gain +4 Fragments. Lose 2 HP for each enemy destroyed this turn.,
+FRG-ASH-001,Ash Fragment,Ash,Fragment,,,,,Resource,Renew,Gain +1 Ash Fragment.,
+FRG-ASH-002,Fragment of Renewal,Ash,Fragment,,,,,Resource,Renew,Gain +2 Fragments. Renew 1 random Unit.,
+FRG-ASH-003,Fragment of Mourning,Ash,Fragment,,,,,Resource,Renew,Gain +3 Fragments. Lose 1 HP.,
+FRG-ASH-004,Fragment of Oblivion,Ash,Fragment,,,,,Resource,Renew,Gain +4 Fragments. Discard 1 card.,
+FRG-ASH-005,Fragment of the Gray Veil,Ash,Fragment,,,,,Resource,Renew,Gain +2 Fragments. Next Unit gains Ward.,
+FRG-ASH-006,Fragment of Dustbound Faith,Ash,Fragment,,,,,Resource,Renew,Gain +3 Fragments. Lose 2 HP.,
+FRG-ASH-007,Fragment of the Hollow Crown,Ash,Fragment,,,,,Resource,Renew,Gain +4 Fragments. Discard 2 cards.,
+FRG-ASH-008,Fragment of the Silent Choir,Ash,Fragment,,,,,Resource,Renew,"Gain +1 Fragment. Draw 1 card, then discard 1.",
+FRG-ASH-009,Fragment of Forgotten Flame,Ash,Fragment,,,,,Resource,Renew,Gain +2 Fragments. Heal 1 HP.,
+FRG-ASH-010,Fragment of Erosion,Ash,Fragment,,,,,Resource,Renew,Gain +3 Fragments. All Units lose 1 HP.,
+FRG-ASH-011,Fragment of Withering Soul,Ash,Fragment,,,,,Resource,Renew,Gain +4 Fragments. Lose 3 HP.,
+FRG-ASH-012,Fragment of Gravecall,Ash,Fragment,,,,,Resource,Renew,"Gain +3 Fragments. If 5+ cards in grave, Renew 1 Unit.",
+FRG-ASH-013,Fragment of Rebirth’s Dust,Ash,Fragment,,,,,Resource,Renew,Gain +4 Fragments. Exile your top card.,
