@@ -427,23 +427,24 @@ function buildSheetsFromRows(rows){
   return canvases;
 }
 
+<script>
 function openSheetPreviewFrom(rows){
   if(!rows.length){ alert("Nothing to preview. Build a deck first."); return; }
   let pages = buildSheetsFromRows(rows);
   let page = 0;
 
-  const modal = document.getElementById("sheetModal");
-  const img = document.getElementById("sheetImg");
+  const modal    = document.getElementById("sheetModal");
+  const img      = document.getElementById("sheetImg");
   const pageInfo = document.getElementById("pageInfo");
-  const prevBtn = document.getElementById("prevPage");
-  const nextBtn = document.getElementById("nextPage");
-  const dl = document.getElementById("downloadSheet");
+  const prevBtn  = document.getElementById("prevPage");
+  const nextBtn  = document.getElementById("nextPage");
+  const dl       = document.getElementById("downloadSheet");
   const closeBtn = document.getElementById("closeSheet");
 
-  const zoomOut = document.getElementById("zoomOut");
-  const zoomIn = document.getElementById("zoomIn");
-  const zoomRange = document.getElementById("zoomRange");
-  const zoomLabel = document.getElementById("zoomLabel");
+  const zoomOut  = document.getElementById("zoomOut");
+  const zoomIn   = document.getElementById("zoomIn");
+  const zoomRange= document.getElementById("zoomRange");
+  const zoomLabel= document.getElementById("zoomLabel");
   let zoom = 100;
 
   function applyZoom(){
@@ -462,13 +463,23 @@ function openSheetPreviewFrom(rows){
     applyZoom();
   }
 
+  // Close helpers
+  function closeModal(){
+    modal.style.display = "none";
+    // optional: cleanup handlers to avoid duplicates on next open
+    prevBtn.onclick = nextBtn.onclick = zoomOut.onclick = zoomIn.onclick = zoomRange.oninput = null;
+    closeBtn.onclick = null; modal.onclick = null;
+    window.onkeydown = null;
+  }
+
+  // Wire toolbar
   prevBtn.onclick = ()=> show(page-1);
   nextBtn.onclick = ()=> show(page+1);
   zoomOut.onclick = ()=>{ zoom = clamp(zoom - 10); applyZoom(); };
   zoomIn.onclick  = ()=>{ zoom = clamp(zoom + 10); applyZoom(); };
   zoomRange.oninput = ()=>{ zoom = clamp(parseInt(zoomRange.value||"100",10)||100); applyZoom(); };
 
-  // Live text-size sliders
+  // Live text-size sliders (sync with main controls)
   const map = [["pvFsName","fsName"],["pvFsBars","fsBars"],["pvFsRules","fsRules"],["pvFsFlavor","fsFlavor"]];
   function setAndInput(id,val){ const el=document.getElementById(id); if(!el) return; el.value=String(val); el.dispatchEvent(new Event("input",{bubbles:true})); if(el.tagName==="SELECT") el.dispatchEvent(new Event("change",{bubbles:true})); }
   function syncFromBase(){ for(const [pv,base] of map){ const a=$(base), b=$(pv); if(a&&b){ b.value=a.value; }} }
@@ -476,25 +487,25 @@ function openSheetPreviewFrom(rows){
 
   // Stats sliders
   const statMap = [["pvAtk","atk"],["pvHp","hp"],["pvMov","mov"],["pvCost","cost"]];
-  function syncStats(){ for(const [pv,base] of statMap){ const a=$(base), b=$(pv); if(a&&b){ b.value=a.value||"0"; }} }
-  for(const [pv,base] of statMap){ const s=$(pv); if(s){ s.oninput=()=>{ const el=$(base); if(el){ el.value=s.value; el.dispatchEvent(new Event("input",{bubbles:true})); } window.rebuildSheets(); }; } }
+  for(const [pv,base] of statMap){
+    const s=$(pv);
+    if(s){ s.oninput=()=>{ const el=$(base); if(el){ el.value=s.value; el.dispatchEvent(new Event("input",{bubbles:true})); } window.rebuildSheets(); }; }
+  }
 
   // Expose rebuild hook
   window.rebuildSheets = function(){ const cur=page; pages = buildSheetsFromRows(rows); show(Math.min(cur,pages.length-1)); };
 
-  syncFromBase(); syncStats();
-  show(0);
+  // Close actions
+  closeBtn.onclick = (e)=>{ e.preventDefault(); e.stopPropagation(); closeModal(); };
+  modal.onclick = (e)=>{ if(e.target === modal) closeModal(); };
+  window.onkeydown = (e)=>{ if(e.key === "Escape" && modal.style.display === "flex") closeModal(); };
+
+  // Init & open
+  syncFromBase(); show(0);
   modal.style.display="flex";
 }
+</script>
 
-document.getElementById("previewMain").addEventListener("click", ()=>{
-  if(!builtMain.length){ alert("No Main deck assembled yet."); return; }
-  openSheetPreviewFrom(builtMain);
-});
-document.getElementById("previewFrags").addEventListener("click", ()=>{
-  if(!builtFrags.length){ alert("No Fragment deck assembled yet."); return; }
-  openSheetPreviewFrom(builtFrags);
-});
 
 // Manual reload
 document.getElementById("reloadBaked").addEventListener("click", ()=>{ loadBaked(); renderList(); });
@@ -541,3 +552,4 @@ document.getElementById("reloadBaked").addEventListener("click", ()=>{ loadBaked
 
 </body>
 </html>
+
