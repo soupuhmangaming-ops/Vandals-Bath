@@ -377,11 +377,8 @@ $("downloadPng").onclick=()=>{ draw(); const url=$("cardCanvas").toDataURL("imag
 $("exportCsv").onclick=()=>{ if(!list.length) return alert("No rows to export."); downloadCSV("Star_of_Ash_All.csv", toCSV(list)); };
 
 /* ===== Init (CSV fetch) ===== */
-function init(){
-  loadBaked(); renderList(); draw();
-}
+function init(){ loadBaked(); renderList(); draw(); }
 $("reloadBaked").addEventListener("click", ()=>{ loadBaked(); renderList(); });
-
 init();
 
 /* ===== Sheet Preview (10x7, TTS) ===== */
@@ -393,7 +390,7 @@ function renderSingleCardToCanvas(row){
   const set = (id,val)=>{ const el=document.getElementById(id); if(el) el.value=String(val??""); };
   set("cardId", cardId); set("name", name); set("faction", faction); set("type", typ);
   set("cost", cost); set("atk", atk); set("hp", hp); set("mov", mov);
-  set("rarity", rarity); set("keywords", keywords); set("rules", rules); set("flavor", typ); // bottom bar shows type text
+  set("rarity", rarity); set("keywords", keywords); set("rules", rules); set("flavor", typ);
   draw();
   const out=document.createElement("canvas"); out.width=c.width; out.height=c.height; out.getContext("2d").drawImage(c,0,0); return out;
 }
@@ -404,7 +401,6 @@ function buildSheetsFromRows(rows){
   const pages = Math.ceil(rows.length/perPage) || 1;
   const rendered = rows.map(r=>renderSingleCardToCanvas(r));
   const canvases=[];
-
   for(let p=0;p<pages;p++){
     const sheet=document.createElement("canvas"); sheet.width=OUT_W; sheet.height=OUT_H;
     const g=sheet.getContext("2d"); g.clearRect(0,0,OUT_W,OUT_H);
@@ -427,7 +423,6 @@ function buildSheetsFromRows(rows){
   return canvases;
 }
 
-<script>
 function openSheetPreviewFrom(rows){
   if(!rows.length){ alert("Nothing to preview. Build a deck first."); return; }
   let pages = buildSheetsFromRows(rows);
@@ -466,7 +461,7 @@ function openSheetPreviewFrom(rows){
   // Close helpers
   function closeModal(){
     modal.style.display = "none";
-    // optional: cleanup handlers to avoid duplicates on next open
+    // cleanup handlers to avoid duplicates on next open
     prevBtn.onclick = nextBtn.onclick = zoomOut.onclick = zoomIn.onclick = zoomRange.oninput = null;
     closeBtn.onclick = null; modal.onclick = null;
     window.onkeydown = null;
@@ -500,12 +495,26 @@ function openSheetPreviewFrom(rows){
   modal.onclick = (e)=>{ if(e.target === modal) closeModal(); };
   window.onkeydown = (e)=>{ if(e.key === "Escape" && modal.style.display === "flex") closeModal(); };
 
+  // Keep preview sliders synced on open
+  (function syncPreviewsOnOpen(){
+    const pairs=[["pvFsName","fsName"],["pvFsBars","fsBars"],["pvFsRules","fsRules"],["pvFsFlavor","fsFlavor"],
+                 ["pvAtk","atk"],["pvHp","hp"],["pvMov","mov"],["pvCost","cost"]];
+    for(const [pv,base] of pairs){ const s=$(pv), b=$(base); if(s&&b){ s.value = b.value || "0"; }}
+  })();
+
   // Init & open
   syncFromBase(); show(0);
   modal.style.display="flex";
 }
-</script>
 
+document.getElementById("previewMain").addEventListener("click", ()=>{
+  if(!builtMain.length){ alert("No Main deck assembled yet."); return; }
+  openSheetPreviewFrom(builtMain);
+});
+document.getElementById("previewFrags").addEventListener("click", ()=>{
+  if(!builtFrags.length){ alert("No Fragment deck assembled yet."); return; }
+  openSheetPreviewFrom(builtFrags);
+});
 
 // Manual reload
 document.getElementById("reloadBaked").addEventListener("click", ()=>{ loadBaked(); renderList(); });
@@ -552,4 +561,3 @@ document.getElementById("reloadBaked").addEventListener("click", ()=>{ loadBaked
 
 </body>
 </html>
-
