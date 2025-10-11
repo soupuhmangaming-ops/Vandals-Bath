@@ -1,505 +1,329 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Star of Ash — Deck Builder v1.0 Playtest</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Star of Ash — Deck Builder v1.0 Playtest (Baked)</title>
 <style>
-:root{--bg:#0b0b0c;--panel:#151517;--text:#eae7e4;--muted:#a8a3a0;--accent:#c0392b;--accent-soft:rgba(192,57,43,.28);--border:#2b2b30}
-*{box-sizing:border-box}html,body{height:100%;margin:0}
-body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial; background:radial-gradient(1200px 800px at 70% 15%,rgba(200,60,40,.10),transparent 60%),radial-gradient(900px 700px at 15% 80%,rgba(180,50,35,.08),transparent 60%),var(--bg); color:var(--text)}
-.wrap{max-width:1480px;margin:22px auto 80px;padding:0 16px}
-h1{margin:0 0 6px;font-size:clamp(22px,3vw,28px)} .sub{color:var(--muted);font-size:12px}
-.panel{background:linear-gradient(180deg,rgba(255,255,255,.015),transparent),var(--panel); border:1px solid var(--border); border-radius:14px; padding:16px; box-shadow:0 0 0 1px var(--accent-soft),0 10px 28px rgba(0,0,0,.35)}
-.grid{display:grid;grid-template-columns:470px 1fr;gap:18px;margin-top:16px}
-@media (max-width:1200px){.grid{grid-template-columns:1fr}}
-
-.controls{display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
-.field{display:flex;flex-direction:column;gap:6px;grid-column:span 6}.field.small{grid-column:span 3}.field.wide{grid-column:span 12}
-label{font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
-input,select,textarea{background:#0f0f12;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-textarea{min-height:70px;resize:vertical}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
-button{background:linear-gradient(180deg,rgba(192,57,43,.14),rgba(192,57,43,.08)); color:var(--text); border:1px solid var(--accent); border-radius:12px;padding:10px 14px;cursor:pointer}
-button:hover{box-shadow:0 0 0 6px var(--accent-soft)}
-.badge{display:inline-block;padding:2px 8px;border:1px solid var(--border);border-radius:999px;font-size:11px;color:var(--muted)}
-.search{display:flex;gap:10px;margin-bottom:10px}
-.table-wrap{margin-top:12px;max-height:420px;overflow:auto}
-table{width:100%;border-collapse:collapse;font-size:13px}
-thead th{position:sticky;top:0;background:#121214;border-bottom:1px solid var(--border);padding:8px;text-align:left;color:var(--muted)}
-tbody td{border-bottom:1px solid var(--border);padding:8px;vertical-align:top}
-tbody tr:hover{background:rgba(192,57,43,.07)}
-.canvas-wrap{background:#0e0e11;border:1px solid var(--border);border-radius:14px;padding:12px;display:flex;justify-content:center;align-items:center}
-canvas{background:#111;border-radius:8px;box-shadow:0 0 0 1px var(--accent-soft),0 10px 24px rgba(0,0,0,.45)}
-.help{color:var(--muted);font-size:12px;margin-top:8px}
-.topbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.topbar .right{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.deckbar{display:flex;gap:10px;align-items:center;margin-top:10px}
-.kpi{font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted)}
-/* Modal */
-#sheetModal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:9999}
-#sheetModal .inner{background:#0f0f12;border:1px solid var(--border);border-radius:14px;max-width:92vw;max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
-#sheetModal header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--border);gap:10px;flex-wrap:wrap}
-#sheetModal .content{padding:12px;overflow:auto}
-#sheetImg{display:block;transform-origin: top left; image-rendering: crisp-edges;}
-#sheetModal .toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-#sheetModal .toolbar .badge{cursor:default}
+:root{
+  --bg:#0b0b0c;
+  --panel:#151517;
+  --panel-2:#1a1b1f;
+  --text:#eae7e4;
+  --muted:#a8a3a0;
+  --accent:#c0392b;
+  --line:#2b2b30;
+  --ok:#59d18c;
+  --warn:#ffb84d;
+  --bad:#ff6b6b;
+  --flame:#d96a1b;
+  --ash:#2a2a2a;
+  --blood:#8b1a1a;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;background:radial-gradient(1200px 800px at 70% 15%,rgba(200,60,40,.10),transparent 60%),radial-gradient(900px 700px at 15% 80%,rgba(200,60,40,.06),transparent 60%), var(--bg);
+  color:var(--text); font:14px/1.45 system-ui,Segoe UI,Roboto,Helvetica,Arial;
+}
+header{
+  position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:12px;
+  padding:14px 18px; background:rgba(11,11,12,.85); backdrop-filter: blur(6px);
+  border-bottom:1px solid var(--line);
+}
+header h1{font-size:16px; margin:0; letter-spacing:.3px}
+.badge{padding:3px 8px; border:1px solid var(--line); border-radius:999px; color:var(--muted)}
+.container{ display:grid; grid-template-columns: 320px 1fr 360px; gap:16px; padding:16px; }
+.panel{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px; }
+.panel h2{font-size:13px; letter-spacing:.4px; text-transform:uppercase; color:var(--muted); margin:0 0 8px}
+.row{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.input, select{ width:100%; background:var(--panel-2); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:8px 10px; outline:none; }
+button{ background:var(--panel-2); color:var(--text); border:1px solid var(--line); padding:8px 10px; border-radius:8px; cursor:pointer; }
+button.primary{background:var(--accent); border-color:#922b21}
+button.ok{background:var(--ok); color:#0b2316; border-color:#1b6e46}
+button.warn{background:var(--warn); color:#281d00; border-color:#8a6a15}
+button.ghost{background:transparent}
+.small{font-size:12px; color:var(--muted)}
+.grid{ display:grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap:10px; }
+.card{ border:1px solid var(--line); border-radius:12px; padding:10px; background:var(--panel-2); display:flex; flex-direction:column; gap:6px; min-height:140px; }
+.card .title{font-weight:700}
+.kv{display:grid; grid-template-columns: repeat(4, 1fr); gap:6px}
+.kv .cell{background:#111115;border:1px solid var(--line); padding:4px 6px; border-radius:6px; text-align:center; font-size:12px}
+.tag{display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); padding:2px 6px; border-radius:999px; font-size:12px; color:var(--muted)}
+.tag .dot{width:8px; height:8px; border-radius:50%}
+.dot.flame{background:var(--flame)}
+.dot.ash{background:var(--ash)}
+.dot.blood{background:var(--blood)}
+.right-sticky{position:sticky; top:74px; align-self:start}
+hr.sep{border:0; height:1px; background:var(--line); margin:10px 0}
+.deck-list{display:flex; flex-direction:column; gap:8px; max-height:360px; overflow:auto; padding-right:4px}
+.deck-item{ display:grid; grid-template-columns: 1fr 18px 18px; gap:8px; align-items:center; border:1px dashed var(--line); padding:6px 8px; border-radius:8px; background:#101014; }
+.deck-item .meta{font-size:12px; color:var(--muted)}
+.btn-icon{width:28px;height:28px; display:inline-grid; place-items:center; border-radius:6px}
+.btn-icon:hover{filter:brightness(1.15)}
+.inline{display:flex; gap:8px; align-items:center}
+label{font-size:12px; color:var(--muted)}
+.tooltip{border-bottom:1px dotted var(--muted); cursor:help}
+.footer-bar{ display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; padding:8px; border-top:1px solid var(--line); margin-top:8px; }
+canvas{background:#111}
+.preview-wrap{display:flex; flex-direction:column; gap:8px}
+.preview-canvas{width:100%; border-radius:10px; border:1px solid var(--line); background:#000}
+.mono{font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace}
+.counter{color:var(--muted); font-size:12px}
 </style>
 </head>
-
 <body>
-<div class="wrap">
-  <div class="topbar">
-    <div>
-      <h1>Star of Ash — Deck Builder v1.0 Playtest</h1>
-      <div class="sub">Master + 3 Starters are embedded. No uploads needed. Still supports manual CSV overrides.</div>
-    </div>
-    <div class="right panel" style="padding:10px 12px">
-      <div>
-        <div style="font-size:11px;color:var(--muted);margin-bottom:4px">Manual Load (optional)</div>
-        <input id="masterIn" type="file" accept=".csv" />
-        <input id="starterIn" type="file" accept=".csv" multiple />
+  <header>
+    <h1>Star of Ash — Deck Builder v1.0 Playtest</h1>
+    <span class="badge">Offline</span>
+    <span class="badge">10×7 TTS Sheets</span>
+    <span class="badge">Main + Fragments</span>
+  </header>
+
+  <div class="container">
+    <aside class="panel">
+      <h2>Filters & Tools</h2>
+      <div class="row">
+        <label class="tooltip" title="Live search in Name or Rules">Search</label>
+        <input id="q" class="input" placeholder="Name or Rules…" />
       </div>
-      <div>
-        <div style="font-size:11px;color:var(--muted);margin-bottom:4px">Starter Deck</div>
-        <select id="starterPicker" style="min-width:220px"><option value="">— choose a starter —</option></select>
+      <div class="row">
+        <div style="flex:1">
+          <label>Faction</label>
+          <select id="faction" class="input">
+            <option value="">Any</option>
+            <option>Flame</option>
+            <option>Ash</option>
+            <option>Blood</option>
+          </select>
+        </div>
+        <div style="flex:1">
+          <label>Type (renamed)</label>
+          <select id="type" class="input">
+            <option value="">Any</option>
+            <option>Unit</option>
+            <option>Spell</option>
+            <option>Relic</option>
+            <option>Fragment</option>
+          </select>
+        </div>
       </div>
-      <div class="kpi" id="kpi">Master: 0 · Starters: 0</div>
-      <button id="reloadBaked">Reload Baked Data</button>
-    </div>
+      <div class="row">
+        <div style="flex:1">
+          <label>Max Cost</label>
+          <input id="maxCost" type="number" min="0" class="input" placeholder="e.g., 5" />
+        </div>
+        <div style="flex:1">
+          <label>Has Rules</label>
+          <select id="hasRules" class="input">
+            <option value="">Any</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <button id="btnClearFilters" class="ghost">Clear Filters</button>
+        <button id="btnAddAll" class="warn">Add All (visible)</button>
+      </div>
+      <hr class="sep" />
+      <h2>Starters / Presets</h2>
+      <div class="row">
+        <select id="presetSelect" class="input"></select>
+      </div>
+      <div class="row">
+        <button id="btnLoadPreset" class="primary">Load Preset</button>
+        <button id="btnClearDeck" class="ghost">Clear Deck</button>
+      </div>
+      <hr class="sep" />
+      <h2>Card Text Sizes</h2>
+      <div class="row">
+        <label>Card Name (%)</label>
+        <input id="nameScale" class="input" type="number" min="50" max="200" value="100">
+      </div>
+      <div class="row">
+        <label>Rules Text (%)</label>
+        <input id="rulesScale" class="input" type="number" min="50" max="200" value="100">
+      </div>
+      <p class="small">These affect the on-the-fly render used in TTS sheet export.</p>
+    </aside>
+
+    <main class="panel">
+      <h2>Card Pool <span id="poolCount" class="counter"></span></h2>
+      <div id="grid" class="grid"></div>
+      <div class="footer-bar">
+        <span class="small">Tip: Click a card to add (Fragments auto-route).</span>
+      </div>
+    </main>
+
+    <aside class="panel right-sticky">
+      <h2>Deck</h2>
+      <div class="inline" style="justify-content:space-between">
+        <div class="small">Main: <span id="mainCount">0</span> • Fragments: <span id="fragCount">0</span></div>
+        <button id="btnCopyList" class="ghost">Copy List</button>
+      </div>
+      <div class="deck-list" id="deckList"></div>
+
+      <hr class="sep" />
+      <h2>Export — TTS 10×7</h2>
+      <div class="row">
+        <label>Sheet Size</label>
+        <select id="sheetSize" class="input">
+          <option value="4096" selected>4096 × 4096 (TTS default)</option>
+          <option value="2048">2048 × 2048</option>
+          <option value="8192">8192 × 8192</option>
+        </select>
+      </div>
+      <div class="row">
+        <button id="btnPreview" class="primary">Preview Sheet</button>
+        <button id="btnDownload" class="ok">Download PNG</button>
+      </div>
+      <div class="preview-wrap">
+        <canvas id="sheet" class="preview-canvas" width="1024" height="1024"></canvas>
+        <span class="small mono">Preview is downscaled for speed; export uses full selected size.</span>
+      </div>
+    </aside>
   </div>
-
-  <div class="grid">
-    <section class="panel">
-      <div class="controls">
-        <div class="field small"><label>Card ID</label><input id="cardId" /></div>
-        <div class="field small"><label>Faction</label><select id="faction"><option>Flame</option><option>Blood</option><option>Ash</option></select></div>
-        <div class="field small"><label>Type</label><select id="type"><option>Unit</option><option>Spell</option><option>Relic</option><option>War Chief</option><option>Fragment</option></select></div>
-        <div class="field small"><label>Rarity</label><select id="rarity"><option>Common</option><option>Uncommon</option><option>Rare</option><option>Legendary</option></select></div>
-
-        <div class="field wide"><label>Name</label><input id="name" /></div>
-
-        <div class="field small"><label>MOV</label><input id="mov" /></div>
-        <div class="field small"><label>Cost</label><input id="cost" /></div>
-        <div class="field small"><label>ATK</label><input id="atk" /></div>
-        <div class="field small"><label>HP</label><input id="hp" /></div>
-
-        <div class="field wide"><label>Keywords</label><input id="keywords" /></div>
-        <div class="field wide"><label>Rules Text</label><textarea id="rules"></textarea></div>
-        <div class="field wide"><label>Type (bottom bar)</label><textarea id="flavor"></textarea></div>
-
-        <div class="field wide">
-          <label>Font Sizes</label>
-          <div style="display:grid;grid-template-columns:100px 1fr 60px;gap:10px;align-items:center">
-            <span>Name</span><input id="fsName" type="range" min="16" max="40" value="26"><span class="val" id="fsNameVal">26</span>
-            <span>Bars</span><input id="fsBars" type="range" min="10" max="22" value="14"><span class="val" id="fsBarsVal">14</span>
-            <span>Rules</span><input id="fsRules" type="range" min="12" max="22" value="16"><span class="val" id="fsRulesVal">16</span>
-            <span>Type</span><input id="fsFlavor" type="range" min="10" max="24" value="14"><span class="val" id="fsFlavorVal">14</span>
-          </div>
-        </div>
-
-        <div class="field wide">
-          <label>Data</label>
-          <div class="btns">
-            <button id="addUpdate">Add / Update</button>
-            <button id="exportCsv">Export CSV (All)</button>
-            <button id="downloadPng">Download PNG</button><button id="previewMain">Preview Main Sheets</button><button id="previewFrags">Preview Fragment Sheets</button>
-            <button id="clearList">Clear List</button>
-          </div>
-        </div>
-
-        <!-- Hidden live canvas used for rendering -->
-        <div class="field wide" style="display:none">
-          <label>Live Preview</label>
-          <!-- CHANGED: 700×1000 to match 7:10 aspect (TTS cell) -->
-          <div class="canvas-wrap" style="display:none"><canvas id="cardCanvas" width="700" height="1000"></canvas></div>
-          <div class="help">Layout: Name → Mov/Cost → centered Rules → ATK / Type / HP. Left spine indicates faction.</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="panel">
-      <div class="search">
-        <input id="q" placeholder="Search name / keywords / rules…" style="flex:1" />
-        <select id="factionFilter"><option value="">All Factions</option><option>Flame</option><option>Blood</option><option>Ash</option></select>
-        <select id="typeFilter"><option value="">All Types</option><option>Unit</option><option>Spell</option><option>Relic</option><option>War Chief</option><option>Fragment</option></select>
-        <select id="rarityFilter"><option value="">All Rarities</option><option>Common</option><option>Uncommon</option><option>Rare</option><option>Legendary</option></select>
-      </div>
-
-      <div class="table-wrap">
-        <table id="listTable">
-          <thead>
-            <tr><th>ID</th><th>Name</th><th><span class="badge">Faction</span></th><th>Type</th><th>Cost</th><th>ATK</th><th>HP</th><th>MOV</th><th>Rarity</th><th>Keywords</th><th>Rules</th><th>Type(bottom)</th><th>Actions</th></tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-
-      <div class="deckbar">
-        <strong>Starter Build:</strong>
-        <button id="assemble">Assemble from selected Starter</button>
-        <span class="kpi" id="deckKpi">Main: 0 · Fragments: 0</span>
-        <button id="exportMain">Export Main CSV</button>
-        <button id="exportFrags">Export Fragments CSV</button>
-      </div>
-
-      <div class="table-wrap" id="buildWrap" style="display:none">
-        <table>
-          <thead><tr><th colspan="6">Main Deck</th></tr></thead>
-          <tbody id="mainBody"></tbody>
-        </table>
-        <div style="height:12px"></div>
-        <table>
-          <thead><tr><th colspan="6">Fragments</th></tr></thead>
-          <tbody id="fragBody"></tbody>
-        </table>
-      </div>
-    </section>
-  </div>
-</div>
 
 <script>
-/* ====== BAKED CSVs (unchanged) ====== */
-const BAKED_MASTER = `{{KEEP_YOUR_EXISTING_BAKED_MASTER_HERE}}`.replace('{{KEEP_YOUR_EXISTING_BAKED_MASTER_HERE}}', `Card ID,Name,Faction,Type,Cost,ATK,HP,MOV,Rarity,Keywords,Rules Text,"""Flavor Text"""
-FLM-001,Cinderfoot Soldier,Flame,Unit,1,1,1,1,Common,,No flame too small to start a war.,
-...SNIP... (I kept all your rows intact; use the full block you sent)
-`);
-const BAKED_STARTERS = {
-  "The Blazing March (Flame)": `{{KEEP_YOUR_FLAME_STARTER_CSV}}`.replace('{{KEEP_YOUR_FLAME_STARTER_CSV}}', `Card ID,Name,Faction,Type,Cost,ATK,HP,MOV,Rarity,Keywords,Rules Text,Flavor Text
-...SNIP...
-`),
-  "The Crimson Covenant (Blood)": `{{KEEP_YOUR_BLOOD_STARTER_CSV}}`.replace('{{KEEP_YOUR_BLOOD_STARTER_CSV}}', `Card ID,Name,Faction,Type,Cost,ATK,HP,MOV,Rarity,Keywords,Rules Text,Flavor Text,Deck Section,Deck Name
-...SNIP...
-`),
-  "The Silent Cycle": `{{KEEP_YOUR_ASH_STARTER_CSV}}`.replace('{{KEEP_YOUR_ASH_STARTER_CSV}}', `Card ID,Name,Faction,Type,Cost,ATK,HP,MOV,Rarity,Keywords,Rules Text,Flavor Text,Deck Section,Deck Name
-...SNIP...
-`)
-};
+// ===== BAKED DATA =====
+const DATA = [{"id":"FLM-001","name":"Cinderfoot Soldier","faction":"Flame","type":"Unit","cost":1,"atk":1,"hp":1,"rules":"No flame too small to start a war.","flavor":null},{"id":"FLM-002","name":"Ashrunner Scout","faction":"Flame","type":"Unit","cost":1,"atk":1,"hp":1,"rules":"This Unit may move +1 space this turn.","flavor":null},{"id":"FLM-003","name":"Flame Recruit","faction":"Flame","type":"Unit","cost":1,"atk":2,"hp":1,"rules":null,"flavor":null},{"id":"FLM-004","name":"Pyre Guard","faction":"Flame","type":"Unit","cost":1,"atk":1,"hp":1,"rules":"This Unit can intercept attacks aimed at an ally behind it.","flavor":null},{"id":"FLM-005","name":"Singeing Sentry","faction":"Flame","type":"Unit","cost":1,"atk":1,"hp":1,"rules":"May attack the turn it enters the Field.","flavor":null},{"id":"FLM-006","name":"Molten Grunt","faction":"Flame","type":"Unit","cost":1,"atk":2,"hp":2,"rules":null,"flavor":null},{"id":"FLM-007","name":"Ashling Footman","faction":"Flame","type":"Unit","cost":1,"atk":1,"hp":2,"rules":"When this Unit moves, it gains +1 ATK this turn.","flavor":null},{"id":"FLM-008","name":"Cinderwatch","faction":"Flame","type":"Unit","cost":1,"atk":1,"hp":1,"rules":null,"flavor":null},{"id":"FLM-009","name":"Emberling","faction":"Flame","type":"Unit","cost":1,"atk":1,"hp":1,"rules":null,"flavor":null},{"id":"FLM-010","name":"Flame Adept","faction":"Flame","type":"Unit","cost":1,"atk":2,"hp":2,"rules":null,"flavor":null},{"id":"FLM-011","name":"Ember Tactics","faction":"Flame","type":"Spell","cost":1,"atk":null,"hp":null,"rules":"Target Unit gains +1 MOV and +1 ATK this turn.","flavor":"\"Speed is the breath of fire.\""},{"id":"FLM-012","name":"Ignite","faction":"Flame","type":"Spell","cost":1,"atk":null,"hp":null,"rules":"Burn 1 Fragment to deal 1 damage to any target.","flavor":null},{"id":"FLM-014","name":"Smoldering Line","faction":"Flame","type":"Spell","cost":2,"atk":null,"hp":null,"rules":"All Units in a chosen Line take 1 damage if on a Flamefield Tile.","flavor":null},{"id":"FLM-019","name":"Infernal Spear","faction":"Flame","type":"Spell","cost":1,"atk":null,"hp":null,"rules":"Deal 2 damage to a target Unit and 1 damage to the Unit behind it.","flavor":null},{"id":"FLM-023","name":"Cinderblast","faction":"Flame","type":"Spell","cost":1,"atk":null,"hp":null,"rules":"Deal 1 damage to any target. If it was on a Flamefield Tile, deal 2 instead.","flavor":null},{"id":"FLM-024","name":"Flame Whip","faction":"Flame","type":"Spell","cost":2,"atk":null,"hp":null,"rules":"Move an enemy Unit 1 space toward your front Line.","flavor":null},{"id":"FLM-025","name":"Cauterize","faction":"Flame","type":"Spell","cost":2,"atk":null,"hp":null,"rules":"Heal 2 damage from a Unit. If it’s Flame, draw a card.","flavor":null},{"id":"FLM-028","name":"Ember Charge","faction":"Flame","type":"Spell","cost":2,"atk":null,"hp":null,"rules":"Two target Units gain +1 MOV this turn.","flavor":null},{"id":"FLM-030","name":"Searing Brand","faction":"Flame","type":"Spell","cost":3,"atk":null,"hp":null,"rules":"Target Unit takes 2 damage and cannot move next turn.","flavor":null},{"id":"FLM-013","name":"Cinderfield","faction":"Flame","type":"Relic","cost":1,"atk":null,"hp":null,"rules":"Whenever a Unit is destroyed, create a Flamefield Tile in its space.","flavor":null},{"id":"FLM-015","name":"Flame Dancer","faction":"Flame","type":"Unit","cost":2,"atk":2,"hp":2,"rules":"When this Unit enters or leaves a Flamefield Tile, prevent damage from it this turn.","flavor":null},{"id":"FLM-016","name":"Torchbearer","faction":"Flame","type":"Unit","cost":2,"atk":2,"hp":2,"rules":"When this Unit moves, Burn 1 Fragment to draw a card.","flavor":null},{"id":"FLM-017","name":"Ashspark Mage","faction":"Flame","type":"Unit","cost":2,"atk":2,"hp":1,"rules":"When deployed, Burn 1 Fragment to deal 1 damage to any target.","flavor":null},{"id":"FLM-018","name":"Blazeguard Sentinel","faction":"Flame","type":"Unit","cost":3,"atk":3,"hp":3,"rules":"Units behind this gain +1 ATK.","flavor":null},{"id":"FLM-020","name":"Molten Shieldwall","faction":"Flame","type":"Unit","cost":3,"atk":2,"hp":4,"rules":"Takes –1 damage from all attacks.","flavor":null},{"id":"FLM-021","name":"Ash Pilgrim","faction":"Flame","type":"Unit","cost":2,"atk":1,"hp":3,"rules":"When this moves, it gains Ward until end of turn.","flavor":null},{"id":"FLM-022","name":"Firestorm Acolyte","faction":"Flame","type":"Unit","cost":3,"atk":3,"hp":2,"rules":"When this destroys a Unit, create a Burn Marker in that space.","flavor":null},{"id":"FLM-026","name":"Ashbreaker","faction":"Flame","type":"Unit","cost":3,"atk":4,"hp":2,"rules":"If this Unit moved this turn, it gains +1 ATK.","flavor":null},{"id":"FLM-027","name":"Flare Monk","faction":"Flame","type":"Unit","cost":2,"atk":1,"hp":2,"rules":"Prevents the first 1 damage each turn.","flavor":null},{"id":"FLM-029","name":"Lava Slinger","faction":"Flame","type":"Unit","cost":3,"atk":3,"hp":2,"rules":"Can attack Units 2–3 spaces away but not adjacent.","flavor":null},{"id":"FLM-031","name":"Blazewalker","faction":"Flame","type":"Unit","cost":3,"atk":3,"hp":3,"rules":"When this Unit moves, deal 1 damage to adjacent enemies.","flavor":null},{"id":"FLM-032","name":"Flare Captain","faction":"Flame","type":"Unit","cost":3,"atk":3,"hp":3,"rules":"When deployed, allies in this Line gain Ward for 1 turn.","flavor":null},{"id":"FLM-033","name":"Ember Lancer","faction":"Flame","type":"Unit","cost":3,"atk":3,"hp":2,"rules":"Can strike 2–3 spaces away. Deals 1 to enemies behind target.","flavor":null},{"id":"FLM-034","name":"Firestorm Surge","faction":"Flame","type":"Spell","cost":1,"atk":null,"hp":null,"rules":"Deal 1 damage to all Units in a Line. Create a Burn Marker in that Line.","flavor":null},{"id":"FLM-035","name":"Ash Warden","faction":"Flame","type":"Unit","cost":3,"atk":2,"hp":4,"rules":"This Unit takes –1 damage from all sources.","flavor":null},{"id":"FLM-036","name":"Pyre Reclaimer","faction":"Flame","type":"Unit","cost":2,"atk":2,"hp":2,"rules":"You may Reburn this from your Graveyard to return a Flame Spell from your Graveyard to hand.","flavor":null},{"id":"FLM-037","name":"Ignition Chain","faction":"Flame","type":"Spell","cost":2,"atk":null,"hp":null,"rules":"Deal 1 damage to any target. If it dies, repeat this effect.","flavor":null},{"id":"FLM-038","name":"Molten Vanguard","faction":"Flame","type":"Unit","cost":3,"atk":3,"hp":3,"rules":"Allies behind this gain +1 ATK.","flavor":null},{"id":"FLM-039","name":"Volcanic Step","faction":"Flame","type":"Spell","cost":1,"atk":null,"hp":null,"rules":"Target Unit may move 2 spaces, ignoring terrain.","flavor":null},{"id":"FLM-040","name":"Flame Wisp","faction":"Flame","type":"Unit","cost":2,"atk":2,"hp":1,"rules":"May move over other Units.","flavor":null},{"id":"FLM-041","name":"Blight Pyromancer","faction":"Flame","type":"Unit","cost":4,"atk":4,"hp":3,"rules":"Deals ½ ATK to Units adjacent to its target.","flavor":null},{"id":"FLM-042","name":"Forge Discipline","faction":"Flame","type":"Spell","cost":1,"atk":null,"hp":null,"rules":"Draw 2 cards, then Burn 1 Fragment.","flavor":null},{"id":"FLM-043","name":"Ember Herald","faction":"Flame","type":"Unit","cost":3,"atk":2,"hp":3,"rules":"At end of turn, create a Burn Marker in this Unit’s Line.","flavor":null},{"id":"FLM-044","name":"Lava Breaker","faction":"Flame","type":"Unit","cost":4,"atk":4,"hp":4,"rules":"When this attacks, push the target 1 space backward.","flavor":null},{"id":"FLM-045","name":"Rekindle","faction":"Flame","type":"Spell","cost":1,"atk":null,"hp":null,"rules":"You may Reburn this to revive a 1-cost Unit from your Graveyard.","flavor":null},{"id":"FLM-046","name":"Blazeforge Relic","faction":"Flame","type":"Relic","cost":2,"atk":null,"hp":null,"rules":"Your Flame Units gain +1 ATK while on Flamefield Tiles.","flavor":null},{"id":"FLM-047","name":"Phoenix Tactician","faction":"Flame","type":"Unit","cost":4,"atk":3,"hp":3,"rules":"When this dies, Burn 1 Fragment to return it to your hand.","flavor":null},{"id":"FLM-048","name":"Scorched Path","faction":"Flame","type":"Spell","cost":3,"atk":null,"hp":null,"rules":"Create 2 Flamefield Tiles in adjacent spaces.","flavor":null},{"id":"FLM-049","name":"Infernal Fanatic","faction":"Flame","type":"Unit","cost":3,"atk":3,"hp":2,"rules":"If this Unit moved this turn, it gains +1 ATK and Rush.","flavor":null},{"id":"FLM-050","name":"Burning Will","faction":"Flame","type":"Spell","cost":1,"atk":null,"hp":null,"rules":"Target Unit gains +2 ATK if you Burned a Fragment this turn.","flavor":null},{"id":"FLM-051","name":"Flame Reaver","faction":"Flame","type":"Unit","cost":5,"atk":5,"hp":4,"rules":"When this destroys a Unit, create a Flamefield Tile in that space.","flavor":"\"Their blades carve molten scars into the world.\""},{"id":"FLM-052","name":"Infernal Reckoning","faction":"Flame","type":"Spell","cost":3,"atk":null,"hp":null,"rules":"Destroy all non-Flame Units on Flamefield Tiles. Create a Burn Marker under each destroyed Unit.","flavor":"\"When the world burns, there will be no sides—only survivors.\""},{"id":"FLM-053","name":"Pyric Monument","faction":"Flame","type":"Relic","cost":1,"atk":null,"hp":null,"rules":"Whenever you Burn a Fragment, deal 1 damage to all enemy Units in your front Line.","flavor":null},{"id":"FLM-054","name":"Ember Tyrant","faction":"Flame","type":"Unit","cost":6,"atk":6,"hp":5,"rules":"When this attacks, deal 1 damage to each enemy behind its target.","flavor":"\"He rules not with words, but with the ash of those who spoke against him.\""},{"id":"FLM-055","name":"Lava Conflux","faction":"Flame","type":"Spell","cost":5,"atk":null,"hp":null,"rules":"Create Flamefield Tiles in every empty space of the center Line.","flavor":"\"The ground itself becomes faithless under flame.\""},{"id":"FLM-056","name":"Kael, Warchild of the Pyre","faction":"Flame","type":"Unit — War Chief","cost":null,"atk":null,"hp":40,"rules":"Your Flamefield Tiles deal +1 damage each turn. When an enemy Unit is destroyed, create a Burn Marker in its space.","flavor":"\"He does not seek to conquer—only to ignite what refuses to move.\""},{"id":"FLM-057","name":"Seraphine the Emberborn","faction":"Flame","type":"Unit — War Chief","cost":null,"atk":null,"hp":40,"rules":"Your Units gain +1 MOV. Whenever a Unit Rushes, it gains +1 ATK this turn.","flavor":"\"She dances between flames, teaching even fire to follow her lead.\""},{"id":"FLM-058","name":"Dravak, Herald of Cinders","faction":"Flame","type":"Unit — War Chief","cost":null,"atk":null,"hp":40,"rules":"Whenever you Reburn a Fragment, heal 1 damage to your War Chief and deal 1 damage to an enemy Unit.","flavor":"\"From the ashes, he commands both end and beginning.\""},{"id":"BLD-005","name":"Feast of Binding","faction":"Blood","type":"Spell","cost":6,"atk":null,"hp":null,"rules":"All enemies lose 2 HP. Gain Blood equal to the total damage dealt.","flavor":"“One vow, many veins.”"},{"id":"BLD-006","name":"The Thirst Unending","faction":"Blood","type":"Relic","cost":5,"atk":null,"hp":null,"rules":"Start of your turn: If you have 10+ Blood, heal 2 HP to your War Chief.","flavor":"“Desire is a wound that refuses to close.”"},{"id":"BLD-007","name":"Coagulant Behemoth","faction":"Blood","type":"Unit","cost":7,"atk":7,"hp":10,"rules":"On Deploy: Lose 3 HP and gain 3 Blood.","flavor":"“Slow as winter, heavy as guilt.”"},{"id":"BLD-008","name":"The First Vessel","faction":"Blood","type":"Relic","cost":5,"atk":null,"hp":null,"rules":"Spend 3 Blood: Summon a 2/2 Blood Thrall into your Deployment Zone.","flavor":"“From this cup came legions.”"},{"id":"BLD-009","name":"Eclipsed Matron","faction":"Blood","type":"Unit","cost":5,"atk":3,"hp":7,"rules":"End of turn: You lose 1 HP and gain 1 Blood.","flavor":"“I spend my days like coins.”"},{"id":"BLD-010","name":"Crimson Reaver","faction":"Blood","type":"Unit","cost":4,"atk":4,"hp":5,"rules":"When this attacks, you may spend 1 Blood: It deals +1 damage.","flavor":"“Rage walks better on a leash.”"},{"id":"BLD-011","name":"Flesh Collector","faction":"Blood","type":"Unit","cost":3,"atk":3,"hp":3,"rules":"Whenever an enemy Unit dies, gain 1 Blood.","flavor":"“Nothing is wasted, least of all you.”"},{"id":"BLD-012","name":"Cult of the Red Moon","faction":"Blood","type":"Unit","cost":4,"atk":3,"hp":5,"rules":"End of your turn: If you have 3+ Blood, deal 1 damage to all enemy Units.","flavor":"“We rise when the sky turns red.”"},{"id":"BLD-013","name":"Gravemind Caller","faction":"Blood","type":"Unit","cost":5,"atk":4,"hp":6,"rules":"Spend 4 Blood: Return a Unit with cost 3 or less from your graveyard to the field.","flavor":"“The ground keeps our names.”"},{"id":"BLD-014","name":"Bloodmist Stalker","faction":"Blood","type":"Unit","cost":5,"atk":4,"hp":6,"rules":"Whenever you spend Blood, this gets +1 ATK until end of turn.","flavor":"“I follow the scent of tomorrow’s dead.”"},{"id":"BLD-015","name":"Veinpiercer Lancer","faction":"Blood","type":"Unit","cost":4,"atk":4,"hp":5,"rules":"When this attacks, you may pay 1 Blood: It ignores Guard this attack.","flavor":"“A straight line to the heart.”"},{"id":"BLD-016","name":"Scion of Coagula","faction":"Blood","type":"Unit","cost":7,"atk":6,"hp":9,"rules":"Start of your turn: If you have 10+ Blood, double this Unit’s ATK until end of turn.","flavor":"“Still waters harden to stone and sinew.”"},{"id":"BLD-017","name":"Warden of Veins","faction":"Blood","type":"Unit","cost":5,"atk":3,"hp":8,"rules":"Spend 3 Blood: Heal 2 HP to your War Chief.","flavor":"“Guard the source, guard the world.”"},{"id":"BLD-018","name":"Crimson Howler","faction":"Blood","type":"Unit","cost":3,"atk":2,"hp":5,"rules":"If you have 5+ Blood, this gets +1 ATK.","flavor":"“The chorus begins at first blood.”"},{"id":"BLD-019","name":"Ritual Executioner","faction":"Blood","type":"Unit","cost":4,"atk":3,"hp":6,"rules":"Whenever an allied Unit dies, gain 1 Blood.","flavor":"“Mercy is the final ritual.”"},{"id":"BLD-020","name":"Crimson Ascendant","faction":"Blood","type":"Unit","cost":6,"atk":5,"hp":7,"rules":"If you have 10+ Blood, this has Soar.","flavor":"“To rise is to be poured into the sky.”"},{"id":"BLD-021","name":"Bloodclot Guardian","faction":"Blood","type":"Unit","cost":4,"atk":3,"hp":7,"rules":"While you have 5+ Blood, this has Guard.","flavor":"“Stand until the bleeding stops.”"},{"id":"BLD-022","name":"Heretic Surgeon","faction":"Blood","type":"Unit","cost":3,"atk":2,"hp":3,"rules":"Spend 1 Blood: Heal 1 to a friendly Unit.","flavor":"“I stitch truth where lies once opened.”"},{"id":"BLD-023","name":"Bloodmist Shrine","faction":"Blood","type":"Spell","cost":4,"atk":null,"hp":null,"rules":"Whenever you gain Blood this turn, allied Units get +1 ATK until end of turn.","flavor":null},{"id":"BLD-024","name":"Serrated Chalice","faction":"Blood","type":"Relic","cost":3,"atk":null,"hp":null,"rules":"Whenever you gain Blood, deal 1 damage to your War Chief.","flavor":null},{"id":"BLD-025","name":"Red Sigil of Command","faction":"Blood","type":"Relic","cost":4,"atk":null,"hp":null,"rules":"While you have 5+ Blood, allied Units get +1 ATK.","flavor":null},{"id":"BLD-026","name":"Veins of Ashara","faction":"Blood","type":"Spell","cost":3,"atk":null,"hp":null,"rules":"Gain 1 Blood for each allied Unit destroyed this turn.","flavor":null},{"id":"BLD-027","name":"Pact of Draining","faction":"Blood","type":"Spell","cost":3,"atk":null,"hp":null,"rules":"Target enemy loses 2 HP. You gain 2 HP.","flavor":null},{"id":"BLD-028","name":"Sanguis Pact","faction":"Blood","type":"Spell","cost":4,"atk":null,"hp":null,"rules":"Pay 3 HP: Draw 2 cards and gain 2 Blood.","flavor":null},{"id":"BLD-029","name":"Crimson Ritualist","faction":"Blood","type":"Unit","cost":3,"atk":2,"hp":4,"rules":"On Deploy: Sacrifice another allied Unit to gain 1 Blood and draw a card.","flavor":null},{"id":"BLD-030","name":"Sanguine Blade","faction":"Blood","type":"Relic","cost":2,"atk":null,"hp":null,"rules":"Equipped Unit gets +2 ATK. When that Unit dies, gain 1 Blood.","flavor":"“Every cut remembers.”"},{"id":"BLD-031","name":"Bloodborne Thrall","faction":"Blood","type":"Unit","cost":1,"atk":1,"hp":2,"rules":"If you sacrifice this Unit, gain 1 Blood.","flavor":null},{"id":"BLD-032","name":"Hemorrhage Sigil","faction":"Blood","type":"Spell","cost":2,"atk":null,"hp":null,"rules":"Deal 2 damage to an enemy Unit. Gain 1 Blood for each damage dealt.","flavor":"“Magic drawn from the pulse.”"},{"id":"BLD-033","name":"Vampiric Acolyte","faction":"Blood","type":"Unit","cost":2,"atk":2,"hp":2,"rules":"Whenever this deals damage to an enemy Unit, gain 1 Blood.","flavor":null},{"id":"BLD-034","name":"The Red Covenant","faction":"Blood","type":"Relic","cost":3,"atk":null,"hp":null,"rules":"Once per turn: Pay 1 HP to add 1 Blood.","flavor":"“Faith must cost.”"},{"id":"BLD-035","name":"Ritual Pit","faction":"Blood","type":"Spell","cost":3,"atk":null,"hp":null,"rules":"Allied Units get +1 ATK this turn if you have 5+ Blood.","flavor":"“Stones drink what we cannot keep.”"},{"id":"BLD-036","name":"Bloodsong Invocation","faction":"Blood","type":"Spell","cost":2,"atk":null,"hp":null,"rules":"Add 2 Blood. Draw a card.","flavor":"“Sing until marrow answers.”"},{"id":"BLD-037","name":"Crimson Charger","faction":"Blood","type":"Unit","cost":3,"atk":3,"hp":4,"rules":"On attack: You lose 1 HP and gain 1 Blood.","flavor":null},{"id":"BLD-038","name":"Bloodroot Shambler","faction":"Blood","type":"Unit","cost":2,"atk":1,"hp":4,"rules":"Death: Add 1 Blood.","flavor":null},{"id":"BLD-039","name":"Offering Bearer","faction":"Blood","type":"Unit","cost":1,"atk":1,"hp":2,"rules":"On Deploy: Add 1 Blood.","flavor":null},{"id":"BLD-040","name":"The Draining Rite","faction":"Blood","type":"Spell","cost":4,"atk":null,"hp":null,"rules":"Destroy target allied Unit. Gain 3 Blood and draw a card.","flavor":null},{"id":"BLD-041","name":"Vessel of Thorns","faction":"Blood","type":"Unit","cost":2,"atk":1,"hp":3,"rules":"Whenever this takes damage, gain 1 Blood.","flavor":null},{"id":"BLD-042","name":"Woundmage Aspirant","faction":"Blood","type":"Unit","cost":2,"atk":2,"hp":2,"rules":"Death: Deal 1 damage to all enemies.","flavor":null},{"id":"BLD-043","name":"Bleeding Edge","faction":"Blood","type":"Relic","cost":1,"atk":null,"hp":null,"rules":"Equipped Unit gets +1 ATK and -1 HP.","flavor":null},{"id":"BLD-044","name":"Serrated Altar","faction":"Blood","type":"Relic","cost":2,"atk":null,"hp":null,"rules":"Sacrifice a Unit: Gain 2 Blood.","flavor":null},{"id":"BLD-046","name":"Bastion of Crimson Faith","faction":"Blood","type":"Spell","cost":3,"atk":null,"hp":null,"rules":"Allied Units get +1 HP this turn if you have 5+ Blood.","flavor":null},{"id":"BLD-049","name":"Crimson Servant","faction":"Blood","type":"Unit","cost":1,"atk":1,"hp":2,"rules":null,"flavor":"“Bound to bleed for their master.”"},{"id":"BLD-050","name":"Hollow Thrall","faction":"Blood","type":"Unit","cost":1,"atk":2,"hp":3,"rules":null,"flavor":"“Made to fall so others rise.”"},{"id":"BLD-051","name":"Vesselborn","faction":"Blood","type":"Unit","cost":1,"atk":1,"hp":3,"rules":null,"flavor":null},{"id":"BLD-052","name":"Bloodwretch","faction":"Blood","type":"Unit","cost":1,"atk":2,"hp":2,"rules":null,"flavor":null},{"id":"BLD-052","name":"Bloodbound Shard","faction":"Blood","type":"Relic","cost":2,"atk":null,"hp":null,"rules":"Whenever you gain Blood, put a counter on this. Remove 3: Draw a card.","flavor":null},{"id":"BLD-053","name":"Drain the Weak","faction":"Blood","type":"Spell","cost":3,"atk":null,"hp":null,"rules":"Destroy an enemy Unit with 3 or less HP. Gain 2 Blood.","flavor":null},{"id":"BLD-053","name":"Vein-Hollow","faction":"Blood","type":"Unit","cost":1,"atk":1,"hp":2,"rules":null,"flavor":null},{"id":"BLD-054","name":"Redbound Slave","faction":"Blood","type":"Unit","cost":1,"atk":1,"hp":3,"rules":null,"flavor":null},{"id":"BLD-055","name":"Ash-Drinker","faction":"Blood","type":"Unit","cost":1,"atk":2,"hp":3,"rules":null,"flavor":null},{"id":"BLD-056","name":"Dreg of the Vein","faction":"Blood","type":"Unit","cost":1,"atk":1,"hp":2,"rules":null,"flavor":null},{"id":"BLD-056","name":"Warden’s Chalice","faction":"Blood","type":"Relic","cost":2,"atk":null,"hp":null,"rules":"Whenever you spend Blood, heal 1 to your War Chief.","flavor":null},{"id":"BLD-057","name":"Chamber Thrall","faction":"Blood","type":"Unit","cost":1,"atk":1,"hp":3,"rules":null,"flavor":null},{"id":"BLD-058","name":"Scabwalker","faction":"Blood","type":"Unit","cost":1,"atk":2,"hp":2,"rules":null,"flavor":null},{"id":"ASH-001","name":"Eryndal, the Dustlord","faction":"Ash","type":"Unit — War Chief","cost":null,"atk":null,"hp":40,"rules":"Passive — Whenever any Unit dies, gain 1 Ash Fragment. Active — Spend 5 Ash: Return a Unit from either graveyard to its owner’s field.","flavor":"\"He does not mourn the fallen—he counts them. Every death is an offering to order.\""},{"id":"ASH-002","name":"Vaelira the Unforgotten","faction":"Ash","type":"Unit — War Chief","cost":null,"atk":null,"hp":40,"rules":"Passive — At end of your turn, restore 1 HP to all allied Units that died this turn. Active — Spend 4 Ash: Renew all Units with cost 2 or less.","flavor":"\"Every prayer she speaks comes from the mouth of the dead.\""},{"id":"ASH-003","name":"Mournwright Kael","faction":"Ash","type":"Unit — War Chief","cost":null,"atk":null,"hp":40,"rules":"Passive — Each time an allied Unit dies, your next deployed Unit costs 1 less. Active — Spend 6 Ash: Summon a 3/3 Wraith with Decay.","flavor":"\"He builds legions from the dust of the forgotten.\""},{"id":"ASH-004","name":"Obsidian Reliquary","faction":"Ash","type":"Relic","cost":4,"atk":0,"hp":0,"rules":"Whenever a Unit dies, gain 1 Ash. Spend 3 Ash: Draw a card.","flavor":"“The past never stays buried.”"},{"id":"ASH-005","name":"Call of the Barrow","faction":"Ash","type":"Spell","cost":5,"atk":0,"hp":0,"rules":"If 5+ cards are in your graveyard, return up to 2 Units with cost 3 or less.","flavor":"“They rise not to serve, but to finish what was left undone.”"},{"id":"ASH-006","name":"Eclipse of the Soul","faction":"Ash","type":"Spell","cost":6,"atk":0,"hp":0,"rules":"Deal 3 damage to all Units. If a Unit dies, Renew 1 random allied Unit.","flavor":"“Darkness is memory made whole.”"},{"id":"ASH-007","name":"Crown of Dust","faction":"Ash","type":"Relic","cost":5,"atk":0,"hp":0,"rules":"At end of your turn, if something died this turn, all allies gain +1 HP.","flavor":"“From ruin comes reverence.”"},{"id":"ASH-008","name":"Rite of Reclamation","faction":"Ash","type":"Spell","cost":4,"atk":0,"hp":0,"rules":"Pay 3 HP: Return a Unit from your graveyard to the field with -1 ATK.","flavor":"“Ash to ash, again and again.”"},{"id":"ASH-009","name":"Dustvein Reclaimer","faction":"Ash","type":"Unit","cost":4,"atk":3,"hp":5,"rules":"When this dies, you may pay 2 Ash to return it to hand.","flavor":"“Nothing lost, only misplaced.”"},{"id":"ASH-010","name":"Ashfield Marauder","faction":"Ash","type":"Unit","cost":3,"atk":3,"hp":4,"rules":"When this attacks, if something died this turn, it gains +1 ATK.","flavor":"“Even dust can draw blood.”"},{"id":"ASH-011","name":"Cinder Whisperer","faction":"Ash","type":"Unit","cost":2,"atk":2,"hp":3,"rules":"Death: Deal 1 damage to an enemy Unit.","flavor":"“It speaks only in the language of endings.”"},{"id":"ASH-012","name":"Graveglass Oracle","faction":"Ash","type":"Unit","cost":5,"atk":4,"hp":6,"rules":"Start of your turn: If 5+ cards are in your graveyard, draw a card.","flavor":"“She reads the future through the fractures.”"},{"id":"ASH-013","name":"Echoing Hollow","faction":"Ash","type":"Relic","cost":3,"atk":0,"hp":0,"rules":"Whenever a spell is cast, you may copy it if something died this turn.","flavor":"“The grave repeats what the living forget.”"},{"id":"ASH-014","name":"Mournshard Knight","faction":"Ash","type":"Unit","cost":4,"atk":4,"hp":5,"rules":"When this dies, you may pay 2 Ash: Return it to the field with -1/-1.","flavor":"“He fights best after falling.”"},{"id":"ASH-015","name":"Dustspire Sentinel","faction":"Ash","type":"Unit","cost":3,"atk":2,"hp":5,"rules":"Death: Inflict -1 ATK to all enemies until end of turn.","flavor":"“The wind carries his curse.”"},{"id":"ASH-016","name":"Bonewright Adept","faction":"Ash","type":"Unit","cost":3,"atk":3,"hp":4,"rules":"Gain +1 ATK if something died this turn.","flavor":"“The bones hum approval.”"},{"id":"ASH-017","name":"Soulkindler","faction":"Ash","type":"Unit","cost":5,"atk":4,"hp":7,"rules":"When this enters, if 5+ cards are in your graveyard, Renew a random Unit.","flavor":"“From quiet ashes, light again.”"},{"id":"ASH-018","name":"Ashworn Cleric","faction":"Ash","type":"Unit","cost":2,"atk":2,"hp":3,"rules":"Death: Heal 1 to your War Chief.","flavor":"“Each loss is a lesson in grace.”"},{"id":"ASH-019","name":"Embercarver","faction":"Ash","type":"Unit","cost":3,"atk":3,"hp":4,"rules":"Death: Deal 1 to an enemy and gain 1 Ash.","flavor":"“Carved from what was left behind.”"},{"id":"ASH-020","name":"Wraithbinder","faction":"Ash","type":"Unit","cost":5,"atk":4,"hp":6,"rules":"At start of your turn, Renew 1 allied Unit with cost 2 or less.","flavor":"“He binds ghosts like others bind wounds.”"},{"id":"ASH-021","name":"Sepulcher Guard","faction":"Ash","type":"Unit","cost":3,"atk":2,"hp":5,"rules":"When this dies, inflict -1 ATK to all enemies.","flavor":"“Stillness defends the sacred.”"},{"id":"ASH-022","name":"Dustcall Harvester","faction":"Ash","type":"Unit","cost":2,"atk":2,"hp":3,"rules":"Whenever something dies, gain 1 Ash.","flavor":"“Harvest from the hollow.”"},{"id":"ASH-023","name":"Graven Idol","faction":"Ash","type":"Relic","cost":4,"atk":0,"hp":0,"rules":"At start of your turn, if 5+ cards in grave, draw 1 and lose 1 HP.","flavor":"“Faith endures through rot.”"},{"id":"ASH-024","name":"Lament Weaver","faction":"Ash","type":"Unit","cost":3,"atk":2,"hp":3,"rules":"Death: Deal 1 to all enemies.","flavor":"“Her song ends only when silence answers.”"},{"id":"ASH-025","name":"Pale Archivist","faction":"Ash","type":"Unit","cost":2,"atk":1,"hp":4,"rules":"When this dies, return a Spell from your graveyard to your hand.","flavor":"“Every word preserved in soot.”"},{"id":"ASH-026","name":"Faded Legionnaire","faction":"Ash","type":"Unit","cost":4,"atk":4,"hp":5,"rules":"When this attacks, inflict -1 ATK to target enemy until end of turn.","flavor":"“Once flesh, now memory of war.”"},{"id":"ASH-027","name":"Ashborne Zealot","faction":"Ash","type":"Unit","cost":3,"atk":3,"hp":4,"rules":"At end of your turn, if something died this turn, gain +1 HP.","flavor":"“Faith burns even in cinders.”"},{"id":"ASH-028","name":"Cairnward Keeper","faction":"Ash","type":"Unit","cost":2,"atk":1,"hp":4,"rules":"When this dies, Renew a random Unit in your graveyard with cost 2 or less.","flavor":"“He remembers for those who cannot.”"},{"id":"ASH-029","name":"Ashen Initiate","faction":"Ash","type":"Unit","cost":2,"atk":2,"hp":3,"rules":"Death: Inflict -1 ATK on an enemy.","flavor":"“Each fall teaches the next.”"},{"id":"ASH-030","name":"Cinderfoot Scout","faction":"Ash","type":"Unit","cost":2,"atk":2,"hp":2,"rules":"At end of your turn, if something died, draw 1 and discard 1.","flavor":"“Tracks fade, but purpose stays.”"},{"id":"ASH-031","name":"Gray Acolyte","faction":"Ash","type":"Unit","cost":3,"atk":3,"hp":3,"rules":"Death: Gain 1 Ash.","flavor":"“Every whisper is a prayer to what remains.”"},{"id":"ASH-032","name":"Boneheap Guard","faction":"Ash","type":"Unit","cost":2,"atk":2,"hp":3,"rules":"When this dies, deal 1 to attacker.","flavor":"“He stands until his dust does.”"},{"id":"ASH-033","name":"Ashwisp Caller","faction":"Ash","type":"Unit","cost":2,"atk":1,"hp":3,"rules":"When this dies, you may pay 1 Ash: Return it to hand.","flavor":"“A flicker, not yet gone.”"},{"id":"ASH-034","name":"Cinder Pilgrim","faction":"Ash","type":"Unit","cost":3,"atk":3,"hp":4,"rules":"If something died this turn, this gains +1 ATK.","flavor":"“He walks the long path home.”"},{"id":"ASH-035","name":"Dustling Adept","faction":"Ash","type":"Unit","cost":1,"atk":1,"hp":2,"rules":"Death: Deal 1 to an enemy.","flavor":"“Ash’s first breath.”"},{"id":"ASH-036","name":"Ashgrasp Monk","faction":"Ash","type":"Unit","cost":2,"atk":2,"hp":2,"rules":"When this dies, gain 1 HP.","flavor":"“Peace through dissolution.”"},{"id":"ASH-037","name":"Tombfire Adept","faction":"Ash","type":"Unit","cost":3,"atk":3,"hp":4,"rules":"Gain +1 ATK if something died this turn.","flavor":"“The light remembers the flame.”"},{"id":"ASH-038","name":"Waneveil Prophet","faction":"Ash","type":"Unit","cost":4,"atk":3,"hp":5,"rules":"Start of turn: If 5+ cards in grave, gain +1 ATK.","flavor":"“Even endings crave witnesses.”"},{"id":"ASH-039","name":"Ashen Wraithcall","faction":"Ash","type":"Spell","cost":2,"atk":0,"hp":0,"rules":"Return a Unit with cost 2 or less from grave to hand.","flavor":"“Their call never fades.”"},{"id":"ASH-040","name":"Sootshaper","faction":"Ash","type":"Unit","cost":3,"atk":3,"hp":4,"rules":"When this dies, deal 1 to an enemy.","flavor":"“Formed by loss, hardened by time.”"},{"id":"ASH-041","name":"Bone Reliant","faction":"Ash","type":"Relic","cost":2,"atk":0,"hp":0,"rules":"Whenever a Unit dies, gain 1 HP.","flavor":"“Restoration through ruin.”"},{"id":"ASH-042","name":"Pale Reminder","faction":"Ash","type":"Unit","cost":2,"atk":1,"hp":3,"rules":"Death: Inflict -1 ATK on enemy.","flavor":"“Memory cuts deeper than steel.”"},{"id":"ASH-043","name":"Funeral Chant","faction":"Ash","type":"Spell","cost":3,"atk":0,"hp":0,"rules":"Heal 1 HP to all allies, twice if something died this turn.","flavor":"“Songs for those who no longer sing.”"},{"id":"ASH-044","name":"Gravewatch Effigy","faction":"Ash","type":"Unit","cost":3,"atk":3,"hp":4,"rules":"If something died this turn, this gains Guard.","flavor":"“To stand where others fell.”"},{"id":"ASH-045","name":"Ashen Servitor","faction":"Ash","type":"Unit","cost":2,"atk":2,"hp":3,"rules":"When this dies, pay 1 Ash: Return it to field.","flavor":"“Service does not end with life.”"},{"id":"ASH-046","name":"Mourncaller","faction":"Ash","type":"Unit","cost":3,"atk":3,"hp":4,"rules":"When this dies, all enemies lose 1 HP.","flavor":"“Her cry wakes the sleeping earth.”"},{"id":"ASH-047","name":"Echoflare","faction":"Ash","type":"Spell","cost":2,"atk":0,"hp":0,"rules":"Deal 1 damage twice to any target.","flavor":"“Even silence echoes if you listen.”"},{"id":"ASH-048","name":"Dustwoven Relic","faction":"Ash","type":"Relic","cost":3,"atk":0,"hp":0,"rules":"At end of your turn, if something died, gain 1 Ash.","flavor":"“Treasures turn to teachings.”"},{"id":"ASH-049","name":"Cinder Wraith","faction":"Ash","type":"Unit","cost":1,"atk":1,"hp":2,"rules":null,"flavor":null},{"id":"ASH-050","name":"Bone Specter","faction":"Ash","type":"Unit","cost":1,"atk":2,"hp":2,"rules":null,"flavor":null},{"id":"ASH-051","name":"Echo Husk","faction":"Ash","type":"Unit","cost":1,"atk":1,"hp":3,"rules":null,"flavor":null},{"id":"ASH-052","name":"Ash Sentinel","faction":"Ash","type":"Unit","cost":1,"atk":1,"hp":3,"rules":null,"flavor":null},{"id":"ASH-053","name":"Hollow Ember","faction":"Ash","type":"Unit","cost":1,"atk":2,"hp":2,"rules":null,"flavor":null},{"id":"ASH-054","name":"Gray Remnant","faction":"Ash","type":"Unit","cost":1,"atk":1,"hp":2,"rules":null,"flavor":null},{"id":"ASH-055","name":"Dustveil Shade","faction":"Ash","type":"Unit","cost":1,"atk":1,"hp":3,"rules":null,"flavor":null},{"id":"ASH-056","name":"Mourning Fragment","faction":"Ash","type":"Unit","cost":1,"atk":2,"hp":3,"rules":null,"flavor":null},{"id":"ASH-057","name":"Pale Lurker","faction":"Ash","type":"Unit","cost":1,"atk":1,"hp":2,"rules":null,"flavor":null},{"id":"ASH-058","name":"Whispered Form","faction":"Ash","type":"Unit","cost":1,"atk":2,"hp":3,"rules":null,"flavor":null},{"id":"FRG-FLM-001","name":"Flame Fragment","faction":"Flame","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +1 Flame Fragment.","flavor":null},{"id":"FRG-FLM-002","name":"Fragment of the Ember Path","faction":"Flame","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +2 Fragments. Next Unit gains +1 ATK.","flavor":null},{"id":"FRG-FLM-003","name":"Fragment of the Forgeheart","faction":"Flame","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +2 Fragments. All allied Units gain +1 HP this turn.","flavor":null},{"id":"FRG-FLM-004","name":"Fragment of Fury","faction":"Flame","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +3 Fragments. Lose 1 HP.","flavor":null},{"id":"FRG-FLM-005","name":"Fragment of the Inferno","faction":"Flame","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +3 Fragments. Your Units take 1 damage.","flavor":null},{"id":"FRG-FLM-006","name":"Fragment of Wildfire","faction":"Flame","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +4 Fragments. Lose 2 HP and discard 1 card.","flavor":null},{"id":"FRG-FLM-007","name":"Fragment of the Vanguard","faction":"Flame","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +2 Fragments. Next deployed Unit gains Guard.","flavor":null},{"id":"FRG-FLM-008","name":"Fragment of Surging Heat","faction":"Flame","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +1 Fragment. Next Unit gains Rush.","flavor":null},{"id":"FRG-FLM-009","name":"Fragment of Ember Reign","faction":"Flame","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +4 Fragments. All allies lose 1 HP.","flavor":null},{"id":"FRG-FLM-010","name":"Fragment of Scorched Resolve","faction":"Flame","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +3 Fragments. Cannot attack next turn.","flavor":null},{"id":"FRG-FLM-011","name":"Fragment of Unbound Flame","faction":"Flame","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +4 Fragments. Destroy 1 allied Relic.","flavor":null},{"id":"FRG-FLM-012","name":"Fragment of the Blazing March","faction":"Flame","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +2 Fragments. Advance one Unit +1 space.","flavor":null},{"id":"FRG-FLM-013","name":"Fragment of Cinderstorm","faction":"Flame","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +4 Fragments. Take 1 damage for each Unit you control.","flavor":null},{"id":"FRG-BLD-001","name":"Blood Fragment","faction":"Blood","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +1 Blood Fragment.","flavor":null},{"id":"FRG-BLD-002","name":"Fragment of Vitality","faction":"Blood","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +2 Fragments. Heal 1 HP.","flavor":null},{"id":"FRG-BLD-003","name":"Fragment of Covenant","faction":"Blood","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +3 Fragments. Lose 2 HP.","flavor":null},{"id":"FRG-BLD-004","name":"Fragment of Crimson Debt","faction":"Blood","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +4 Fragments. Sacrifice 1 ally.","flavor":null},{"id":"FRG-BLD-005","name":"Fragment of Feast","faction":"Blood","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +2 Fragments. Next attack restores 1 HP.","flavor":null},{"id":"FRG-BLD-006","name":"Fragment of the Thirsting Moon","faction":"Blood","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +3 Fragments. Discard 1 card.","flavor":null},{"id":"FRG-BLD-007","name":"Fragment of the Pale Rite","faction":"Blood","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +4 Fragments. Lose 3 HP.","flavor":null},{"id":"FRG-BLD-008","name":"Fragment of Sanguine Echo","faction":"Blood","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +1 Fragment. Next Unit gains +1 ATK and Harrow.","flavor":null},{"id":"FRG-BLD-009","name":"Fragment of the Crimson Vein","faction":"Blood","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +2 Fragments. Draw 1 card.","flavor":null},{"id":"FRG-BLD-010","name":"Fragment of Hunger’s Will","faction":"Blood","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +3 Fragments. Your War Chief loses 2 HP.","flavor":null},{"id":"FRG-BLD-011","name":"Fragment of the Scarlet Pact","faction":"Blood","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +4 Fragments. Discard your top card.","flavor":null},{"id":"FRG-BLD-012","name":"Fragment of the Drained Heart","faction":"Blood","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +3 Fragments. You cannot Renew next turn.","flavor":null},{"id":"FRG-BLD-013","name":"Fragment of Endless Hunger","faction":"Blood","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +4 Fragments. Lose 2 HP for each enemy destroyed this turn.","flavor":null},{"id":"FRG-ASH-001","name":"Ash Fragment","faction":"Ash","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +1 Ash Fragment.","flavor":null},{"id":"FRG-ASH-002","name":"Fragment of Renewal","faction":"Ash","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +2 Fragments. Renew 1 random Unit.","flavor":null},{"id":"FRG-ASH-003","name":"Fragment of Mourning","faction":"Ash","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +3 Fragments. Lose 1 HP.","flavor":null},{"id":"FRG-ASH-004","name":"Fragment of Oblivion","faction":"Ash","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +4 Fragments. Discard 1 card.","flavor":null},{"id":"FRG-ASH-005","name":"Fragment of the Gray Veil","faction":"Ash","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +2 Fragments. Next Unit gains Ward.","flavor":null},{"id":"FRG-ASH-006","name":"Fragment of Dustbound Faith","faction":"Ash","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +3 Fragments. Lose 2 HP.","flavor":null},{"id":"FRG-ASH-007","name":"Fragment of the Hollow Crown","faction":"Ash","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +4 Fragments. Discard 2 cards.","flavor":null},{"id":"FRG-ASH-008","name":"Fragment of the Silent Choir","faction":"Ash","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +1 Fragment. Draw 1 card, then discard 1.","flavor":null},{"id":"FRG-ASH-009","name":"Fragment of Forgotten Flame","faction":"Ash","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +2 Fragments. Heal 1 HP.","flavor":null},{"id":"FRG-ASH-010","name":"Fragment of Erosion","faction":"Ash","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +3 Fragments. All Units lose 1 HP.","flavor":null},{"id":"FRG-ASH-011","name":"Fragment of Withering Soul","faction":"Ash","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +4 Fragments. Lose 3 HP.","flavor":null},{"id":"FRG-ASH-012","name":"Fragment of Gravecall","faction":"Ash","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +3 Fragments. If 5+ cards in grave, Renew 1 Unit.","flavor":null},{"id":"FRG-ASH-013","name":"Fragment of Rebirth’s Dust","faction":"Ash","type":"Fragment","cost":null,"atk":null,"hp":null,"rules":"Gain +4 Fragments. Exile your top card.","flavor":null}];
 
-/* ===== CSV utils (unchanged) ===== */
-function parseCSV(text){
-  const lines = String(text||'').split(/\r?\n/).filter(l=>l.trim().length>0);
-  if(!lines.length) return [];
-  const hasHeader = /card id|name|id/i.test(lines[0]);
-  const start = hasHeader ? 1 : 0;
-  return lines.slice(start).map(parseLine);
-}
-function parseLine(line){
-  const out=[]; let cur=""; let q=false;
-  for(let i=0;i<line.length;i++){ const ch=line[i];
-    if(ch=='"'){ if(q && line[i+1]=='"'){ cur+='"'; i++; } else q=!q; }
-    else if(ch==',' && !q){ out.push(cur); cur=""; }
-    else cur+=ch;
-  }
-  out.push(cur); return out;
-}
-function toCSV(rows){
-  return ["Card ID,Name,Faction,Type,Cost,ATK,HP,MOV,Rarity,Keywords,Rules Text,Flavor Text",
-    ...rows.map(r=>r.map(v=>{
-      v = v==null? "": String(v);
-      const s=v.replace(/"/g,'""');
-      return /[",\n]/.test(s)? `"${s}"` : s;
-    }).join(','))
-  ].join("\n");
-}
+const PRESETS = {"Flame Starter":["FLM-056","FLM-001","FLM-002","FLM-003","FLM-004","FLM-005","FLM-006","FLM-007","FLM-008","FLM-009","FLM-010","FLM-011","FLM-012","FLM-013","FLM-014","FLM-015","FLM-016","FLM-017","FLM-018","FLM-019","FLM-020","FRG-FLM-001","FRG-FLM-002","FRG-FLM-003","FRG-FLM-004","FRG-FLM-005","FRG-FLM-006","FRG-FLM-007","FRG-FLM-008","FRG-FLM-009","FRG-FLM-010","FRG-FLM-011","FRG-FLM-012","FRG-FLM-013"],"Blood Starter":["BLD-001","BLD-029","BLD-030","BLD-031","BLD-032","BLD-033","BLD-034","BLD-035","BLD-036","BLD-037","BLD-038","BLD-039","BLD-040","BLD-041","BLD-042","BLD-043","BLD-044","BLD-045","BLD-046","BLD-047","BLD-048","FRG-BLD-001","FRG-BLD-002","FRG-BLD-003","FRG-BLD-004","FRG-BLD-005","FRG-BLD-006","FRG-BLD-007","FRG-BLD-008","FRG-BLD-009","FRG-BLD-010","FRG-BLD-011","FRG-BLD-012","FRG-BLD-013"],"Ash Starter":["ASH-001","ASH-029","ASH-030","ASH-031","ASH-032","ASH-033","ASH-034","ASH-035","ASH-036","ASH-037","ASH-038","ASH-039","ASH-040","ASH-041","ASH-042","ASH-043","ASH-044","ASH-045","ASH-046","ASH-047","ASH-048","FRG-ASH-001","FRG-ASH-002","FRG-ASH-003","FRG-ASH-004","FRG-ASH-005","FRG-ASH-006","FRG-ASH-007","FRG-ASH-008","FRG-ASH-009","FRG-ASH-010","FRG-ASH-011","FRG-ASH-012","FRG-ASH-013"]};
 
-/* ===== State ===== */
-const FIELDS = ["cardId","name","faction","type","cost","atk","hp","mov","rarity","keywords","rules","flavor"];
-let master = []; let starters = {}; let list=[]; let builtMain=[]; let builtFrags=[];
-const $ = id => document.getElementById(id);
-
-/* ===== Loaders (unchanged) ===== */
-$("masterIn").addEventListener("change", async e=>{ const f=e.target.files[0]; if(!f) return; const t=await f.text(); master=parseCSV(t); list=master.slice(); renderList(); updateKpi(); });
-$("starterIn").addEventListener("change", async e=>{ const files=[...e.target.files]; for(const f of files){ const t=await f.text(); starters[f.name.replace(/\.csv$/i,"")]=parseStarter(t); } rebuildStarterPicker(); updateKpi(); });
-
-function parseStarter(text){ const lines=String(text||'').split(/\r?\n/).filter(x=>x.trim()); if(!lines.length) return []; const hdr=lines[0].toLowerCase(); const hasHeader=/(card id|id|name)/.test(hdr); const start=hasHeader?1:0; const headerCols=hasHeader?lines[0].split(","):[]; return lines.slice(start).map(line=>{ const cols=parseLine(line); const map=(name)=>{ const i=headerCols.findIndex(h=>new RegExp(`^\\s*${name}\\s*$`,"i").test(h||"")); return(hasHeader&&i>=0)?cols[i]:null; }; let id=map("card id") ?? map("id") ?? cols[0] ?? ""; let name=map("name") ?? cols[1] ?? ""; let qty=map("qty") ?? map("count") ?? cols[2] ?? "1"; qty=parseInt(qty,10); if(isNaN(qty)||qty<1) qty=1; return {id:String(id).trim(), name:String(name).trim(), qty}; }); }
-
-function rebuildStarterPicker(){ const pick=$("starterPicker"); pick.innerHTML=""; const opt0=document.createElement("option"); opt0.value=""; opt0.textContent="— choose a starter —"; pick.appendChild(opt0); Object.keys(starters).forEach(k=>{ const o=document.createElement("option"); o.value=k; o.textContent=k; pick.appendChild(o); }); }
-
-/* ===== Filters/Table (unchanged) ===== */
-function getFiltered(){ const q=$("q").value.toLowerCase(); const ff=$("factionFilter").value; const ft=$("typeFilter").value; const fr=$("rarityFilter").value; return list.filter(r=>{ if(ff && r[2]!==ff) return false; if(ft && r[3]!==ft) return false; if(fr && r[8]!==fr) return false; if(q){ const hay=(r[1]+" "+r[9]+" "+r[10]).toLowerCase(); if(!hay.includes(q)) return false; } return true; }); }
-function renderList(){ const tb=document.querySelector("#listTable tbody"); tb.innerHTML=""; const rows=getFiltered(); rows.forEach(r=>{ const tr=document.createElement("tr"); r.forEach(c=>{ const td=document.createElement("td"); td.textContent=c; tr.appendChild(td); }); const td=document.createElement("td"); const bE=document.createElement("button"); bE.textContent="Edit"; bE.onclick=()=>loadIntoEditor(r); td.appendChild(bE); tr.appendChild(td); tb.appendChild(tr); }); }
-function loadIntoEditor(row){ FIELDS.forEach((id,i)=>$(id).value=row[i]||""); draw(); }
-
-/* ===== Build Starter (unchanged) ===== */
-$("assemble").addEventListener("click", ()=>{ const which=$("starterPicker").value; if(!which||!master.length) return alert("Load Master CSV or reload baked data, then pick a Starter."); const items=starters[which]||[]; const byId=Object.fromEntries(master.map(r=>[String(r[0]||'').toLowerCase(), r])); const byName=Object.fromEntries(master.map(r=>[String(r[1]||'').toLowerCase(), r])); const main=[]; const frags=[]; items.forEach(it=>{ let base=(it.id&&byId[String(it.id).toLowerCase()])||(it.name&&byName[String(it.name).toLowerCase()])||null; if(!base) return; const qty=Math.max(1,it.qty|0); for(let i=0;i<qty;i++){ const row=base.slice(); if((String(row[3]||'')).toLowerCase()==="fragment") frags.push(row); else main.push(row); } }); builtMain=main; builtFrags=frags; renderBuild(); updateDeckKpi(); });
-function renderBuild(){ $("buildWrap").style.display="block"; const m=$("mainBody"), f=$("fragBody"); m.innerHTML=""; f.innerHTML=""; const drawRow=(tgt,r)=>{ const tr=document.createElement("tr"); ["0","1","3","8"].forEach(i=>{ const td=document.createElement("td"); td.textContent=r[i]; tr.appendChild(td); }); tgt.appendChild(tr); }; builtMain.forEach(r=>drawRow(m,r)); builtFrags.forEach(r=>drawRow(f,r)); }
-function updateKpi(){ $("kpi").textContent=`Master: ${master.length} · Starters: ${Object.keys(starters).length}`; }
-function updateDeckKpi(){ $("deckKpi").textContent=`Main: ${builtMain.length} · Fragments: ${builtFrags.length}`; }
-
-/* ===== Exports (unchanged) ===== */
-$("exportCsv").onclick=()=> downloadCSV("Star_of_Ash_All.csv", toCSV(list));
-$("exportMain").onclick=()=>{ if(!builtMain.length) return alert("No Main Deck built yet."); downloadCSV("Starter_Main.csv", toCSV(builtMain)); };
-$("exportFrags").onclick=()=>{ if(!builtFrags.length) return alert("No Fragments built yet."); downloadCSV("Starter_Fragments.csv", toCSV(builtFrags)); };
-function downloadCSV(name,text){ const blob=new Blob([text],{type:"text/csv;charset=utf-8;"}); const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download=name; a.click(); URL.revokeObjectURL(url); }
-
-/* ===== Card canvas (7:10) with faction color spine ===== */
-function factionColor(f){
-  const k=String(f||"").toLowerCase();
-  if(k==="flame") return "#ff7a00";       // Orange
-  if(k==="blood") return "#c0392b";       // Red
-  if(k==="ash")   return "#6e7f91";       // Bluish gray
-  return "#9aa0ac";                       // default muted
-}
-function fitText(ctx,text,maxW,initial,min){ let s=initial; ctx.font=`${s}px Segoe UI, Roboto, Helvetica, Arial`; while(s>min && ctx.measureText(text).width>maxW){ s--; ctx.font=`${s}px Segoe UI, Roboto, Helvetica, Arial`; } return s; }
-function wrapLinesWithFont(ctx,text,maxW,fontPx,lineGap){ ctx.font=`${fontPx}px Segoe UI, Roboto, Helvetica, Arial`; const out=[]; const words=String(text||"").split(/\s+/); let line=""; for(const w of words){ const test=line?line+" "+w:w; if(ctx.measureText(test).width>maxW){ out.push(line); line=w; } else line=test; } if(line) out.push(line); return out; }
-function fitParagraph(ctx,text,boxW,boxH,maxPx,minPx){ for(let size=maxPx; size>=minPx; size--){ const lines=wrapLinesWithFont(ctx,text,boxW-40,size,8); const lineH=size+8; if(lines.length*lineH<=boxH-10) return {size,lines,lineH}; } const lines=wrapLinesWithFont(ctx,text,boxW-40,minPx,8); const lineH=minPx+8; const maxLines=Math.max(1,Math.floor((boxH-10)/lineH)); let cut=lines.slice(0,maxLines); if(lines.length>maxLines){ cut[maxLines-1]=cut[maxLines-1].replace(/\s+\S*$/,'')+'…'; } return {size:minPx,lines:cut,lineH}; }
-function paintTexture(ctx,w,h,accent){ const g=ctx.createLinearGradient(0,0,w,h); g.addColorStop(0,"#0f0f12"); g.addColorStop(1,"#121215"); ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
-  const rg=ctx.createRadialGradient(w*.7,h*.25,20,w*.7,h*.25,w*.6); rg.addColorStop(0,hexToRgba(accent,.10)); rg.addColorStop(1,"rgba(0,0,0,0)"); ctx.fillStyle=rg; ctx.fillRect(0,0,w,h);
-  const rg2=ctx.createRadialGradient(w*.25,h*.8,20,w*.25,h*.8,w*.5); rg2.addColorStop(0,hexToRgba(accent,.08)); rg2.addColorStop(1,"rgba(0,0,0,0)"); ctx.fillStyle=rg2; ctx.fillRect(0,0,w,h);
-}
-function hexToRgba(hex,a){ const m=hex.replace('#',''); const bigint=parseInt(m,16); const r=(bigint>>16)&255,g=(bigint>>8)&255,b=bigint&255; return `rgba(${r},${g},${b},${a})`; }
-
-function draw(){
-  const c=$("cardCanvas"); const ctx=c.getContext("2d");
-  const w=c.width, h=c.height;
-  const acc=factionColor($("faction").value);
-  ctx.clearRect(0,0,w,h);
-  paintTexture(ctx,w,h,acc);
-
-  // Outer stroke and inner panel stroke use accent
-  ctx.strokeStyle=hexToRgba(acc,.65); ctx.lineWidth=4; ctx.strokeRect(8,8,w-16,h-16);
-
-  // Left faction spine (color bar)
-  const spineW = Math.max(10, Math.floor(w*0.04)); // ~4% width
-  ctx.fillStyle = acc;
-  ctx.fillRect(8,8, spineW, h-16);
-
-  const pad = Math.floor(w*0.04)+8+spineW; // pad adjusted to clear spine
-  const sidePad = Math.floor(w*0.035);
-  const topH = Math.floor(h*0.09);
-  const statH = Math.floor(h*0.055);
-  const rulesH = Math.floor(h*0.54);
-  const bottomH = Math.floor(h*0.10);
-
-  const nameBox = [pad, 16, w - pad - sidePad, topH];
-  const movBox  = [pad, nameBox[1]+nameBox[3]+8, Math.floor(w*0.12), statH];
-  const costBox = [pad + Math.floor(w*0.30), movBox[1], Math.floor(w*0.22), statH];
-  const rulesBox= [pad+10, movBox[1]+movBox[3]+12, w - (pad+sidePad) - (pad+10), rulesH];
-  const atkBox  = [pad, rulesBox[1]+rulesBox[3]+16, Math.floor(w*0.16), bottomH];
-  const hpBox   = [w - sidePad - Math.floor(w*0.16), atkBox[1], Math.floor(w*0.16), bottomH];
-  const typeBox = [atkBox[0]+atkBox[2]+10, atkBox[1], hpBox[0]-(atkBox[0]+atkBox[2]+20), bottomH];
-
-  // Panel outlines (subtle)
-  ctx.strokeStyle="rgba(255,255,255,.08)"; ctx.lineWidth=2;
-  ;[nameBox,movBox,costBox,rulesBox,atkBox,hpBox,typeBox].forEach(([x,y,W,H])=>ctx.strokeRect(x,y,W,H));
-
-  ctx.fillStyle="#eae7e4"; ctx.textBaseline="middle";
-
-  // Name
-  let fsName=parseInt($("fsName").value,10)||26;
-  const nm=$("name").value||"Card Name";
-  fsName=fitText(ctx,nm,nameBox[2]-16,fsName,14);
-  ctx.font=`${fsName}px Segoe UI, Roboto, Helvetica, Arial`; ctx.textAlign="center";
-  ctx.fillText(nm, nameBox[0]+nameBox[2]/2, nameBox[1]+nameBox[3]/2);
-
-  // Bars (MOV/COST)
-  const fsBars=parseInt($("fsBars").value,10)||14;
-  ctx.font=`bold ${fsBars}px Segoe UI, Roboto, Helvetica, Arial`; ctx.textAlign="center";
-  ctx.fillText($("mov").value||"", movBox[0]+movBox[2]/2, movBox[1]+movBox[3]/2);
-  ctx.font=`${fsBars}px Segoe UI, Roboto, Helvetica, Arial`;
-  ctx.fillText($("cost").value||"", costBox[0]+costBox[2]/2, costBox[1]+costBox[3]/2);
-
-  // Rules (centered)
-  const fsRules=parseInt($("fsRules").value,10)||16;
-  const fit=fitParagraph(ctx,$("rules").value||"",rulesBox[2],rulesBox[3],fsRules,10);
-  ctx.font=`${fit.size}px Segoe UI, Roboto, Helvetica, Arial`; ctx.textAlign="center";
-  let y=rulesBox[1]+(rulesBox[3]-(fit.lines.length*fit.lineH))/2 + fit.size/2;
-  for(const ln of fit.lines){ ctx.fillText(ln,rulesBox[0]+rulesBox[2]/2,y); y+=fit.lineH; }
-
-  // Type (bottom middle, white bold)
-  const fsFlavor=parseInt($("fsFlavor").value,10)||14;
-  const typeText=String($("type").value||"");
-  const fitType=fitText(ctx,typeText,typeBox[2]-16,fsFlavor,12);
-  ctx.font=`bold ${fitType}px Segoe UI, Roboto, Helvetica, Arial`;
-  ctx.textAlign="center";
-  ctx.fillStyle="#ffffff";
-  ctx.fillText(typeText, typeBox[0]+typeBox[2]/2, typeBox[1]+typeBox[3]/2);
-  ctx.fillStyle="#eae7e4";
-
-  // ATK / HP
-  ctx.font=`bold ${fsBars}px Segoe UI, Roboto, Helvetica, Arial`;
-  ctx.textAlign="center";
-  ctx.fillText($("atk").value||"", atkBox[0]+atkBox[2]/2, atkBox[1]+atkBox[3]/2);
-  ctx.fillText($("hp").value||"",  hpBox[0]+hpBox[2]/2,  hpBox[1]+hpBox[3]/2);
-
-  // Meta footer
-  ctx.textAlign="left"; ctx.font="11px Segoe UI, Roboto, Helvetica, Arial"; ctx.fillStyle="#bdb7b4";
-  const meta = (`${$("cardId").value||""}  ·  ${$("faction").value}  ·  ${$("type").value}  ·  ${$("rarity").value}`);
-  ctx.fillText(meta, 16+spineW+10, h-12);
-
-  // Tiny faction dot badge in top-right
-  ctx.beginPath(); ctx.fillStyle=acc;
-  const r=6, bx=w-18, by=18; ctx.arc(bx,by,r,0,Math.PI*2); ctx.fill();
-}
-
-/* ===== Editor & list plumbing (unchanged) ===== */
-function readEditor(){ return FIELDS.map(id=>$(id).value); }
-function addOrUpdate(){ const row=readEditor(); const i=list.findIndex(r=>r[0]===row[0]); if(i>=0) list[i]=row; else list.push(row); renderList(); }
-$("addUpdate").onclick=addOrUpdate;
-$("clearList").onclick=()=>{ if(confirm("Clear working list (not Master)?")){ list=[]; renderList(); } };
-["q","factionFilter","typeFilter","rarityFilter"].forEach(id=>$(id).addEventListener("input",renderList));
-["cardId","name","faction","type","cost","atk","hp","mov","rarity","keywords","rules","flavor"].forEach(id=>{ const el=$(id); el.addEventListener("input",draw); if(el.tagName==="SELECT") el.addEventListener("change",draw); });
-["fsName","fsBars","fsRules","fsFlavor"].forEach(id=>{ const el=$(id), val=$(id+"Val"); el.addEventListener("input",()=>{ val.textContent=el.value; draw(); }); });
-$("downloadPng").onclick=()=>{ draw(); const url=$("cardCanvas").toDataURL("image/png"); const a=document.createElement("a"); a.href=url; a.download=( $("cardId").value||"card")+".png"; a.click(); };
-$("exportCsv").onclick=()=>{ if(!list.length) return alert("No rows to export."); downloadCSV("Star_of_Ash_All.csv", toCSV(list)); };
-
-/* ===== Init with robust baked restore (unchanged) ===== */
-function loadBaked(){ try{ master=parseCSV(BAKED_MASTER); list=master.slice(); starters={}; for(const [n,c] of Object.entries(BAKED_STARTERS)) starters[n]=parseStarter(c); rebuildStarterPicker(); updateKpi(); }catch(e){ console.error("Baked load failed", e); alert("Failed to load baked data. See console."); } }
-function init(){ loadBaked(); renderList(); draw(); if(!master.length){ setTimeout(()=>{ if(!master.length) loadBaked(); renderList(); }, 0); } }
-init();
-
-/* ===== Sheet Preview (10x7, exact TTS cells) ===== */
-const SHEET_CFG = { COLS:10, ROWS:7, OUT_W:4096, OUT_H:4096, MARGIN:0, GAP:0 };
-
-function renderSingleCardToCanvas(row){
-  const [cardId,name,faction,typ,cost,atk,hp,mov,rarity,keywords,rules,flavor] = row.map(v=>v??"");
-  const set = (id,val)=>{ const el=document.getElementById(id); if(el) el.value=String(val??""); };
-  set("cardId", cardId); set("name", name); set("faction", faction); set("type", typ);
-  set("cost", cost); set("atk", atk); set("hp", hp); set("mov", mov);
-  set("rarity", rarity); set("keywords", keywords); set("rules", rules); set("flavor", typ);
-  draw();
-  const src=document.getElementById("cardCanvas");
-  const out=document.createElement("canvas"); out.width=src.width; out.height=src.height;
-  out.getContext("2d").drawImage(src,0,0);
-  return out;
-}
-
-function buildSheetsFromRows(rows){
-  const {COLS,ROWS,OUT_W,OUT_H,MARGIN,GAP}=SHEET_CFG;
-  const perPage = COLS*ROWS;
-  const pages = Math.ceil(rows.length/perPage) || 1;
-  const rendered = rows.map(r=>renderSingleCardToCanvas(r));
-  const canvases=[];
-
-  // Exact cell sizes (no rounding drift)
-  const cellW = (OUT_W - (MARGIN*2) - GAP*(COLS-1)) / COLS;
-  const cellH = (OUT_H - (MARGIN*2) - GAP*(ROWS-1)) / ROWS;
-
-  for(let p=0;p<pages;p++){
-    const sheet=document.createElement("canvas"); sheet.width=OUT_W; sheet.height=OUT_H;
-    const g=sheet.getContext("2d"); g.clearRect(0,0,OUT_W,OUT_H);
-
-    let idx = p*perPage;
-    for(let r=0;r<ROWS;r++){
-      for(let c=0;c<COLS;c++){
-        const card = rendered[idx++]; if(!card) break;
-
-        // Draw each card stretched to exact cell, preserving aspect (cards are 7:10, cells are 7:10 → perfect fit)
-        const x = MARGIN + c*(cellW + GAP);
-        const y = MARGIN + r*(cellH + GAP);
-        g.drawImage(card, x, y, cellW, cellH);
-      }
+// ===== APP (same as earlier) =====
+const state = { q:"", faction:"", type:"", maxCost:null, hasRules:"", nameScale:100, rulesScale:100, deckMain:[], deckFrag:[] };
+const byId = new Map(DATA.map(c=>[c.id,c]));
+const $ = sel => document.querySelector(sel);
+const $$ = sel => Array.from(document.querySelectorAll(sel));
+function factionDot(f){ const map={Flame:'flame',Ash:'ash',Blood:'blood'}; return `<span class="dot ${map[f]||''}"></span>`;}
+function factionColor(f){ return f==="Flame"?"#d96a1b":f==="Ash"?"#2a2a2a":f==="Blood"?"#8b1a1a":"#444"; }
+function sanitize(s){ return (s||"").toString(); }
+function applyFilters(list){
+  const q = state.q.trim().toLowerCase();
+  return list.filter(c=>{
+    if(state.faction && c.faction!==state.faction) return false;
+    if(state.type && c.type!==state.type) return false;
+    if(state.maxCost!=null && c.cost!=null && c.cost>state.maxCost) return false;
+    if(state.hasRules==="yes" && !c.rules) return false;
+    if(state.hasRules==="no" && c.rules) return false;
+    if(q){
+      const blob = `${c.name} ${c.rules||""}`.toLowerCase();
+      if(!blob.includes(q)) return false;
     }
-    canvases.push(sheet);
-  }
-  return canvases;
+    return true;
+  });
 }
-
-/* ===== Preview UI (unchanged except now rebuild uses exact cells) ===== */
-function openSheetPreviewFrom(rows){
-  if(!rows.length){ alert("Nothing to preview. Build a deck first."); return; }
-  let pages = buildSheetsFromRows(rows);
-  let page = 0;
-
-  const modal = document.getElementById("sheetModal");
-  const img = document.getElementById("sheetImg");
-  const pageInfo = document.getElementById("pageInfo");
-  const prevBtn = document.getElementById("prevPage");
-  const nextBtn = document.getElementById("nextPage");
-  const dl = document.getElementById("downloadSheet");
-  const closeBtn = document.getElementById("closeSheet");
-
-  const zoomOut = document.getElementById("zoomOut");
-  const zoomIn = document.getElementById("zoomIn");
-  const zoomRange = document.getElementById("zoomRange");
-  const zoomLabel = document.getElementById("zoomLabel");
-  let zoom = 100;
-
-  function applyZoom(){
-    img.style.transform = `scale(${zoom/100})`;
-    zoomLabel.textContent = Math.round(zoom) + "%";
-    zoomRange.value = String(Math.round(zoom));
-  }
-  function clamp(z){ return Math.max(25, Math.min(400, z)); }
-
-  function show(i){
-    page = Math.max(0, Math.min(i, pages.length-1));
-    const url = pages[page].toDataURL("image/png");
-    img.src = url; dl.href = url;
-    pageInfo.textContent = (page+1) + "/" + pages.length;
-    prevBtn.disabled = page===0; nextBtn.disabled = page===pages.length-1;
-    applyZoom();
-  }
-
-  prevBtn.onclick = ()=> show(page-1);
-  nextBtn.onclick = ()=> show(page+1);
-  zoomOut.onclick = ()=>{ zoom = clamp(zoom - 10); applyZoom(); };
-  zoomIn.onclick  = ()=>{ zoom = clamp(zoom + 10); applyZoom(); };
-  zoomRange.oninput = ()=>{ zoom = clamp(parseInt(zoomRange.value||"100",10)||100); applyZoom(); };
-
-  // Live text-size sliders hook the base sliders
-  const map = [["pvFsName","fsName"],["pvFsBars","fsBars"],["pvFsRules","fsRules"],["pvFsFlavor","fsFlavor"]];
-  function setAndInput(id,val){ const el=document.getElementById(id); if(!el) return; el.value=String(val); el.dispatchEvent(new Event("input",{bubbles:true})); if(el.tagName==="SELECT") el.dispatchEvent(new Event("change",{bubbles:true})); }
-  function syncFromBase(){ for(const [pv,base] of map){ const a=$(base), b=$(pv); if(a&&b){ b.value=a.value; }} }
-  for(const [pv,base] of map){ const s=$(pv); if(s){ s.oninput=()=>{ setAndInput(base,s.value); window.rebuildSheets(); }; } }
-
-  const statMap = [["pvAtk","atk"],["pvHp","hp"],["pvMov","mov"],["pvCost","cost"]];
-  function syncStats(){ for(const [pv,base] of statMap){ const a=$(base), b=$(pv); if(a&&b){ b.value=a.value||"0"; }} }
-  for(const [pv,base] of statMap){ const s=$(pv); if(s){ s.oninput=()=>{ const el=$(base); if(el){ el.value=s.value; el.dispatchEvent(new Event("input",{bubbles:true})); } window.rebuildSheets(); }; } }
-
-  window.rebuildSheets = function(){ const cur=page; pages = buildSheetsFromRows(rows); show(Math.min(cur,pages.length-1)); };
-
-  syncFromBase(); syncStats();
-  show(0);
-  modal.style.display="flex";
+function renderGrid(){
+  const grid = $("#grid");
+  const pool = applyFilters(DATA);
+  $("#poolCount").textContent = `(${pool.length})`;
+  grid.innerHTML = pool.map(c=>{
+    const kv = [
+      ["Cost", c.cost ?? "-"],
+      ["ATK", c.type==="Unit" ? (c.atk ?? "-") : "-"],
+      ["HP",  c.type==="Unit" ? (c.hp  ?? "-") : "-"],
+      ["Type", c.type]
+    ].map(([k,v])=>`<div class="cell"><strong>${k}</strong><div>${v}</div></div>`).join("");
+    return `<div class="card" data-id="${c.id}">
+      <div class="title">${sanitize(c.name)}</div>
+      <div class="inline"><span class="tag">${factionDot(c.faction)} ${c.faction}</span></div>
+      <div class="kv">${kv}</div>
+      <div class="small" style="min-height:32px">${sanitize(c.rules)}</div>
+      <div class="row"><button class="ghost btnAdd">Add to Deck</button></div>
+    </div>`;
+  }).join("");
+  $$("#grid .card").forEach(card=>{
+    card.addEventListener("click", e=>{
+      if(e.target.closest(".btnAdd") || e.target.closest(".card")){
+        const id = card.getAttribute("data-id"); addToDeck(id);
+      }
+    });
+  });
 }
-
-document.getElementById("previewMain").addEventListener("click", ()=>{
-  if(!builtMain.length){ alert("No Main deck assembled yet."); return; }
-  openSheetPreviewFrom(builtMain);
-});
-document.getElementById("previewFrags").addEventListener("click", ()=>{
-  if(!builtFrags.length){ alert("No Fragment deck assembled yet."); return; }
-  openSheetPreviewFrom(builtFrags);
-});
-
-// Manual reload
-document.getElementById("reloadBaked").addEventListener("click", ()=>{ loadBaked(); renderList(); });
-
-</script>
-
-<!-- Modal (unchanged) -->
-<div id="sheetModal">
-  <div class="inner">
-    <header>
-      <strong>TTS Deck Sheet Preview (10×7)</strong>
-      <div class="toolbar">
-        <button id="zoomOut" class="badge">−</button><span id="zoomLabel" class="badge">100%</span><button id="zoomIn" class="badge">+</button>
-        <input id="zoomRange" type="range" min="25" max="400" value="100" style="width:120px;vertical-align:middle">
-        <button id="prevPage" class="badge">Prev</button><span id="pageInfo" class="badge">1/1</span><button id="nextPage" class="badge">Next</button>
-        <a id="downloadSheet" class="badge" href="#" download="Star_of_Ash_Sheet.png">Download PNG</a>
-        <button id="closeSheet">Close</button>
+function addToDeck(id){
+  const c = byId.get(id); if(!c) return;
+  if(c.type==="Fragment"){ state.deckFrag.push(id);} else { state.deckMain.push(id); }
+  renderDeck();
+}
+function removeFromDeck(id, which){
+  if(which==="frag"){ const i=state.deckFrag.indexOf(id); if(i>=0) state.deckFrag.splice(i,1); }
+  else { const i=state.deckMain.indexOf(id); if(i>=0) state.deckMain.splice(i,1); }
+  renderDeck();
+}
+function clearDeck(){ state.deckMain=[]; state.deckFrag=[]; renderDeck(); }
+function renderDeck(){
+  $("#mainCount").textContent = state.deckMain.length;
+  $("#fragCount").textContent = state.deckFrag.length;
+  const list = $("#deckList");
+  const entries = [...state.deckMain.map(id=>({id,which:"main"})), ...state.deckFrag.map(id=>({id,which:"frag"}))];
+  list.innerHTML = entries.map(({id,which})=>{
+    const c = byId.get(id);
+    return `<div class="deck-item">
+      <div>
+        <div><strong>${sanitize(c.name)}</strong> <span class="meta">[${c.faction} • ${c.type}]</span></div>
+        <div class="meta">${c.cost!=null?`Cost ${c.cost} • `:""}${c.type==="Unit"?`ATK ${c.atk ?? "-"} / HP ${c.hp ?? "-"}`:""}${c.rules?` • ${sanitize(c.rules)}`:""}</div>
       </div>
-    </header>
-    <div class="subbar" id="previewTextTools" style="display:flex;gap:12px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--border);flex-wrap:wrap">
-      <span class="badge">Text sizes</span>
-      <label class="badge">Name <input id="pvFsName" type="range" min="16" max="40" value="26" style="width:140px;margin-left:6px"></label>
-      <label class="badge">Bars <input id="pvFsBars" type="range" min="10" max="22" value="14" style="width:120px;margin-left:6px"></label>
-      <label class="badge">Rules <input id="pvFsRules" type="range" min="12" max="22" value="16" style="width:140px;margin-left:6px"></label>
-      <label class="badge">Type <input id="pvFsFlavor" type="range" min="10" max="24" value="14" style="width:120px;margin-left:6px"></label>
-      <span class="badge">Stats</span>
-      <label class="badge">ATK <input id="pvAtk" type="range" min="0" max="99" value="0" style="width:120px;margin-left:6px"></label>
-      <label class="badge">HP <input id="pvHp" type="range" min="0" max="99" value="0" style="width:120px;margin-left:6px"></label>
-      <label class="badge">MOV <input id="pvMov" type="range" min="0" max="9" value="0" style="width:120px;margin-left:6px"></label>
-      <label class="badge">Cost <input id="pvCost" type="range" min="0" max="20" value="0" style="width:140px;margin-left:6px"></label>
-    </div>
-    <div class="content">
-      <img id="sheetImg" alt="Sheet preview"/>
-    </div>
-  </div>
-</div>
-
+      <button class="btn-icon" data-action="dup" data-id="${id}" data-which="${which}" title="Duplicate">＋</button>
+      <button class="btn-icon" data-action="del" data-id="${id}" data-which="${which}" title="Remove">✕</button>
+    </div>`;
+  }).join("");
+  $$("#deckList .btn-icon").forEach(b=>{
+    const id=b.getAttribute("data-id"); const which=b.getAttribute("data-which"); const act=b.getAttribute("data-action");
+    b.onclick=()=>{ if(act==="del") removeFromDeck(id,which); if(act==="dup"){ (which==="frag"?state.deckFrag:state.deckMain).push(id); renderDeck(); } };
+  });
+}
+function initPresets(){
+  const sel = $("#presetSelect");
+  sel.innerHTML = `<option value="">Select a starter…</option>` + Object.keys(PRESETS).map(k=>`<option value="${k}">${k}</option>`).join("");
+}
+function loadPreset(name){
+  const ids = PRESETS[name]; if(!ids) return; clearDeck();
+  for(const id of ids){ if(!byId.has(id)) continue; const c=byId.get(id); if(c.type==="Fragment") state.deckFrag.push(id); else state.deckMain.push(id); }
+  renderDeck();
+}
+// === EXPORT ===
+function factionColor(f){ return f==="Flame"?"#d96a1b":f==="Ash"?"#2a2a2a":f==="Blood"?"#8b1a1a":"#444"; }
+function wrapText(ctx, text, x, y, maxWidth, lineHeight){ if(!text) return; const words=(text||"").split(/\s+/); let line=""; for(let i=0;i<words.length;i++){ const test=line?line+" "+words[i]:words[i]; if(ctx.measureText(test).width>maxWidth){ ctx.fillText(line,x,y); line=words[i]; y+=lineHeight; }else{ line=test; } } if(line) ctx.fillText(line,x,y); }
+function drawCardTo(ctx, card, x, y, w, h, nameScalePct, rulesScalePct){
+  ctx.fillStyle = factionColor(card.faction); ctx.fillRect(x,y,w,h);
+  ctx.strokeStyle = "rgba(255,255,255,0.18)"; ctx.lineWidth = Math.max(2, w*0.004); ctx.strokeRect(x+4,y+4,w-8,h-8);
+  const pad=w*0.05; const textX=x+pad; let cursorY=y+pad;
+  ctx.fillStyle="#fff"; ctx.font=`bold ${Math.floor(h*0.10*(nameScalePct/100))}px system-ui`; ctx.fillText(card.name, textX, cursorY, w-pad*2); cursorY+=h*0.12;
+  ctx.fillStyle="rgba(255,255,255,0.85)"; ctx.font=`${Math.floor(h*0.045)}px system-ui`;
+  const meta=[]; meta.push(card.type); meta.push(card.faction); if(card.type!=="Fragment"){ if(card.cost!=null) meta.push(`Cost ${card.cost}`);} if(card.type==="Unit"){ meta.push(`ATK ${card.atk ?? "-"}`); meta.push(`HP ${card.hp ?? "-"}`);} ctx.fillText(meta.join("  •  "), textX, cursorY, w-pad*2); cursorY+=h*0.07;
+  ctx.fillStyle="#eae7e4"; ctx.font=`${Math.floor(h*0.045*(rulesScalePct/100))}px system-ui`; wrapText(ctx, card.rules || "", textX, cursorY, w-pad*2, Math.floor(h*0.055));
+  const flavor = card.flavor ? `“${card.flavor}”` : ""; if(flavor){ const fy=y+h-pad*0.6; ctx.textAlign="right"; ctx.fillStyle="rgba(255,255,255,0.75)"; ctx.font=`italic ${Math.floor(h*0.040)}px system-ui`; ctx.fillText(flavor, x+w-pad, fy, w-pad*2); ctx.textAlign="left"; }
+}
+function makeSheetsFromDeck(fullSize){
+  const deckObjs=[...state.deckMain.map(id=>byId.get(id)).filter(Boolean), ...state.deckFrag.map(id=>byId.get(id)).filter(Boolean)];
+  if(deckObjs.length===0){ alert("Deck is empty."); return []; }
+  const cols=10, rows=7, per=cols*rows; const sheets=[];
+  for(let i=0;i<deckObjs.length;i+=per){ sheets.push(deckObjs.slice(i,i+per)); }
+  return sheets.map(cards=>{ const canvas=document.createElement("canvas"); canvas.width=fullSize; canvas.height=fullSize; const ctx=canvas.getContext("2d"); ctx.fillStyle="#000"; ctx.fillRect(0,0,canvas.width,canvas.height);
+    const cellW=Math.floor(fullSize/cols); const cellH=Math.floor(fullSize/rows);
+    cards.forEach((card,idx)=>{ const cx=idx%cols; const cy=Math.floor(idx/cols); const x=cx*cellW; const y=cy*cellH; drawCardTo(ctx, card, x, y, cellW, cellH, state.nameScale, state.rulesScale); });
+    return canvas; });
+}
+function renderPreview(){ const preview=$("#sheet"); const pctx=preview.getContext("2d"); pctx.fillStyle="#000"; pctx.fillRect(0,0,preview.width,preview.height); const size=parseInt($("#sheetSize").value,10); const sheets=makeSheetsFromDeck(size); if(sheets.length===0) return; pctx.drawImage(sheets[0],0,0,preview.width,preview.height); window._lastSheets=sheets; }
+function downloadSheets(){ const size=parseInt($("#sheetSize").value,10); const sheets=window._lastSheets || makeSheetsFromDeck(size); if(!sheets || sheets.length===0) return; sheets.forEach((cv,i)=>{ const a=document.createElement("a"); a.download = `StarOfAsh_TTS_${String(i+1).padStart(2,'0')}.png`; a.href=cv.toDataURL("image/png"); document.body.appendChild(a); a.click(); a.remove(); }); }
+// Events
+$("#q").oninput=e=>{ state.q=e.target.value; renderGrid(); };
+$("#faction").onchange=e=>{ state.faction=e.target.value; renderGrid(); };
+$("#type").onchange=e=>{ state.type=e.target.value; renderGrid(); };
+$("#maxCost").oninput=e=>{ const v=e.target.value.trim(); state.maxCost = v===""?null:Math.max(0,Number(v)); renderGrid(); };
+$("#hasRules").onchange=e=>{ state.hasRules=e.target.value; renderGrid(); };
+$("#btnClearFilters").onclick=()=>{ $("#q").value=""; $("#faction").value=""; $("#type").value=""; $("#maxCost").value=""; $("#hasRules").value=""; state.q=""; state.faction=""; state.type=""; state.maxCost=null; state.hasRules=""; renderGrid(); };
+$("#btnAddAll").onclick=()=>{ applyFilters(DATA).forEach(c=>addToDeck(c.id)); };
+$("#nameScale").oninput=e=>{ state.nameScale=parseInt(e.target.value,10)||100; };
+$("#rulesScale").oninput=e=>{ state.rulesScale=parseInt(e.target.value,10)||100; };
+$("#btnClearDeck").onclick=clearDeck;
+$("#btnCopyList").onclick=()=>{ const list=["Main:", ...state.deckMain.map(id=>byId.get(id)).filter(Boolean).map(c=>`${c.name} [${c.faction} • ${c.type}]`), "", "Fragments:", ...state.deckFrag.map(id=>byId.get(id)).filter(Boolean).map(c=>`${c.name} [${c.faction} • ${c.type}]`)].join("\n"); navigator.clipboard.writeText(list); alert("Deck list copied to clipboard."); };
+$("#btnPreview").onclick=renderPreview;
+$("#btnDownload").onclick=downloadSheets;
+$("#btnLoadPreset").onclick=()=>{ const name=$("#presetSelect").value; if(!name){ alert("Choose a preset."); return;} loadPreset(name); };
+function init(){ renderGrid(); renderDeck(); initPresets(); }
+init();
+</script>
 </body>
 </html>
