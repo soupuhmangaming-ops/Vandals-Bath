@@ -1,428 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Star of Ash — Deck Builder v1.0 Playtest</title>
-<style>
-:root{--bg:#0b0b0c;--panel:#151517;--text:#eae7e4;--muted:#a8a3a0;--accent:#c0392b;--accent-soft:rgba(192,57,43,.28);--border:#2b2b30}
-*{box-sizing:border-box}html,body{height:100%;margin:0}
-body{font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial; background:radial-gradient(1200px 800px at 70% 15%,rgba(200,60,40,.10),transparent 60%),radial-gradient(900px 700px at 15% 80%,rgba(180,50,35,.08),transparent 60%),var(--bg); color:var(--text)}
-.wrap{max-width:1480px;margin:22px auto 80px;padding:0 16px}
-h1{margin:0 0 6px;font-size:clamp(22px,3vw,28px)} .sub{color:var(--muted);font-size:12px}
-.panel{background:linear-gradient(180deg,rgba(255,255,255,.015),transparent),var(--panel); border:1px solid var(--border); border-radius:14px; padding:16px; box-shadow:0 0 0 1px var(--accent-soft),0 10px 28px rgba(0,0,0,.35)}
-.grid{display:grid;grid-template-columns:470px 1fr;gap:18px;margin-top:16px}
-@media (max-width:1200px){.grid{grid-template-columns:1fr}}
-
-.controls{display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
-.field{display:flex;flex-direction:column;gap:6px;grid-column:span 6}.field.small{grid-column:span 3}.field.wide{grid-column:span 12}
-label{font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
-input,select,textarea{background:#0f0f12;color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-textarea{min-height:70px;resize:vertical}
-.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
-button{background:linear-gradient(180deg,rgba(192,57,43,.14),rgba(192,57,43,.08)); color:var(--text); border:1px solid var(--accent); border-radius:12px;padding:10px 14px;cursor:pointer}
-button:hover{box-shadow:0 0 0 6px var(--accent-soft)}
-.badge{display:inline-block;padding:2px 8px;border:1px solid var(--border);border-radius:999px;font-size:11px;color:var(--muted)}
-.search{display:flex;gap:10px;margin-bottom:10px}
-.table-wrap{margin-top:12px;max-height:420px;overflow:auto}
-table{width:100%;border-collapse:collapse;font-size:13px}
-thead th{position:sticky;top:0;background:#121214;border-bottom:1px solid var(--border);padding:8px;text-align:left;color:var(--muted)}
-tbody td{border-bottom:1px solid var(--border);padding:8px;vertical-align:top}
-tbody tr:hover{background:rgba(192,57,43,.07)}
-.canvas-wrap{background:#0e0e11;border:1px solid var(--border);border-radius:14px;padding:12px;display:flex;justify-content:center;align-items:center}
-canvas{background:#111;border-radius:8px;box-shadow:0 0 0 1px var(--accent-soft),0 10px 24px rgba(0,0,0,.45)}
-.help{color:var(--muted);font-size:12px;margin-top:8px}
-.topbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.topbar .right{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.deckbar{display:flex;gap:10px;align-items:center;margin-top:10px}
-.kpi{font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted)}
-</style>
-</head>
-
-<body>
-<div class="wrap">
-  <div class="topbar">
-    <div>
-      <h1>Star of Ash — Deck Builder v1.0 Playtest</h1>
-      <div class="sub">Loads CSVs from this repo. Manual uploads still work as overrides.</div>
-    </div>
-    <div class="right panel" style="padding:10px 12px">
-      <div>
-        <div style="font-size:11px;color:var(--muted);margin-bottom:4px">Manual Load (optional)</div>
-        <input id="masterIn" type="file" accept=".csv" />
-        <input id="starterIn" type="file" accept=".csv" multiple />
-      </div>
-      <div>
-        <div style="font-size:11px;color:var(--muted);margin-bottom:4px">Starter Deck</div>
-        <select id="starterPicker" style="min-width:220px"><option value="">— choose a starter —</option></select>
-      </div>
-      <div class="kpi" id="kpi">Master: 0 · Starters: 0</div>
-      <button id="reloadBaked">Reload CSVs</button>
-    </div>
-  </div>
-
-  <div class="grid">
-    <section class="panel">
-      <div class="controls">
-        <div class="field small"><label>Card ID</label><input id="cardId" /></div>
-        <div class="field small"><label>Faction</label><select id="faction"><option>Flame</option><option>Blood</option><option>Ash</option></select></div>
-        <div class="field small"><label>Type</label><select id="type"><option>Unit</option><option>Spell</option><option>Relic</option><option>War Chief</option><option>Fragment</option></select></div>
-        <div class="field small"><label>Rarity</label><select id="rarity"><option>Common</option><option>Uncommon</option><option>Rare</option><option>Legendary</option></select></div>
-
-        <div class="field wide"><label>Name</label><input id="name" /></div>
-
-        <div class="field small"><label>MOV</label><input id="mov" /></div>
-        <div class="field small"><label>Cost</label><input id="cost" /></div>
-        <div class="field small"><label>ATK</label><input id="atk" /></div>
-        <div class="field small"><label>HP</label><input id="hp" /></div>
-
-        <div class="field wide"><label>Keywords</label><input id="keywords" /></div>
-        <div class="field wide"><label>Rules Text</label><textarea id="rules"></textarea></div>
-        <div class="field wide"><label>Type (bottom bar)</label><textarea id="flavor"></textarea></div>
-
-        <div class="field wide">
-          <label>Font Sizes</label>
-          <div style="display:grid;grid-template-columns:100px 1fr 60px;gap:10px;align-items:center">
-            <span>Name</span><input id="fsName" type="range" min="16" max="40" value="26"><span class="val" id="fsNameVal">26</span>
-            <span>Bars</span><input id="fsBars" type="range" min="10" max="22" value="14"><span class="val" id="fsBarsVal">14</span>
-            <span>Rules</span><input id="fsRules" type="range" min="12" max="22" value="16"><span class="val" id="fsRulesVal">16</span>
-            <span>Type</span><input id="fsFlavor" type="range" min="10" max="24" value="14"><span class="val" id="fsFlavorVal">14</span>
-          </div>
-        </div>
-
-        <div class="field wide">
-          <label>Data</label>
-          <div class="btns">
-            <button id="addUpdate">Add / Update</button>
-            <button id="exportCsv">Export CSV (All)</button>
-            <button id="downloadPng">Download PNG</button>
-            <button id="previewMain">Preview Main Sheets</button>
-            <button id="previewFrags">Preview Fragment Sheets</button>
-            <button id="clearList">Clear List</button>
-          </div>
-        </div>
-
-        <!-- Hidden live canvas used for rendering -->
-        <div class="field wide" style="display:none">
-          <label>Live Preview</label>
-          <div class="canvas-wrap" style="display:none"><canvas id="cardCanvas" width="744" height="1038"></canvas></div>
-          <div class="help">Layout: Name → Mov/Cost → centered Rules → ATK / Type / HP.</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="panel">
-      <div class="search">
-        <input id="q" placeholder="Search name / keywords / rules…" style="flex:1" />
-        <select id="factionFilter"><option value="">All Factions</option><option>Flame</option><option>Blood</option><option>Ash</option></select>
-        <select id="typeFilter"><option value="">All Types</option><option>Unit</option><option>Spell</option><option>Relic</option><option>War Chief</option><option>Fragment</option></select>
-        <select id="rarityFilter"><option value="">All Rarities</option><option>Common</option><option>Uncommon</option><option>Rare</option><option>Legendary</option></select>
-      </div>
-
-      <div class="table-wrap">
-        <table id="listTable">
-          <thead>
-            <tr><th>ID</th><th>Name</th><th><span class="badge">Faction</span></th><th>Type</th><th>Cost</th><th>ATK</th><th>HP</th><th>MOV</th><th>Rarity</th><th>Keywords</th><th>Rules</th><th>Type(bottom)</th><th>Actions</th></tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-
-      <div class="deckbar">
-        <strong>Starter Build:</strong>
-        <button id="assemble">Assemble from selected Starter</button>
-        <span class="kpi" id="deckKpi">Main: 0 · Fragments: 0</span>
-        <button id="exportMain">Export Main CSV</button>
-        <button id="exportFrags">Export Fragments CSV</button>
-      </div>
-
-      <div class="table-wrap" id="buildWrap" style="display:none">
-        <table>
-          <thead><tr><th colspan="6">Main Deck</th></tr></thead>
-          <tbody id="mainBody"></tbody>
-        </table>
-        <div style="height:12px"></div>
-        <table>
-          <thead><tr><th colspan="6">Fragments</th></tr></thead>
-          <tbody id="fragBody"></tbody>
-        </table>
-      </div>
-    </section>
-  </div>
-</div>
-
 <script>
-/* ===== CSV utils ===== */
-function parseCSV(text){
-  const lines = String(text||'').split(/\r?\n/).filter(l=>l.trim().length>0);
-  if(!lines.length) return [];
-  const hasHeader = /card id|name|id/i.test(lines[0]);
-  const start = hasHeader ? 1 : 0;
-  return lines.slice(start).map(parseLine);
-}
-function parseLine(line){
-  const out=[]; let cur=""; let q=false;
-  for(let i=0;i<line.length;i++){ const ch=line[i];
-    if(ch=='"'){ if(q && line[i+1]=='"'){ cur+='"'; i++; } else q=!q; }
-    else if(ch==',' && !q){ out.push(cur); cur=""; }
-    else cur+=ch;
-  }
-  out.push(cur); return out;
-}
-function toCSV(rows){
-  return ["Card ID,Name,Faction,Type,Cost,ATK,HP,MOV,Rarity,Keywords,Rules Text,Flavor Text",
-    ...rows.map(r=>r.map(v=>{
-      v = v==null? "": String(v);
-      const s=v.replace(/"/g,'""');
-      return /[",\n]/.test(s)? `"${s}"` : s;
-    }).join(','))
-  ].join("\n");
-}
-
-/* ===== State ===== */
-const FIELDS = ["cardId","name","faction","type","cost","atk","hp","mov","rarity","keywords","rules","flavor"];
-let master = []; let starters = {}; let list=[]; let builtMain=[]; let builtFrags=[];
-const $ = id => document.getElementById(id);
-
-/* ===== Loaders (files served by GitHub Pages) ===== */
-async function loadBaked(){
-  try{
-    const [m, sBlaze, sBlood, sAsh] = await Promise.all([
-      fetch('./Master Card List - Sheet1.csv', {cache:'no-store'}).then(r=>r.text()),
-      fetch('./The Blazing March (Flame).csv', {cache:'no-store'}).then(r=>r.text()),
-      fetch('./The Crimson Covenant (Blood).csv', {cache:'no-store'}).then(r=>r.text()),
-      fetch('./The Silent Cycle (Ash).csv', {cache:'no-store'}).then(r=>r.text()),
-    ]);
-
-    master = parseCSV(m);
-    list = master.slice();
-
-    starters = {
-      "The Blazing March (Flame)": parseStarter(sBlaze),
-      "The Crimson Covenant (Blood)": parseStarter(sBlood),
-      "The Silent Cycle (Ash)": parseStarter(sAsh),
-    };
-
-    rebuildStarterPicker();
-    updateKpi();
-    renderList();
-  } catch (e) {
-    console.error("Failed to load CSVs:", e);
-    alert("Failed to load CSVs from the site. Ensure the four CSV files are in the same folder as index.html.");
-  }
-}
-$("masterIn").addEventListener("change", async e=>{ const f=e.target.files[0]; if(!f) return; const t=await f.text(); master=parseCSV(t); list=master.slice(); renderList(); updateKpi(); });
-$("starterIn").addEventListener("change", async e=>{ const files=[...e.target.files]; for(const f of files){ const t=await f.text(); starters[f.name.replace(/\.csv$/i,"")]=parseStarter(t); } rebuildStarterPicker(); updateKpi(); });
-
-function parseStarter(text){
-  const lines=String(text||'').split(/\r?\n/).filter(x=>x.trim());
-  if(!lines.length) return [];
-  const hdr=lines[0].toLowerCase(); const hasHeader=/(card id|id|name)/.test(hdr); const start=hasHeader?1:0;
-  const headerCols=hasHeader?lines[0].split(","):[];
-  return lines.slice(start).map(line=>{
-    const cols=parseLine(line);
-    const map=(name)=>{ const i=headerCols.findIndex(h=>new RegExp(`^\\s*${name}\\s*$`,"i").test(h||"")); return(hasHeader&&i>=0)?cols[i]:null; };
-    let id=map("card id") ?? map("id") ?? cols[0] ?? "";
-    let name=map("name") ?? cols[1] ?? "";
-    let qty=map("qty") ?? map("count") ?? cols[2] ?? "1";
-    qty=parseInt(qty,10); if(isNaN(qty)||qty<1) qty=1;
-    return {id:String(id).trim(), name:String(name).trim(), qty};
-  });
-}
-
-function rebuildStarterPicker(){
-  const pick=$("starterPicker");
-  pick.innerHTML="";
-  const opt0=document.createElement("option");
-  opt0.value=""; opt0.textContent="— choose a starter —";
-  pick.appendChild(opt0);
-  Object.keys(starters).forEach(k=>{
-    const o=document.createElement("option");
-    o.value=k; o.textContent=k; pick.appendChild(o);
-  });
-}
-
-/* ===== Filters/Table ===== */
-function getFiltered(){
-  const q=$("q").value.toLowerCase();
-  const ff=$("factionFilter").value;
-  const ft=$("typeFilter").value;
-  const fr=$("rarityFilter").value;
-  return list.filter(r=>{
-    if(ff && r[2]!==ff) return false;
-    if(ft && r[3]!==ft) return false;
-    if(fr && r[8]!==fr) return false;
-    if(q){ const hay=(r[1]+" "+r[9]+" "+r[10]).toLowerCase(); if(!hay.includes(q)) return false; }
-    return true;
-  });
-}
-function renderList(){
-  const tb=document.querySelector("#listTable tbody"); tb.innerHTML="";
-  const rows=getFiltered();
-  rows.forEach(r=>{
-    const tr=document.createElement("tr");
-    r.forEach(c=>{ const td=document.createElement("td"); td.textContent=c; tr.appendChild(td); });
-    const td=document.createElement("td"); const bE=document.createElement("button"); bE.textContent="Edit"; bE.onclick=()=>loadIntoEditor(r); td.appendChild(bE); tr.appendChild(td);
-    tb.appendChild(tr);
-  });
-}
-function loadIntoEditor(row){ FIELDS.forEach((id,i)=>$(id).value=row[i]||""); draw(); }
-
-/* ===== Build Starter ===== */
-$("assemble").addEventListener("click", ()=>{
-  const which=$("starterPicker").value;
-  if(!which||!master.length) return alert("Load Master CSV (or reload) then pick a Starter.");
-  const items=starters[which]||[];
-  const byId=Object.fromEntries(master.map(r=>[String(r[0]||'').toLowerCase(), r]));
-  const byName=Object.fromEntries(master.map(r=>[String(r[1]||'').toLowerCase(), r]));
-  const main=[]; const frags=[];
-  items.forEach(it=>{
-    let base=(it.id&&byId[String(it.id).toLowerCase()])||(it.name&&byName[String(it.name).toLowerCase()])||null;
-    if(!base) return;
-    const qty=Math.max(1,it.qty|0);
-    for(let i=0;i<qty;i++){
-      const row=base.slice();
-      if((String(row[3]||'')).toLowerCase()==="fragment") frags.push(row);
-      else main.push(row);
-    }
-  });
-  builtMain=main; builtFrags=frags;
-  renderBuild(); updateDeckKpi();
-});
-function renderBuild(){
-  $("buildWrap").style.display="block";
-  const m=$("mainBody"), f=$("fragBody"); m.innerHTML=""; f.innerHTML="";
-  const drawRow=(tgt,r)=>{ const tr=document.createElement("tr"); ["0","1","3","8"].forEach(i=>{ const td=document.createElement("td"); td.textContent=r[i]; tr.appendChild(td); }); tgt.appendChild(tr); };
-  builtMain.forEach(r=>drawRow(m,r));
-  builtFrags.forEach(r=>drawRow(f,r));
-}
-function updateKpi(){ $("kpi").textContent=`Master: ${master.length} · Starters: ${Object.keys(starters).length}`; }
-function updateDeckKpi(){ $("deckKpi").textContent=`Main: ${builtMain.length} · Fragments: ${builtFrags.length}`; }
-
-/* ===== Exports ===== */
-$("exportCsv").onclick=()=> downloadCSV("Star_of_Ash_All.csv", toCSV(list));
-$("exportMain").onclick=()=>{ if(!builtMain.length) return alert("No Main Deck built yet."); downloadCSV("Starter_Main.csv", toCSV(builtMain)); };
-$("exportFrags").onclick=()=>{ if(!builtFrags.length) return alert("No Fragments built yet."); downloadCSV("Starter_Fragments.csv", toCSV(builtFrags)); };
-function downloadCSV(name,text){ const blob=new Blob([text],{type:"text/csv;charset=utf-8;"}); const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download=name; a.click(); URL.revokeObjectURL(url); }
-
-/* ===== Card canvas (hidden, used to render) ===== */
-function factionColor(name){
-  switch(String(name||"").toLowerCase()){
-    case "flame": return "#e0663a";   // warm orange
-    case "blood": return "#b2262a";   // deep red
-    case "ash":   return "#7b7e84";   // slate gray
-    default: return "#555";
-  }
-}
-function fitText(ctx,text,maxW,initial,min){ let s=initial; ctx.font=`${s}px Segoe UI, Roboto, Helvetica, Arial`; while(s>min && ctx.measureText(text).width>maxW){ s--; ctx.font=`${s}px Segoe UI, Roboto, Helvetica, Arial`; } return s; }
-function wrapLinesWithFont(ctx,text,maxW,fontPx,lineGap){ ctx.font=`${fontPx}px Segoe UI, Roboto, Helvetica, Arial`; const out=[]; const words=String(text||"").split(/\s+/); let line=""; for(const w of words){ const test=line?line+" "+w:w; if(ctx.measureText(test).width>maxW){ out.push(line); line=w; } else line=test; } if(line) out.push(line); return out; }
-function fitParagraph(ctx,text,boxW,boxH,maxPx,minPx){ for(let size=maxPx; size>=minPx; size--){ const lines=wrapLinesWithFont(ctx,text,boxW-40,size,8); const lineH=size+8; if(lines.length*lineH<=boxH-10) return {size,lines,lineH}; } const lines=wrapLinesWithFont(ctx,text,boxW-40,minPx,8); const lineH=minPx+8; const maxLines=Math.max(1,Math.floor((boxH-10)/lineH)); let cut=lines.slice(0,maxLines); if(lines.length>maxLines){ cut[maxLines-1]=cut[maxLines-1].replace(/\s+\S*$/,'')+'…'; } return {size:minPx,lines:cut,lineH}; }
-function paintTexture(ctx,w,h){ const g=ctx.createLinearGradient(0,0,w,h); g.addColorStop(0,"#0f0f12"); g.addColorStop(1,"#121215"); ctx.fillStyle=g; ctx.fillRect(0,0,w,h); const rg=ctx.createRadialGradient(w*.7,h*.25,20,w*.7,h*.25,w*.6); rg.addColorStop(0,"rgba(192,57,43,.10)"); rg.addColorStop(1,"rgba(192,57,43,0)"); ctx.fillStyle=rg; ctx.fillRect(0,0,w,h); const rg2=ctx.createRadialGradient(w*.25,h*.8,20,w*.25,h*.8,w*.5); rg2.addColorStop(0,"rgba(200,70,50,.08)"); rg2.addColorStop(1,"rgba(200,70,50,0)"); ctx.fillStyle=rg2; ctx.fillRect(0,0,w,h); }
-function draw(){
-  const c=$("cardCanvas"); const ctx=c.getContext("2d");
-  ctx.shadowColor="transparent"; ctx.shadowBlur=0; ctx.clearRect(0,0,c.width,c.height);
-  paintTexture(ctx,c.width,c.height);
-
-  // Left spine tinted by faction
-  const spineW=20;
-  ctx.fillStyle=factionColor($("faction").value);
-  ctx.fillRect(8,8,spineW,c.height-16);
-
-  // Outer frame
-  ctx.strokeStyle="rgba(192,57,43,.65)"; ctx.lineWidth=4; ctx.strokeRect(8,8,c.width-16,c.height-16);
-
-  const pad=24, topH=72, statH=44;
-  const rules={x:pad+16,y:pad+topH+statH+22,w:c.width-2*(pad+16),h:540};
-  const bY=rules.y+rules.h+24, bH=70;
-  const mov={x:pad,y:pad+topH,w:74,h:statH}, cost={x:pad+220,y:pad+topH,w:164,h:statH};
-  const atk={x:pad,y:bY,w:114,h:bH}, hp={x:c.width-pad-114,y:bY,w:114,h:bH};
-  const flavor={x:atk.x+atk.w+12,y:bY,w:hp.x-(atk.x+atk.w+24),h:bH};
-
-  [[pad,pad,c.width-2*pad,topH],[mov.x,mov.y,mov.w,mov.h],[cost.x,cost.y,cost.w,cost.h],[rules.x,rules.y,rules.w,rules.h],[atk.x,atk.y,atk.w,atk.h],[hp.x,hp.y,hp.w,hp.h],[flavor.x,flavor.y,flavor.w,flavor.h]].forEach(([x,y,w,h])=>ctx.strokeRect(x,y,w,h));
-
-  ctx.fillStyle="#eae7e4"; ctx.textBaseline="middle";
-  let fsName=parseInt($("fsName").value,10), nm=$("name").value||"Card Name"; fsName=fitText(ctx,nm,c.width-2*pad-20,fsName,14);
-  ctx.font=`${fsName}px Segoe UI, Roboto, Helvetica, Arial`; ctx.textAlign="center"; ctx.fillText(nm,c.width/2,pad+topH/2);
-
-  const fsBars=parseInt($("fsBars").value,10);
-  ctx.font=`bold ${fsBars}px Segoe UI, Roboto, Helvetica, Arial`; ctx.textAlign="center"; ctx.fillText($("mov").value, mov.x+mov.w/2, mov.y+mov.h/2);
-  ctx.font=`${fsBars}px Segoe UI, Roboto, Helvetica, Arial`; ctx.textAlign="center"; ctx.fillText($("cost").value, cost.x+cost.w/2, cost.y+cost.h/2);
-
-  const fsRules=parseInt($("fsRules").value,10); const fit=fitParagraph(ctx,$("rules").value,rules.w,rules.h,fsRules,10);
-  ctx.font=`${fit.size}px Segoe UI, Roboto, Helvetica, Arial`; ctx.textAlign="center";
-  let y=rules.y+(rules.h-(fit.lines.length*fit.lineH))/2+fit.size/2; for(const ln of fit.lines){ ctx.fillText(ln,rules.x+rules.w/2,y); y+=fit.lineH; }
-
-  const fsFlavor=parseInt($("fsFlavor").value,10);
-  const typeText=String($("type").value||""); const fitType=fitText(ctx,typeText,flavor.w-20,fsFlavor,14);
-  ctx.font=`bold ${fitType}px Segoe UI, Roboto, Helvetica, Arial`; ctx.textAlign="center"; const prev=ctx.fillStyle; ctx.fillStyle="#ffffff"; ctx.fillText(typeText,flavor.x+flavor.w/2,flavor.y+flavor.h/2); ctx.fillStyle=prev;
-
-  ctx.font=`bold ${fsBars}px Segoe UI, Roboto, Helvetica, Arial`; ctx.textAlign="center"; ctx.fillText($("atk").value, atk.x+atk.w/2, atk.y+atk.h/2);
-  ctx.textAlign="center"; ctx.fillText($("hp").value, hp.x+hp.w/2, hp.y+hp.h/2);
-
-  ctx.textAlign="left"; ctx.font="11px Segoe UI, Roboto, Helvetica, Arial"; ctx.fillStyle="#bdb7b4";
-  const meta = (`${$("cardId").value||""}  ·  ${$("faction").value}  ·  ${$("type").value}  ·  ${$("rarity").value}`);
-  ctx.fillText(meta, 26, c.height-10);
-}
-
-/* ===== Editor & list plumbing ===== */
-function readEditor(){ return FIELDS.map(id=>$(id).value); }
-function addOrUpdate(){ const row=readEditor(); const i=list.findIndex(r=>r[0]===row[0]); if(i>=0) list[i]=row; else list.push(row); renderList(); }
-$("addUpdate").onclick=addOrUpdate;
-$("clearList").onclick=()=>{ if(confirm("Clear working list (not Master)?")){ list=[]; renderList(); } };
-["q","factionFilter","typeFilter","rarityFilter"].forEach(id=>$(id).addEventListener("input",renderList));
-["cardId","name","faction","type","cost","atk","hp","mov","rarity","keywords","rules","flavor"].forEach(id=>{ const el=$(id); el.addEventListener("input",draw); if(el.tagName==="SELECT") el.addEventListener("change",draw); });
-["fsName","fsBars","fsRules","fsFlavor"].forEach(id=>{ const el=$(id), val=$(id+"Val"); el.addEventListener("input",()=>{ val.textContent=el.value; draw(); }); });
-$("downloadPng").onclick=()=>{ draw(); const url=$("cardCanvas").toDataURL("image/png"); const a=document.createElement("a"); a.href=url; a.download=( $("cardId").value||"card")+".png"; a.click(); };
-$("exportCsv").onclick=()=>{ if(!list.length) return alert("No rows to export."); downloadCSV("Star_of_Ash_All.csv", toCSV(list)); };
-
-/* ===== Init (CSV fetch) ===== */
-function init(){ loadBaked(); renderList(); draw(); }
-$("reloadBaked").addEventListener("click", ()=>{ loadBaked(); renderList(); });
-init();
-
-/* ===== Sheet Preview (10x7, TTS) ===== */
-const SHEET_CFG = { COLS:10, ROWS:7, OUT_W:4096, OUT_H:4096, MARGIN:0, GAP:0 };
-
-function renderSingleCardToCanvas(row){
-  const [cardId,name,faction,typ,cost,atk,hp,mov,rarity,keywords,rules,flavor] = row.map(v=>v??"");
-  const c = document.getElementById("cardCanvas");
-  const set = (id,val)=>{ const el=document.getElementById(id); if(el) el.value=String(val??""); };
-  set("cardId", cardId); set("name", name); set("faction", faction); set("type", typ);
-  set("cost", cost); set("atk", atk); set("hp", hp); set("mov", mov);
-  set("rarity", rarity); set("keywords", keywords); set("rules", rules); set("flavor", typ);
-  draw();
-  const out=document.createElement("canvas"); out.width=c.width; out.height=c.height; out.getContext("2d").drawImage(c,0,0); return out;
-}
-
-function buildSheetsFromRows(rows){
-  const {COLS,ROWS,OUT_W,OUT_H,MARGIN,GAP}=SHEET_CFG;
-  const perPage = COLS*ROWS;
-  const pages = Math.ceil(rows.length/perPage) || 1;
-  const rendered = rows.map(r=>renderSingleCardToCanvas(r));
-  const canvases=[];
-  for(let p=0;p<pages;p++){
-    const sheet=document.createElement("canvas"); sheet.width=OUT_W; sheet.height=OUT_H;
-    const g=sheet.getContext("2d"); g.clearRect(0,0,OUT_W,OUT_H);
-    const totalGapW = MARGIN*2 + GAP*(COLS-1);
-    const totalGapH = MARGIN*2 + GAP*(ROWS-1);
-    const targetW = Math.floor((OUT_W - totalGapW) / COLS);
-    const scale = targetW / rendered[0].width;
-    const targetH = Math.floor(rendered[0].height * scale);
-    let idx = p*perPage;
-    for(let r=0;r<ROWS;r++){
-      for(let c=0;c<COLS;c++){
-        const card = rendered[idx++]; if(!card) break;
-        const x = MARGIN + c*(targetW + GAP);
-        const y = MARGIN + r*(targetH + GAP);
-        g.drawImage(card, x, y, targetW, targetH);
-      }
-    }
-    canvases.push(sheet);
-  }
-  return canvases;
-}
-
 function openSheetPreviewFrom(rows){
   if(!rows.length){ alert("Nothing to preview. Build a deck first."); return; }
   let pages = buildSheetsFromRows(rows);
@@ -440,6 +16,10 @@ function openSheetPreviewFrom(rows){
   const zoomIn   = document.getElementById("zoomIn");
   const zoomRange= document.getElementById("zoomRange");
   const zoomLabel= document.getElementById("zoomLabel");
+
+  // NEW: filename input
+  const nameInput = document.getElementById("sheetName");
+
   let zoom = 100;
 
   function applyZoom(){
@@ -449,22 +29,32 @@ function openSheetPreviewFrom(rows){
   }
   function clamp(z){ return Math.max(25, Math.min(400, z)); }
 
+  // Ensure a safe filename and append .png if missing
+  function safeBaseName(s){
+    const base = String(s||"Star_of_Ash_Sheet").trim().replace(/[\\/:*?"<>|]+/g, "_");
+    return base || "Star_of_Ash_Sheet";
+  }
+  function setDownloadName(){
+    const base = safeBaseName(nameInput.value);
+    const suffix = (pages.length>1) ? `_p${page+1}` : "";
+    dl.download = `${base}${suffix}.png`;
+  }
+
   function show(i){
     page = Math.max(0, Math.min(i, pages.length-1));
     const url = pages[page].toDataURL("image/png");
     img.src = url; dl.href = url;
     pageInfo.textContent = (page+1) + "/" + pages.length;
-    prevBtn.disabled = page===0; nextBtn.disabled = page===pages.length-1;
+    prevBtn.disabled = page===0; nextBtn.disabled = pages.length<=1 || page===pages.length-1;
+    setDownloadName();          // NEW: keep filename in sync with current page
     applyZoom();
   }
 
-  // Close helpers
   function closeModal(){
     modal.style.display = "none";
-    // cleanup handlers to avoid duplicates on next open
     prevBtn.onclick = nextBtn.onclick = zoomOut.onclick = zoomIn.onclick = zoomRange.oninput = null;
-    closeBtn.onclick = null; modal.onclick = null;
-    window.onkeydown = null;
+    closeBtn.onclick = null; modal.onclick = null; window.onkeydown = null;
+    nameInput.oninput = null; // cleanup
   }
 
   // Wire toolbar
@@ -473,6 +63,9 @@ function openSheetPreviewFrom(rows){
   zoomOut.onclick = ()=>{ zoom = clamp(zoom - 10); applyZoom(); };
   zoomIn.onclick  = ()=>{ zoom = clamp(zoom + 10); applyZoom(); };
   zoomRange.oninput = ()=>{ zoom = clamp(parseInt(zoomRange.value||"100",10)||100); applyZoom(); };
+
+  // Keep download filename updated as the user types
+  nameInput.oninput = setDownloadName;
 
   // Live text-size sliders (sync with main controls)
   const map = [["pvFsName","fsName"],["pvFsBars","fsBars"],["pvFsRules","fsRules"],["pvFsFlavor","fsFlavor"]];
@@ -487,7 +80,7 @@ function openSheetPreviewFrom(rows){
     if(s){ s.oninput=()=>{ const el=$(base); if(el){ el.value=s.value; el.dispatchEvent(new Event("input",{bubbles:true})); } window.rebuildSheets(); }; }
   }
 
-  // Expose rebuild hook
+  // Rebuild hook
   window.rebuildSheets = function(){ const cur=page; pages = buildSheetsFromRows(rows); show(Math.min(cur,pages.length-1)); };
 
   // Close actions
@@ -495,69 +88,15 @@ function openSheetPreviewFrom(rows){
   modal.onclick = (e)=>{ if(e.target === modal) closeModal(); };
   window.onkeydown = (e)=>{ if(e.key === "Escape" && modal.style.display === "flex") closeModal(); };
 
-  // Keep preview sliders synced on open
+  // Sync preview sliders on open
   (function syncPreviewsOnOpen(){
     const pairs=[["pvFsName","fsName"],["pvFsBars","fsBars"],["pvFsRules","fsRules"],["pvFsFlavor","fsFlavor"],
                  ["pvAtk","atk"],["pvHp","hp"],["pvMov","mov"],["pvCost","cost"]];
     for(const [pv,base] of pairs){ const s=$(pv), b=$(base); if(s&&b){ s.value = b.value || "0"; }}
   })();
 
-  // Init & open
-  syncFromBase(); show(0);
+  syncFromBase();
+  show(0);                       // sets initial download name, too
   modal.style.display="flex";
 }
-
-document.getElementById("previewMain").addEventListener("click", ()=>{
-  if(!builtMain.length){ alert("No Main deck assembled yet."); return; }
-  openSheetPreviewFrom(builtMain);
-});
-document.getElementById("previewFrags").addEventListener("click", ()=>{
-  if(!builtFrags.length){ alert("No Fragment deck assembled yet."); return; }
-  openSheetPreviewFrom(builtFrags);
-});
-
-// Manual reload
-document.getElementById("reloadBaked").addEventListener("click", ()=>{ loadBaked(); renderList(); });
 </script>
-
-<style>
-#sheetModal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:9999}
-#sheetModal .inner{background:#0f0f12;border:1px solid var(--border);border-radius:14px;max-width:92vw;max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
-#sheetModal header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--border);gap:10px;flex-wrap:wrap}
-#sheetModal .content{padding:12px;overflow:auto}
-#sheetImg{display:block;transform-origin: top left; image-rendering: crisp-edges;}
-#sheetModal .toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-#sheetModal .toolbar .badge{cursor:default}
-</style>
-<div id="sheetModal">
-  <div class="inner">
-    <header>
-      <strong>TTS Deck Sheet Preview (10×7)</strong>
-      <div class="toolbar">
-        <button id="zoomOut" class="badge">−</button><span id="zoomLabel" class="badge">100%</span><button id="zoomIn" class="badge">+</button>
-        <input id="zoomRange" type="range" min="25" max="400" value="100" style="width:120px;vertical-align:middle">
-        <button id="prevPage" class="badge">Prev</button><span id="pageInfo" class="badge">1/1</span><button id="nextPage" class="badge">Next</button>
-        <a id="downloadSheet" class="badge" href="#" download="Star_of_Ash_Sheet.png">Download PNG</a>
-        <button id="closeSheet">Close</button>
-      </div>
-    </header>
-    <div class="subbar" id="previewTextTools" style="display:flex;gap:12px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--border);flex-wrap:wrap">
-      <span class="badge">Text sizes</span>
-      <label class="badge">Name <input id="pvFsName" type="range" min="16" max="40" value="26" style="width:140px;margin-left:6px"></label>
-      <label class="badge">Bars <input id="pvFsBars" type="range" min="10" max="22" value="14" style="width:120px;margin-left:6px"></label>
-      <label class="badge">Rules <input id="pvFsRules" type="range" min="12" max="22" value="16" style="width:140px;margin-left:6px"></label>
-      <label class="badge">Type <input id="pvFsFlavor" type="range" min="10" max="24" value="14" style="width:120px;margin-left:6px"></label>
-      <span class="badge">Stats</span>
-      <label class="badge">ATK <input id="pvAtk" type="range" min="0" max="99" value="0" style="width:120px;margin-left:6px"></label>
-      <label class="badge">HP <input id="pvHp" type="range" min="0" max="99" value="0" style="width:120px;margin-left:6px"></label>
-      <label class="badge">MOV <input id="pvMov" type="range" min="0" max="9" value="0" style="width:120px;margin-left:6px"></label>
-      <label class="badge">Cost <input id="pvCost" type="range" min="0" max="20" value="0" style="width:140px;margin-left:6px"></label>
-    </div>
-    <div class="content">
-      <img id="sheetImg" alt="Sheet preview"/>
-    </div>
-  </div>
-</div>
-
-</body>
-</html>
