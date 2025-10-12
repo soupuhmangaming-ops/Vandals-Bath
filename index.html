@@ -341,7 +341,7 @@ $("exportMain").onclick=()=>{ if(!builtMain.length) return alert("No Main Deck b
 $("exportFrags").onclick=()=>{ if(!builtFrags.length) return alert("No Fragments built yet."); downloadCSV("Starter_Fragments.csv", toCSV(builtFrags)); };
 function downloadCSV(name,text){ const blob=new Blob([text],{type:"text/csv;charset=utf-8;"}); const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download=name; a.click(); URL.revokeObjectURL(url); }
 
-/* ===== Card canvas ===== */
+/* ===== Card canvas (with faction spine) ===== */
 function factionColor(name){
   switch(String(name||"").toLowerCase()){
     case "flame": return "#e0663a";
@@ -415,8 +415,23 @@ function init(){ loadBaked(); renderList(); draw(); }
 $("reloadBaked").addEventListener("click", ()=>{ loadBaked(); renderList(); });
 init();
 
-/* ===== Sheet Preview (10x7, TTS) ===== */
-const SHEET_CFG = { COLS:10, ROWS:7, OUT_W:4096, OUT_H:4096, MARGIN:0, GAP:0 };
+/* ===== TTS-perfect Sheet Preview (10×7) ===== */
+const SHEET_CFG = { COLS: 10, ROWS: 7, MAX: 4096 };
+
+function getSheetDims(cols, rows){
+  const CARD_W = 744;    // card canvas width
+  const CARD_H = 1038;   // card canvas height
+  const MAX    = SHEET_CFG.MAX;
+
+  // try max width first
+  let outW = MAX;
+  let outH = Math.round(outW * rows * CARD_H / (cols * CARD_W));
+  if (outH > MAX){
+    outH = MAX;
+    outW = Math.round(outH * cols * CARD_W / (rows * CARD_H));
+  }
+  return { OUT_W: outW, OUT_H: outH };
+}
 
 function renderSingleCardToCanvas(row){
   const [cardId,name,faction,typ,cost,atk,hp,mov,rarity,keywords,rules,flavor] = row.map(v=>v??"");
@@ -426,29 +441,34 @@ function renderSingleCardToCanvas(row){
   set("cost", cost); set("atk", atk); set("hp", hp); set("mov", mov);
   set("rarity", rarity); set("keywords", keywords); set("rules", rules); set("flavor", typ);
   draw();
-  const out=document.createElement("canvas"); out.width=c.width; out.height=c.height; out.getContext("2d").drawImage(c,0,0); return out;
+  const out=document.createElement("canvas"); out.width=c.width; out.height=c.height;
+  out.getContext("2d").drawImage(c,0,0); return out;
 }
+
 function buildSheetsFromRows(rows){
-  const {COLS,ROWS,OUT_W,OUT_H,MARGIN,GAP}=SHEET_CFG;
-  const perPage = COLS*ROWS;
+  const { COLS, ROWS } = SHEET_CFG;
+  const { OUT_W, OUT_H } = getSheetDims(COLS, ROWS);
+
+  const perPage = COLS * ROWS;
   const pages = Math.ceil(rows.length/perPage) || 1;
   const rendered = rows.map(r=>renderSingleCardToCanvas(r));
   const canvases=[];
+
   for(let p=0;p<pages;p++){
     const sheet=document.createElement("canvas"); sheet.width=OUT_W; sheet.height=OUT_H;
     const g=sheet.getContext("2d"); g.clearRect(0,0,OUT_W,OUT_H);
-    const totalGapW = MARGIN*2 + GAP*(COLS-1);
-    const totalGapH = MARGIN*2 + GAP*(ROWS-1);
-    const targetW = Math.floor((OUT_W - totalGapW) / COLS);
-    const scale = targetW / rendered[0].width;
-    const targetH = Math.floor(rendered[0].height * scale);
+
+    // exact cell size -> perfect 10×7 slicing in TTS
+    const cellW = OUT_W / COLS;
+    const cellH = OUT_H / ROWS;
+
     let idx = p*perPage;
     for(let r=0;r<ROWS;r++){
       for(let c=0;c<COLS;c++){
         const card = rendered[idx++]; if(!card) break;
-        const x = MARGIN + c*(targetW + GAP);
-        const y = MARGIN + r*(targetH + GAP);
-        g.drawImage(card, x, y, targetW, targetH);
+        const x = Math.round(c * cellW);
+        const y = Math.round(r * cellH);
+        g.drawImage(card, x, y, Math.ceil(cellW), Math.ceil(cellH));
       }
     }
     canvases.push(sheet);
@@ -484,7 +504,6 @@ function openSheetPreviewFrom(rows){
   }
   function clamp(z){ return Math.max(25, Math.min(400, z)); }
 
-  // filename helpers
   function safeBaseName(s){
     const base = String(s||"Star_of_Ash_Sheet").trim().replace(/[\\/:*?"<>|]+/g, "_");
     return base || "Star_of_Ash_Sheet";
@@ -511,17 +530,14 @@ function openSheetPreviewFrom(rows){
     closeBtn.onclick = null; modal.onclick = null; window.onkeydown = null; nameInput.oninput = null;
   }
 
-  // Wire toolbar
   prevBtn.onclick = ()=> show(page-1);
   nextBtn.onclick = ()=> show(page+1);
   zoomOut.onclick = ()=>{ zoom = clamp(zoom - 10); applyZoom(); };
   zoomIn.onclick  = ()=>{ zoom = clamp(zoom + 10); applyZoom(); };
   zoomRange.oninput = ()=>{ zoom = clamp(parseInt(zoomRange.value||"100",10)||100); applyZoom(); };
 
-  // name input keeps download filename updated
   nameInput.oninput = setDownloadName;
 
-  // Live text-size sliders (sync with main controls)
   const map = [["pvFsName","fsName"],["pvFsBars","fsBars"],["pvFsRules","fsRules"],["pvFsFlavor","fsFlavor"]];
   function setAndInput(id,val){
     const el=$(id); if(!el) return;
@@ -535,22 +551,18 @@ function openSheetPreviewFrom(rows){
     if(s){ s.oninput=()=>{ setAndInput(base,s.value); window.rebuildSheets(); }; }
   }
 
-  // Stats sliders
   const statMap = [["pvAtk","atk"],["pvHp","hp"],["pvMov","mov"],["pvCost","cost"]];
   for(const [pv,base] of statMap){
     const s=$(pv);
     if(s){ s.oninput=()=>{ const el=$(base); if(el){ el.value=s.value; el.dispatchEvent(new Event("input",{bubbles:true})); } window.rebuildSheets(); }; }
   }
 
-  // Rebuild hook
   window.rebuildSheets = function(){ const cur=page; pages = buildSheetsFromRows(rows); show(Math.min(cur,pages.length-1)); };
 
-  // Close actions
   closeBtn.onclick = (e)=>{ e.preventDefault(); e.stopPropagation(); closeModal(); };
   modal.onclick = (e)=>{ if(e.target === modal) closeModal(); };
   window.onkeydown = (e)=>{ if(e.key === "Escape" && modal.style.display === "flex") closeModal(); };
 
-  // Sync preview sliders on open
   (function syncPreviewsOnOpen(){
     const pairs=[["pvFsName","fsName"],["pvFsBars","fsBars"],["pvFsRules","fsRules"],["pvFsFlavor","fsFlavor"],
                  ["pvAtk","atk"],["pvHp","hp"],["pvMov","mov"],["pvCost","cost"]];
@@ -562,7 +574,6 @@ function openSheetPreviewFrom(rows){
   modal.style.display="flex";
 }
 
-// Buttons to open preview
 $("previewMain").addEventListener("click", ()=>{
   if(!builtMain.length){ alert("No Main deck assembled yet."); return; }
   openSheetPreviewFrom(builtMain);
