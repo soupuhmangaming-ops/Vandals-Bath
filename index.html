@@ -24,6 +24,7 @@ textarea{min-height:70px;resize:vertical}
 button{background:linear-gradient(180deg,rgba(192,57,43,.14),rgba(192,57,43,.08)); color:var(--text); border:1px solid var(--accent); border-radius:12px;padding:10px 14px;cursor:pointer}
 button:hover{box-shadow:0 0 0 6px var(--accent-soft)}
 .badge{display:inline-block;padding:2px 8px;border:1px solid var(--border);border-radius:999px;font-size:11px;color:var(--muted)}
+.small-btn{padding:2px 8px;border-radius:8px;font-size:12px;margin-left:6px}
 .search{display:flex;gap:10px;margin-bottom:10px}
 .table-wrap{margin-top:12px;max-height:420px;overflow:auto}
 table{width:100%;border-collapse:collapse;font-size:13px}
@@ -35,7 +36,7 @@ canvas{background:#111;border-radius:8px;box-shadow:0 0 0 1px var(--accent-soft)
 .help{color:var(--muted);font-size:12px;margin-top:8px}
 .topbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .topbar .right{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.deckbar{display:flex;gap:10px;align-items:center;margin-top:10px}
+.deckbar{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
 .kpi{font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted)}
 /* Modal */
 #sheetModal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:9999}
@@ -103,6 +104,7 @@ canvas{background:#111;border-radius:8px;box-shadow:0 0 0 1px var(--accent-soft)
           <label>Data</label>
           <div class="btns">
             <button id="addUpdate">Add / Update</button>
+            <button id="addFromEditor" title="Add the current editor card into the deck">Add from Editor ➕</button>
             <button id="exportCsv">Export CSV (All)</button>
             <button id="downloadPng">Download PNG</button>
             <button id="previewMain">Preview Main Sheets</button>
@@ -138,11 +140,12 @@ canvas{background:#111;border-radius:8px;box-shadow:0 0 0 1px var(--accent-soft)
       </div>
 
       <div class="deckbar">
-        <strong>Starter Build:</strong>
+        <strong>Starter Build / Custom Deck:</strong>
         <button id="assemble">Assemble from selected Starter</button>
         <span class="kpi" id="deckKpi">Main: 0 · Fragments: 0</span>
         <button id="exportMain">Export Main CSV</button>
         <button id="exportFrags">Export Fragments CSV</button>
+        <button id="clearDeck">Clear Deck</button>
       </div>
 
       <div class="table-wrap" id="buildWrap" style="display:none">
@@ -169,10 +172,7 @@ canvas{background:#111;border-radius:8px;box-shadow:0 0 0 1px var(--accent-soft)
         <button id="zoomOut" class="badge">−</button><span id="zoomLabel" class="badge">100%</span><button id="zoomIn" class="badge">+</button>
         <input id="zoomRange" type="range" min="25" max="400" value="100" style="width:120px;vertical-align:middle">
         <button id="prevPage" class="badge">Prev</button><span id="pageInfo" class="badge">1/1</span><button id="nextPage" class="badge">Next</button>
-
-        <!-- Name your sheet -->
         <input id="sheetName" type="text" placeholder="Sheet name" value="Star_of_Ash_Sheet" class="badge" style="min-width:220px" />
-
         <a id="downloadSheet" class="badge" href="#" download="Star_of_Ash_Sheet.png">Download PNG</a>
         <button id="closeSheet">Close</button>
       </div>
@@ -223,7 +223,7 @@ function toCSV(rows){
   return ["Card ID,Name,Faction,Type,Cost,ATK,HP,MOV,Rarity,Keywords,Rules Text,Flavor Text",
     ...rows.map(r=>r.map(v=>{
       v = v==null? "": String(v);
-      const s=v.replace(/"/g,'""');
+      const s=v.replace(/\"/g,'\"\"');
       return /[\",\n]/.test(s)? `"${s}"` : s;
     }).join(','))
   ].join("\n");
@@ -295,14 +295,52 @@ function getFiltered(){
 function renderList(){
   const tb=document.querySelector("#listTable tbody"); tb.innerHTML="";
   const rows=getFiltered();
-  rows.forEach(r=>{
+  rows.forEach((r, idx)=>{
     const tr=document.createElement("tr");
     r.forEach(c=>{ const td=document.createElement("td"); td.textContent=c; tr.appendChild(td); });
-    const td=document.createElement("td"); const bE=document.createElement("button"); bE.textContent="Edit"; bE.onclick=()=>loadIntoEditor(r); td.appendChild(bE); tr.appendChild(td);
+    const td=document.createElement("td");
+    const bE=document.createElement("button"); bE.textContent="Edit"; bE.className="small-btn";
+    bE.onclick=()=>loadIntoEditor(r);
+    const bA=document.createElement("button"); bA.textContent="Add"; bA.className="small-btn";
+    bA.onclick=()=>{ promptAddToDeck(r); };
+    td.appendChild(bE); td.appendChild(bA);
+    tr.appendChild(td);
     tb.appendChild(tr);
   });
 }
 function loadIntoEditor(row){ FIELDS.forEach((id,i)=>$(id).value=row[i]||""); draw(); }
+
+/* ===== Deck helpers (Add/Remove/Clear) ===== */
+function addRowsToDeck(rows, qty=1){
+  const n = Math.max(1, qty|0);
+  rows.forEach(row=>{
+    for(let i=0;i<n;i++){
+      const copy = row.slice();
+      if(String(copy[3]||"").toLowerCase()==="fragment") builtFrags.push(copy);
+      else builtMain.push(copy);
+    }
+  });
+  renderBuild(); updateDeckKpi();
+}
+function promptAddToDeck(row){
+  const qtyStr = prompt("How many to add?", "1");
+  if(qtyStr==null) return;
+  const qty = parseInt(qtyStr,10);
+  if(isNaN(qty)||qty<=0) return alert("Enter a positive number.");
+  addRowsToDeck([row], qty);
+}
+function removeDeckItem(which, index){
+  if(which==="main"){ builtMain.splice(index,1); }
+  else { builtFrags.splice(index,1); }
+  renderBuild(); updateDeckKpi();
+}
+function clearDeck(){
+  if(!builtMain.length && !builtFrags.length) return;
+  if(confirm("Clear entire deck (Main + Fragments)?")){
+    builtMain = []; builtFrags = [];
+    renderBuild(); updateDeckKpi();
+  }
+}
 
 /* ===== Build Starter ===== */
 $("assemble").addEventListener("click", ()=>{
@@ -328,9 +366,18 @@ $("assemble").addEventListener("click", ()=>{
 function renderBuild(){
   $("buildWrap").style.display="block";
   const m=$("mainBody"), f=$("fragBody"); m.innerHTML=""; f.innerHTML="";
-  const drawRow=(tgt,r)=>{ const tr=document.createElement("tr"); ["0","1","3","8"].forEach(i=>{ const td=document.createElement("td"); td.textContent=r[i]; tr.appendChild(td); }); tgt.appendChild(tr); };
-  builtMain.forEach(r=>drawRow(m,r));
-  builtFrags.forEach(r=>drawRow(f,r));
+  const drawRow=(tgt,r,idx,which)=>{
+    const tr=document.createElement("tr");
+    ["0","1","3","8"].forEach(i=>{ const td=document.createElement("td"); td.textContent=r[i]; tr.appendChild(td); });
+    const tdAct=document.createElement("td");
+    const rm=document.createElement("button"); rm.textContent="– Remove"; rm.className="small-btn";
+    rm.onclick=()=>removeDeckItem(which, idx);
+    tdAct.appendChild(rm);
+    tr.appendChild(tdAct);
+    tgt.appendChild(tr);
+  };
+  builtMain.forEach((r,i)=>drawRow(m,r,i,"main"));
+  builtFrags.forEach((r,i)=>drawRow(f,r,i,"frag"));
 }
 function updateKpi(){ $("kpi").textContent=`Master: ${master.length} · Starters: ${Object.keys(starters).length}`; }
 function updateDeckKpi(){ $("deckKpi").textContent=`Main: ${builtMain.length} · Fragments: ${builtFrags.length}`; }
@@ -338,7 +385,9 @@ function updateDeckKpi(){ $("deckKpi").textContent=`Main: ${builtMain.length} ·
 /* ===== Exports ===== */
 $("exportCsv").onclick=()=>{ if(!list.length) return alert("No rows to export."); downloadCSV("Star_of_Ash_All.csv", toCSV(list)); };
 $("exportMain").onclick=()=>{ if(!builtMain.length) return alert("No Main Deck built yet."); downloadCSV("Starter_Main.csv", toCSV(builtMain)); };
-$("exportFrags").onclick=()=>{ if(!builtFrags.length) return alert("No Fragments built yet."); downloadCSV("Starter_Fragments.csv", toCSV(builtFrags)); };
+$("exportFrags").onclick=()=>{ if(!builtFrags.length) return alert("No Fragments Deck built yet."); downloadCSV("Starter_Fragments.csv", toCSV(builtFrags)); };
+$("clearDeck").onclick=clearDeck;
+
 function downloadCSV(name,text){ const blob=new Blob([text],{type:"text/csv;charset=utf-8;"}); const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download=name; a.click(); URL.revokeObjectURL(url); }
 
 /* ===== Card canvas (with faction spine) ===== */
@@ -400,10 +449,12 @@ function draw(){
   ctx.fillText(meta, 26, c.height-10);
 }
 
-/* ===== Editor wires ===== */
+/* ===== Editor & buttons ===== */
 function readEditor(){ return FIELDS.map(id=>$(id).value); }
 function addOrUpdate(){ const row=readEditor(); const i=list.findIndex(r=>r[0]===row[0]); if(i>=0) list[i]=row; else list.push(row); renderList(); }
 $("addUpdate").onclick=addOrUpdate;
+$("addFromEditor").onclick=()=>{ const row=readEditor(); if(!row[0]) return alert("Give the card an ID first."); addRowsToDeck([row], 1); };
+
 $("clearList").onclick=()=>{ if(confirm("Clear working list (not Master)?")){ list=[]; renderList(); } };
 ["q","factionFilter","typeFilter","rarityFilter"].forEach(id=>$(id).addEventListener("input",renderList));
 ["cardId","name","faction","type","cost","atk","hp","mov","rarity","keywords","rules","flavor"].forEach(id=>{ const el=$(id); el.addEventListener("input",draw); if(el.tagName==="SELECT") el.addEventListener("change",draw); });
@@ -417,22 +468,12 @@ init();
 
 /* ===== TTS-perfect Sheet Preview (10×7) ===== */
 const SHEET_CFG = { COLS: 10, ROWS: 7, MAX: 4096 };
-
 function getSheetDims(cols, rows){
-  const CARD_W = 744;    // card canvas width
-  const CARD_H = 1038;   // card canvas height
-  const MAX    = SHEET_CFG.MAX;
-
-  // try max width first
-  let outW = MAX;
-  let outH = Math.round(outW * rows * CARD_H / (cols * CARD_W));
-  if (outH > MAX){
-    outH = MAX;
-    outW = Math.round(outH * cols * CARD_W / (rows * CARD_H));
-  }
+  const CARD_W = 744, CARD_H = 1038, MAX = SHEET_CFG.MAX;
+  let outW = MAX, outH = Math.round(outW * rows * CARD_H / (cols * CARD_W));
+  if (outH > MAX){ outH = MAX; outW = Math.round(outH * cols * CARD_W / (rows * CARD_H)); }
   return { OUT_W: outW, OUT_H: outH };
 }
-
 function renderSingleCardToCanvas(row){
   const [cardId,name,faction,typ,cost,atk,hp,mov,rarity,keywords,rules,flavor] = row.map(v=>v??"");
   const c = $("cardCanvas");
@@ -444,30 +485,22 @@ function renderSingleCardToCanvas(row){
   const out=document.createElement("canvas"); out.width=c.width; out.height=c.height;
   out.getContext("2d").drawImage(c,0,0); return out;
 }
-
 function buildSheetsFromRows(rows){
   const { COLS, ROWS } = SHEET_CFG;
   const { OUT_W, OUT_H } = getSheetDims(COLS, ROWS);
-
   const perPage = COLS * ROWS;
   const pages = Math.ceil(rows.length/perPage) || 1;
   const rendered = rows.map(r=>renderSingleCardToCanvas(r));
   const canvases=[];
-
   for(let p=0;p<pages;p++){
     const sheet=document.createElement("canvas"); sheet.width=OUT_W; sheet.height=OUT_H;
     const g=sheet.getContext("2d"); g.clearRect(0,0,OUT_W,OUT_H);
-
-    // exact cell size -> perfect 10×7 slicing in TTS
-    const cellW = OUT_W / COLS;
-    const cellH = OUT_H / ROWS;
-
+    const cellW = OUT_W / COLS, cellH = OUT_H / ROWS;
     let idx = p*perPage;
     for(let r=0;r<ROWS;r++){
       for(let c=0;c<COLS;c++){
         const card = rendered[idx++]; if(!card) break;
-        const x = Math.round(c * cellW);
-        const y = Math.round(r * cellH);
+        const x = Math.round(c * cellW), y = Math.round(r * cellH);
         g.drawImage(card, x, y, Math.ceil(cellW), Math.ceil(cellH));
       }
     }
@@ -475,44 +508,21 @@ function buildSheetsFromRows(rows){
   }
   return canvases;
 }
-
 function openSheetPreviewFrom(rows){
   if(!rows.length){ alert("Nothing to preview. Build a deck first."); return; }
   let pages = buildSheetsFromRows(rows);
   let page = 0;
 
-  const modal    = $("sheetModal");
-  const img      = $("sheetImg");
-  const pageInfo = $("pageInfo");
-  const prevBtn  = $("prevPage");
-  const nextBtn  = $("nextPage");
-  const dl       = $("downloadSheet");
-  const closeBtn = $("closeSheet");
-
-  const zoomOut  = $("zoomOut");
-  const zoomIn   = $("zoomIn");
-  const zoomRange= $("zoomRange");
-  const zoomLabel= $("zoomLabel");
-  const nameInput= $("sheetName");
-
+  const modal=$("sheetModal"), img=$("sheetImg"), pageInfo=$("pageInfo");
+  const prevBtn=$("prevPage"), nextBtn=$("nextPage"), dl=$("downloadSheet"), closeBtn=$("closeSheet");
+  const zoomOut=$("zoomOut"), zoomIn=$("zoomIn"), zoomRange=$("zoomRange"), zoomLabel=$("zoomLabel");
+  const nameInput=$("sheetName");
   let zoom = 100;
 
-  function applyZoom(){
-    img.style.transform = `scale(${zoom/100})`;
-    zoomLabel.textContent = Math.round(zoom) + "%";
-    zoomRange.value = String(Math.round(zoom));
-  }
+  function applyZoom(){ img.style.transform=`scale(${zoom/100})`; zoomLabel.textContent=Math.round(zoom)+"%"; zoomRange.value=String(Math.round(zoom)); }
   function clamp(z){ return Math.max(25, Math.min(400, z)); }
-
-  function safeBaseName(s){
-    const base = String(s||"Star_of_Ash_Sheet").trim().replace(/[\\/:*?"<>|]+/g, "_");
-    return base || "Star_of_Ash_Sheet";
-  }
-  function setDownloadName(){
-    const base = safeBaseName(nameInput.value);
-    const suffix = (pages.length>1) ? `_p${page+1}` : "";
-    dl.download = `${base}${suffix}.png`;
-  }
+  function safeBaseName(s){ const base=String(s||"Star_of_Ash_Sheet").trim().replace(/[\\/:*?"<>|]+/g,"_"); return base||"Star_of_Ash_Sheet"; }
+  function setDownloadName(){ const base=safeBaseName(nameInput.value); const suffix=(pages.length>1)? `_p${page+1}`:""; dl.download=`${base}${suffix}.png`; }
 
   function show(i){
     page = Math.max(0, Math.min(i, pages.length-1));
@@ -520,12 +530,11 @@ function openSheetPreviewFrom(rows){
     img.src = url; dl.href = url;
     pageInfo.textContent = (page+1) + "/" + pages.length;
     prevBtn.disabled = page===0; nextBtn.disabled = pages.length<=1 || page===pages.length-1;
-    setDownloadName();
-    applyZoom();
+    setDownloadName(); applyZoom();
   }
 
   function closeModal(){
-    modal.style.display = "none";
+    modal.style.display="none";
     prevBtn.onclick = nextBtn.onclick = zoomOut.onclick = zoomIn.onclick = zoomRange.oninput = null;
     closeBtn.onclick = null; modal.onclick = null; window.onkeydown = null; nameInput.oninput = null;
   }
@@ -535,26 +544,16 @@ function openSheetPreviewFrom(rows){
   zoomOut.onclick = ()=>{ zoom = clamp(zoom - 10); applyZoom(); };
   zoomIn.onclick  = ()=>{ zoom = clamp(zoom + 10); applyZoom(); };
   zoomRange.oninput = ()=>{ zoom = clamp(parseInt(zoomRange.value||"100",10)||100); applyZoom(); };
-
   nameInput.oninput = setDownloadName;
 
   const map = [["pvFsName","fsName"],["pvFsBars","fsBars"],["pvFsRules","fsRules"],["pvFsFlavor","fsFlavor"]];
-  function setAndInput(id,val){
-    const el=$(id); if(!el) return;
-    el.value=String(val);
-    el.dispatchEvent(new Event("input",{bubbles:true}));
-    if(el.tagName==="SELECT") el.dispatchEvent(new Event("change",{bubbles:true}));
-  }
+  function setAndInput(id,val){ const el=$(id); if(!el) return; el.value=String(val); el.dispatchEvent(new Event("input",{bubbles:true})); if(el.tagName==="SELECT") el.dispatchEvent(new Event("change",{bubbles:true})); }
   function syncFromBase(){ for(const [pv,base] of map){ const a=$(base), b=$(pv); if(a&&b){ b.value=a.value; }} }
-  for(const [pv,base] of map){
-    const s=$(pv);
-    if(s){ s.oninput=()=>{ setAndInput(base,s.value); window.rebuildSheets(); }; }
-  }
+  for(const [pv,base] of map){ const s=$(pv); if(s){ s.oninput=()=>{ setAndInput(base,s.value); window.rebuildSheets(); }; } }
 
   const statMap = [["pvAtk","atk"],["pvHp","hp"],["pvMov","mov"],["pvCost","cost"]];
   for(const [pv,base] of statMap){
-    const s=$(pv);
-    if(s){ s.oninput=()=>{ const el=$(base); if(el){ el.value=s.value; el.dispatchEvent(new Event("input",{bubbles:true})); } window.rebuildSheets(); }; }
+    const s=$(pv); if(s){ s.oninput=()=>{ const el=$(base); if(el){ el.value=s.value; el.dispatchEvent(new Event("input",{bubbles:true})); } window.rebuildSheets(); }; }
   }
 
   window.rebuildSheets = function(){ const cur=page; pages = buildSheetsFromRows(rows); show(Math.min(cur,pages.length-1)); };
