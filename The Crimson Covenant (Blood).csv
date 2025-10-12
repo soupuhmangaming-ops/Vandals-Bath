@@ -89,9 +89,10 @@ FRG-BLD-003,Fragment of Covenant,Blood,Fragment,,,,,Resource,Feast,Gain +3 Fragm
 FRG-BLD-004,Fragment of Crimson Debt,Blood,Fragment,,,,,Resource,Feast,Gain +4 Fragments. Sacrifice 1 ally.,“Every bargain bleeds.”,Fragments,The Crimson Covenant
 FRG-BLD-005,Fragment of Feast,Blood,Fragment,,,,,Resource,Feast,Gain +2 Fragments. Next attack restores 1 HP.,“The first bite is remembrance.”,Fragments,The Crimson Covenant
 FRG-BLD-006,Fragment of the Thirsting Moon,Blood,Fragment,,,,,Resource,Feast,Gain +3 Fragments. Discard 1 card.,“Desire eclipses reason.”,Fragments,The Crimson Covenant
-BLD-061	Blood Initiate	Blood	Unit	2	2	3	2	Common	Feast	When this Unit dies, gain 1 Blood. Feast — When this Unit deals damage, heal your War Chief for 1.	Their first cut is always for the cause.
-BLD-062	Crimson Sentry	Blood	Unit	3	3	4	1	Common	Vanguard	Allied Pawns in the same Line gain +1 ATK. When this Unit dies, gain 1 Blood.	They stand so others may bleed longer.
-BLD-063	Hemovore Adept	Blood	Unit	4	4	4	2	Uncommon	Gravecall	Whenever a Unit dies within 1 space, gain 1 Blood. If you have 5+ Blood, this Unit gains +1 ATK.	He drinks devotion from every fallen soul.
-BLD-064	Scarblade Marauder	Blood	Unit	5	6	5	2	Uncommon	Cleave; Harrow	When this Unit attacks, deal 1 damage to enemies adjacent to the target. Harrow — Must move and attack if able.	Pain is the blade’s only mercy.
-BLD-065	The Bloodreaver	Blood	Unit	6	7	6	2	Rare	Feast; Charge	Charge — May attack the turn it enters. Feast — Heal your War Chief for damage dealt by this Unit.	A storm of red fury, unstoppable once unleashed.
-BLD-066	Veinbinder Priest	Blood	Unit	5	5	5	1	Rare	Dustbound; Shadowstep	When a Unit or Relic dies this turn, allied Units gain +1 ATK. Activate — Spend 2 Blood: Create 1 Shadow Tile beneath an ally.	He binds the living to the dead, in faith and in vein.
+BLD-061,Blood Initiate,Blood,Unit,2,2,3,2,Common,Feast,"When this Unit dies, gain 1 Blood. Feast — When this Unit deals damage, heal your War Chief for 1.","Their first cut is always for the cause."
+BLD-062,Crimson Sentry,Blood,Unit,3,3,4,1,Common,Vanguard,"Allied Pawns in the same Line gain +1 ATK. When this Unit dies, gain 1 Blood.","They stand so others may bleed longer."
+BLD-063,Hemovore Adept,Blood,Unit,4,4,4,2,Uncommon,Gravecall,"Whenever a Unit dies within 1 space, gain 1 Blood. If you have 5+ Blood, this Unit gains +1 ATK.","He drinks devotion from every fallen soul."
+BLD-064,Scarblade Marauder,Blood,Unit,5,6,5,2,Uncommon,Cleave; Harrow,"When this Unit attacks, deal 1 damage to enemies adjacent to the target. Harrow — Must move and attack if able.","Pain is the blade’s only mercy."
+BLD-065,The Bloodreaver,Blood,Unit,6,7,6,2,Rare,Feast; Charge,"Charge — May attack the turn it enters. Feast — Heal your War Chief for damage dealt by this Unit.","A storm of red fury, unstoppable once unleashed."
+BLD-066,Veinbinder Priest,Blood,Unit,5,5,5,1,Rare,Dustbound; Shadowstep,"When a Unit or Relic dies this turn, allied Units gain +1 ATK. Activate — Spend 2 Blood: Create 1 Shadow Tile beneath an ally.","He binds the living to the dead, in faith and in vein."
+
